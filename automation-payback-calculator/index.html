@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation Payback Calculator — Will This Automation Pay for Itself?</title>
+<meta name="description" content="Free automation payback calculator. Enter the hours a task eats, your hourly cost, the errors it causes and what a platform costs, and see the payback period, break-even run count and 12-month return. No sign-up, nothing leaves your browser.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://heeseong-1.github.io/automation-payback-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpsMath">
+<meta property="og:title" content="Automation Payback Calculator — will it pay for itself?">
+<meta property="og:description" content="Work out the payback period of any repetitive task you automate: hours freed, errors avoided, plan cost, break-even runs and 12-month return.">
+<meta property="og:url" content="https://heeseong-1.github.io/automation-payback-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Automation Payback Calculator">
+<meta name="twitter:description" content="See how fast an automation pays for itself — payback days, break-even runs, 12-month return.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M18 44V20h5l9 15 9-15h5v24h-5V28l-9 14-9-14v16z' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('opsmath-theme');
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) { /* storage blocked — default theme applies */ }
+  }());
+</script>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Automation Payback Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "url": "https://heeseong-1.github.io/automation-payback-calculator/",
+  "description": "Calculate the payback period, break-even run count and 12-month return of automating a repetitive task, using your own hours, hourly cost, error rates and platform price.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "dateModified": "2026-12-13",
+  "publisher": { "@type": "Organization", "name": "OpsMath" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is an automation payback period?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The payback period is how long the savings from an automation take to cover what it cost to build, including the hours you spend setting it up and the subscription you pay while running it. If a workflow costs 12 hours to build at $25 an hour and frees $1,000 of labour a month after its $20 plan fee, it pays itself back in about eight days." }
+    },
+    {
+      "@type": "Question",
+      "name": "What hourly cost should I enter?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Use the fully loaded cost of the person doing the task today: salary plus employer costs, divided by their working hours. If you would otherwise sell that time, use your billable rate instead, because that is what the freed hour is actually worth to you." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator include the automation platform subscription?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The monthly plan cost is subtracted from the labour and error savings before the payback period and 12-month return are calculated. Usage overage, extra credits and add-on tools are not modelled, so add those to the monthly cost field if you expect them." }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the automation saves less time than I expect?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The sensitivity table reruns the same numbers at half your assumed time saving and at 30% above it. If the workflow still pays back within a few months at half the saving, it is a robust bet; if the conservative column never pays back, the case depends on your optimistic assumption." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my numbers sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation runs in your browser with no account, no cookies for tracking and no network request. The share link encodes your inputs in the URL itself, so it only carries what you choose to send." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the page recommend Make and n8n?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Both are automation platforms this kind of workflow most often lands on, and both have a free tier to test on. The plan prices quoted were checked on 13 December 2026 from each vendor's own pricing page." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="OpsMath home">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-name">OpsMath</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#method">Method</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <p class="eyebrow">Free tool · no sign-up · runs in your browser</p>
+    <h1>Does this automation actually pay for itself?</h1>
+    <p class="lede">Put in the hours the task eats today, what an hour costs you, the mistakes it causes and what a platform charges. You get the payback period, the number of runs that pays for the build, and the 12-month return — with a conservative case beside it.</p>
+    <ul class="hero-points">
+      <li>Payback in days, not vibes</li>
+      <li>Break-even run count</li>
+      <li>12-month return on the build cost</li>
+    </ul>
+  </section>
+
+  <section class="calc-section wrap" id="calculator" aria-labelledby="calc-heading">
+    <h2 id="calc-heading" class="visually-hidden">Automation payback calculator</h2>
+
+    <div class="calc-grid">
+      <form class="panel form-panel" id="calcForm" novalidate>
+        <fieldset>
+          <legend>The task today</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="runsPerMonth">Runs per month</label>
+              <input type="number" id="runsPerMonth" name="runsPerMonth" inputmode="decimal" min="0" step="1" value="400">
+              <p class="hint">Each invoice, order, report or post you process by hand.</p>
+            </div>
+            <div class="field">
+              <label for="minutesPerRun">Minutes per run</label>
+              <input type="number" id="minutesPerRun" name="minutesPerRun" inputmode="decimal" min="0" step="0.5" value="6">
+              <p class="hint">Average across a normal week.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="hourlyCost">Hourly cost <span class="unit">per hour</span></label>
+              <div class="input-money">
+                <span class="money-symbol" data-currency-symbol>$</span>
+                <input type="number" id="hourlyCost" name="hourlyCost" inputmode="decimal" min="0" step="1" value="25">
+              </div>
+              <p class="hint">Fully loaded — salary plus employer costs. Or your billable rate.</p>
+            </div>
+            <div class="field">
+              <label for="currency">Currency</label>
+              <select id="currency" name="currency">
+                <option value="USD">USD — US dollar</option>
+                <option value="EUR">EUR — euro</option>
+                <option value="GBP">GBP — pound sterling</option>
+                <option value="KRW">KRW — Korean won</option>
+              </select>
+              <p class="hint">Changes how results are shown, not the maths.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="manualErrorPct">Error rate <span class="unit">of runs</span></label>
+              <div class="input-suffix">
+                <input type="number" id="manualErrorPct" name="manualErrorPct" inputmode="decimal" min="0" max="100" step="0.5" value="3">
+                <span class="suffix">%</span>
+              </div>
+              <p class="hint">Manual mistakes that need fixing or refunding.</p>
+            </div>
+            <div class="field">
+              <label for="costPerError">Cost per error</label>
+              <div class="input-money">
+                <span class="money-symbol" data-currency-symbol>$</span>
+                <input type="number" id="costPerError" name="costPerError" inputmode="decimal" min="0" step="1" value="40">
+              </div>
+              <p class="hint">Refund, rework time, apology credit — a rough average is fine.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>With the automation</legend>
+
+          <div class="field">
+            <label for="timeSavedPct">Time saved per run</label>
+            <div class="range-row">
+              <input type="range" id="timeSavedRange" min="0" max="100" step="5" value="85" aria-hidden="true" tabindex="-1">
+              <div class="input-suffix compact">
+                <input type="number" id="timeSavedPct" name="timeSavedPct" inputmode="decimal" min="0" max="100" step="1" value="85">
+                <span class="suffix">%</span>
+              </div>
+            </div>
+            <p class="hint">What the bot removes. 100% still leaves you checking its output.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="errorReductionPct">Errors removed</label>
+              <div class="input-suffix">
+                <input type="number" id="errorReductionPct" name="errorReductionPct" inputmode="decimal" min="0" max="100" step="5" value="70">
+                <span class="suffix">%</span>
+              </div>
+              <p class="hint">Rule-based steps usually take out most of the mistakes.</p>
+            </div>
+            <div class="field">
+              <label for="planCost">Plan cost <span class="unit">per month</span></label>
+              <div class="input-money">
+                <span class="money-symbol" data-currency-symbol>$</span>
+                <input type="number" id="planCost" name="planCost" inputmode="decimal" min="0" step="1" value="20">
+              </div>
+              <p class="hint">The subscription that runs it — $20 is a common entry tier.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>What it costs to build</legend>
+          <div class="field">
+            <label for="setupHours">Setup hours <span class="unit">one-time</span></label>
+            <input type="number" id="setupHours" name="setupHours" inputmode="decimal" min="0" step="1" value="12">
+            <p class="hint">Building, testing and fixing the workflow before it runs itself.</p>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Update result</button>
+          <button class="btn btn-quiet" type="button" id="copyLinkBtn">Copy share link</button>
+          <button class="btn btn-quiet" type="button" id="printBtn">Print / PDF</button>
+          <button class="btn btn-quiet" type="button" id="resetBtn">Reset</button>
+        </div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="panel result-panel" id="resultPanel" aria-live="polite" aria-atomic="false" tabindex="-1">
+        <div class="result-head">
+          <p class="result-label">Payback period</p>
+          <p class="result-big" id="paybackValue">—</p>
+          <p class="result-sub" id="paybackSentence">—</p>
+        </div>
+
+        <div class="timeline" aria-hidden="true">
+          <div class="timeline-track">
+            <div class="timeline-fill" id="timelineFill"></div>
+            <div class="timeline-marker" id="timelineMarker"></div>
+          </div>
+          <div class="timeline-scale"><span>day 0</span><span>90 days</span></div>
+        </div>
+
+        <dl class="kpi-grid">
+          <div class="kpi">
+            <dt>Net benefit</dt>
+            <dd id="netBenefit">—</dd>
+            <p class="kpi-note">per month, after the plan</p>
+          </div>
+          <div class="kpi">
+            <dt>Hours freed</dt>
+            <dd id="hoursFreed">—</dd>
+            <p class="kpi-note">per month, <span id="hoursFreedYear">—</span> a year</p>
+          </div>
+          <div class="kpi">
+            <dt>12-month net</dt>
+            <dd id="twelveMonthNet">—</dd>
+            <p class="kpi-note" id="roiNote">after build cost</p>
+          </div>
+          <div class="kpi">
+            <dt>Break-even runs</dt>
+            <dd id="breakEvenRuns">—</dd>
+            <p class="kpi-note">per month to cover the plan</p>
+          </div>
+        </dl>
+
+        <div class="breakdown">
+          <h3>Where the value comes from</h3>
+          <ul class="breakdown-list">
+            <li><span>Labour saved</span><b id="laborSaved">—</b></li>
+            <li><span>Errors avoided</span><b id="errorSaved">—</b></li>
+            <li><span>Plan cost</span><b id="planCostOut" class="neg">—</b></li>
+            <li class="total"><span>Net per month</span><b id="netBenefitOut">—</b></li>
+          </ul>
+          <p class="fineprint" id="perRunLine">—</p>
+        </div>
+
+        <div class="scenarios">
+          <h3>If your time saving is off</h3>
+          <table class="scenario-table">
+            <caption class="visually-hidden">Net monthly benefit and payback at different time-saving assumptions</caption>
+            <thead>
+              <tr><th scope="col">Case</th><th scope="col">Net / month</th><th scope="col">Payback</th></tr>
+            </thead>
+            <tbody id="scenarioBody">
+              <tr><th scope="row">Conservative</th><td>—</td><td>—</td></tr>
+              <tr><th scope="row">As assumed</th><td>—</td><td>—</td></tr>
+              <tr><th scope="row">Optimistic</th><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="fineprint" id="scenarioNote">The conservative case halves your time saving and keeps the same errors, plan and build cost.</p>
+        </div>
+
+        <p class="result-cta"><a href="#start">Which platform runs it? Make and n8n compared below →</a></p>
+      </aside>
+    </div>
+
+    <div class="mobile-summary" aria-hidden="true">
+      <div class="ms-item"><span>Payback</span><b id="mPayback">—</b></div>
+      <div class="ms-item"><span>Net / month</span><b id="mNet">—</b></div>
+      <a class="ms-link" href="#resultPanel">See details</a>
+    </div>
+  </section>
+
+  <section class="affiliate-section wrap" id="start" aria-labelledby="affiliate-heading">
+    <div class="affiliate-head">
+      <h2 id="affiliate-heading">Ready to build it?</h2>
+      <p>Two platforms this kind of workflow most often lands on. Plan prices checked 13 December 2026.</p>
+      <p>Links open each platform's own pricing page in a new tab.</p>
+    </div>
+    <div class="affiliate-grid">
+      <article class="affiliate-card">
+        <div class="affiliate-card-head">
+          <h3>Make</h3>
+          <p class="tag">Visual builder · 3,500+ apps</p>
+        </div>
+        <p class="affiliate-lede">Best when the workflow is mostly “when this happens in one app, do that in another” and a non-developer has to maintain it.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Entry plan</span><span class="fact-value">Core · $12/mo (monthly billing, 10,000 credits)</span></li>
+          <li><span class="fact-label">Billing unit</span><span class="fact-value">1 credit per module action</span></li>
+          <li><span class="fact-label">Free tier</span><span class="fact-value">Yes · 1,000 credits/month</span></li>
+        </ul>
+        <a class="btn btn-affiliate" href="https://www.make.com/en/pricing" rel="noopener" target="_blank">Open Make pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+
+      <article class="affiliate-card">
+        <div class="affiliate-card-head">
+          <h3>n8n</h3>
+          <p class="tag">Code-friendly · self-host option</p>
+        </div>
+        <p class="affiliate-lede">Best when the workflow needs real logic, an AI step, or you want the option to self-host later without rebuilding.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Entry plan</span><span class="fact-value">Starter · €20/mo (billed annually)</span></li>
+          <li><span class="fact-label">Billing unit</span><span class="fact-value">1 workflow execution, any number of steps</span></li>
+          <li><span class="fact-label">Free option</span><span class="fact-value">Community edition, self-hosted</span></li>
+        </ul>
+        <a class="btn btn-affiliate" href="https://n8n.io/pricing/" rel="noopener" target="_blank">Open n8n pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="method wrap" id="method" aria-labelledby="method-heading">
+    <h2 id="method-heading">How the numbers are worked out</h2>
+    <div class="method-grid">
+      <div>
+        <h3>Formulas</h3>
+        <ul class="formula-list">
+          <li><code>hours freed = runs × minutes per run ÷ 60 × time saved</code></li>
+          <li><code>labour saved = hours freed × hourly cost</code></li>
+          <li><code>errors avoided = runs × error rate × errors removed</code></li>
+          <li><code>net per month = labour saved + errors avoided − plan cost</code></li>
+          <li><code>payback = setup hours × hourly cost ÷ net per month</code></li>
+          <li><code>break-even runs = plan cost ÷ saving per run</code></li>
+        </ul>
+      </div>
+      <div>
+        <h3>What is deliberately left out</h3>
+        <ul class="limits-list">
+          <li>Usage overage, extra credits and add-on tools — add them to the plan cost if you expect them.</li>
+          <li>Switching cost and training time — add them to setup hours.</li>
+          <li>Reinvestment of freed hours. The tool values the hour; whether you sell it, spend it on growth or go home earlier is your call.</li>
+          <li>Tax, since plan costs are treated as pre-tax figures.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Why the sensitivity table matters</h3>
+        <p>Almost every automation business case fails on one assumption: “it will save 90% of the time”. The conservative column halves that assumption while keeping the price the same. If the project still pays back inside a couple of months there, the decision is not a bet on your optimism.</p>
+      </div>
+    </div>
+    <p class="source-line">Plan prices: Make — make.com/en/pricing (Core $12/mo, monthly billing, 10,000 credits; free tier 1,000 credits). n8n — n8n.io/pricing (Starter €20/mo billed annually). Both checked 13 December 2026. These prices are examples for the plan-cost field; the calculator never uses them silently.</p>
+  </section>
+
+  <section class="faq wrap" id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+    <details>
+      <summary>What is an automation payback period?</summary>
+      <p>How long the savings take to cover what the automation cost to build and run. If building it takes 12 hours at $25 an hour and it frees $1,000 of labour a month after a $20 plan fee, it pays for itself in about eight days.</p>
+    </details>
+    <details>
+      <summary>What hourly cost should I enter?</summary>
+      <p>The fully loaded cost of the person doing the task today — salary plus employer costs, divided by their working hours. If you would otherwise sell that time, use your billable rate instead, because that is what the freed hour is worth.</p>
+    </details>
+    <details>
+      <summary>Does it include the platform subscription?</summary>
+      <p>Yes, the monthly plan cost is subtracted before payback and 12-month return are calculated. Overage and add-ons are not modelled, so include them in the plan cost field if you expect them.</p>
+    </details>
+    <details>
+      <summary>What if it saves less time than I expect?</summary>
+      <p>The sensitivity table reruns everything at half your assumption and at 30% above it. If it still pays back within a few months at half the saving, it is a robust bet.</p>
+    </details>
+    <details>
+      <summary>Are my numbers sent anywhere?</summary>
+      <p>No. Everything runs in your browser: no account, no tracking cookie, no network request. A share link stores your inputs in the URL, so it only carries what you choose to send.</p>
+    </details>
+    <details>
+      <summary>Why recommend Make and n8n?</summary>
+      <p>They are the two platforms this kind of workflow most often lands on, and both have a free tier to test. Prices were checked on 13 December 2026 from each vendor’s own pricing page.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">OpsMath — small calculators for people who run the numbers themselves.</p>
+    <p class="footer-note">Every calculation runs in your browser. No account, no tracking, no data leaves the page. Links to vendor pricing pages are labelled where they appear.</p>
+    <p class="footer-meta">Data checked 13 Dec 2026 · <a href="#method">Method</a> · <a href="#faq">FAQ</a></p>
+  </div>
+</footer>
+
+<noscript>
+  <p class="wrap noscript-note">This calculator needs JavaScript to run. The formulas are listed in the Method section so you can reproduce them by hand.</p>
+</noscript>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

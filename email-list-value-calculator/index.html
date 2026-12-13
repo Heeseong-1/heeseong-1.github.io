@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email List Value Calculator &amp; Subject Line Checker — Free</title>
+<meta name="description" content="Free email list value calculator: turn subscribers plus open, click and conversion rates into revenue per send, revenue per subscriber and lifetime list value. Then score your next subject line for mobile truncation and spam triggers, with a phone-inbox preview. No sign-up, nothing leaves your browser.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://heeseong-1.github.io/email-list-value-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpsMath">
+<meta property="og:title" content="Email List Value Calculator &amp; Subject Line Checker">
+<meta property="og:description" content="What is your list worth? Revenue per send, per subscriber and over the list's life — plus a subject-line pre-check with phone and desktop inbox previews.">
+<meta property="og:url" content="https://heeseong-1.github.io/email-list-value-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Email List Value Calculator &amp; Subject Line Checker">
+<meta name="twitter:description" content="Turn subscribers and open, click and conversion rates into revenue per send and list value. Then check your subject line before you send.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M16 22h32v20H16z' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M16 24l16 12 16-12' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('opsmath-theme');
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) { /* storage blocked — default theme applies */ }
+  }());
+</script>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Email List Value Calculator & Subject Line Checker",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "url": "https://heeseong-1.github.io/email-list-value-calculator/",
+  "description": "Calculate what an email list earns per send, per subscriber and over its lifetime from subscribers, open, click and conversion rates, then score a subject line for mobile truncation and spam triggers.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "dateModified": "2026-12-13",
+  "publisher": { "@type": "Organization", "name": "OpsMath" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I work out what my email list is worth?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Take the revenue one send brings in, divide it by the number of subscribers, and multiply by how many sends you make a month. That gives revenue per subscriber per month. Multiply by the average number of months a subscriber stays and you have a lifetime value per subscriber; multiply again by the list size for the value of the whole list. The calculator does all of it from your click and conversion rates." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I multiply open rate by click rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. On almost every platform both figures use delivered email as the denominator, so multiplying them counts the same reader twice. This calculator uses your click rate against delivered email to get clicks, then conversion rate against clicks to get orders. Open rate drives the funnel display and the click-to-open ratio, which tells you whether the subject line is doing its job." }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as a good open rate or click rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Apple's Mail Privacy Protection inflates opens for a large share of subscribers, so open rate is a weak benchmark — treat anything above 30% with suspicion if your list is consumer-facing. Click rate is harder to fake: 1–3% of delivered email is typical for a healthy list, and 5% or more is strong. What matters more than the industry average is your own trend from send to send." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the subject line score calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The checker starts at 100 and subtracts for signals that filters and readers react to: length past the phone cut-off, phrases on common spam lists, shouting capitals, repeated exclamation marks, currency symbols, too many emoji, fake Re: prefixes, raw links and invisible characters. It adds nothing for style. The result is a heuristic for editing, not a prediction of inbox placement." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a high subject score guarantee inbox placement?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Placement depends mostly on sender reputation, authentication (SPF, DKIM and DMARC), complaint rates and list hygiene — things a subject line cannot see. A clean subject line only stops your own words from adding to the problem." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my numbers sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Both tools run entirely in your browser: no account, no tracking cookie, no network request. The share link stores your inputs in the URL itself, so it only carries what you choose to pass on." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="OpsMath home">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-name">OpsMath</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#calculator">List value</a>
+      <a href="#start">Plans</a>
+      <a href="#subject">Subject check</a>
+      <a href="#method">Method</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <p class="eyebrow">Free tools · no sign-up · runs in your browser</p>
+    <h1>What is your email list actually worth?</h1>
+    <p class="lede">Two tools for people who send email for a living. Put in your list size and your real open, click and order rates to see what one send earns and what the list is worth over its life. Then put your next subject line through the checks an inbox makes before anyone reads a word.</p>
+    <ul class="hero-points">
+      <li>Revenue per send, per subscriber, per year</li>
+      <li>List value at your own retention assumption</li>
+      <li>Subject line score with a phone-inbox preview</li>
+    </ul>
+  </section>
+
+  <section class="calc-section wrap" id="calculator" aria-labelledby="calc-heading">
+    <h2 id="calc-heading" class="tool-heading"><span class="tool-num">01</span> Email list value</h2>
+    <p class="tool-lede">Start with the list you have. The numbers below are an example — replace them with your platform's report for last month.</p>
+
+    <div class="calc-grid">
+      <form class="panel form-panel" id="valueForm" novalidate>
+        <fieldset>
+          <legend>The list</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="subscribers">Subscribers</label>
+              <input type="number" id="subscribers" name="subscribers" inputmode="numeric" min="0" step="100" value="5000">
+              <p class="hint">Active subscribers, not total contacts.</p>
+            </div>
+            <div class="field">
+              <label for="sendsPerMonth">Sends a month</label>
+              <input type="number" id="sendsPerMonth" name="sendsPerMonth" inputmode="decimal" min="0" step="0.5" value="4">
+              <p class="hint">Newsletters and campaigns. Automated sequences count too.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>How it performs</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="deliveredPct">Delivered <span class="unit">of sent</span></label>
+              <div class="input-suffix">
+                <input type="number" id="deliveredPct" name="deliveredPct" inputmode="decimal" min="0" max="100" step="0.5" value="99">
+                <span class="suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="openPct">Open rate <span class="unit">of delivered</span></label>
+              <div class="input-suffix">
+                <input type="number" id="openPct" name="openPct" inputmode="decimal" min="0" max="100" step="1" value="40">
+                <span class="suffix">%</span>
+              </div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="clickPct">Click rate <span class="unit">of delivered</span></label>
+              <div class="input-suffix">
+                <input type="number" id="clickPct" name="clickPct" inputmode="decimal" min="0" max="100" step="0.1" value="2.5">
+                <span class="suffix">%</span>
+              </div>
+              <p class="hint">Clicks ÷ delivered, the figure your dashboard shows.</p>
+            </div>
+            <div class="field">
+              <label for="conversionPct">Conversion <span class="unit">of clicks</span></label>
+              <div class="input-suffix">
+                <input type="number" id="conversionPct" name="conversionPct" inputmode="decimal" min="0" max="100" step="0.1" value="3">
+                <span class="suffix">%</span>
+              </div>
+              <p class="hint">Orders or sign-ups ÷ clicks.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>The money</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="revenuePerConversion">Value per conversion</label>
+              <div class="input-money">
+                <span class="money-symbol" data-currency-symbol>$</span>
+                <input type="number" id="revenuePerConversion" name="revenuePerConversion" inputmode="decimal" min="0" step="1" value="60">
+              </div>
+              <p class="hint">Average order value, or the value of one sign-up.</p>
+            </div>
+            <div class="field">
+              <label for="planCost">Platform cost <span class="unit">per month</span></label>
+              <div class="input-money">
+                <span class="money-symbol" data-currency-symbol>$</span>
+                <input type="number" id="planCost" name="planCost" inputmode="decimal" min="0" step="1" value="59">
+              </div>
+              <p class="hint">What the email platform charges you.</p>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="lifetimeMonths">Subscriber lifetime <span class="unit">months</span></label>
+              <input type="number" id="lifetimeMonths" name="lifetimeMonths" inputmode="numeric" min="0" max="120" step="1" value="18">
+              <p class="hint">How long an average subscriber stays. 18 is a neutral example.</p>
+            </div>
+            <div class="field">
+              <label for="currency">Currency</label>
+              <select id="currency" name="currency">
+                <option value="USD">USD — US dollar</option>
+                <option value="EUR">EUR — euro</option>
+                <option value="GBP">GBP — pound sterling</option>
+                <option value="KRW">KRW — Korean won</option>
+              </select>
+              <p class="hint">Changes how results are shown, not the maths.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Update result</button>
+          <button class="btn btn-quiet" type="button" id="copyLinkBtn">Copy share link</button>
+          <button class="btn btn-quiet" type="button" id="printBtn">Print / PDF</button>
+          <button class="btn btn-quiet" type="button" id="resetBtn">Reset</button>
+        </div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="panel result-panel" id="resultPanel" aria-live="polite" aria-atomic="false" tabindex="-1">
+        <div class="result-head">
+          <p class="result-label">Revenue per month</p>
+          <p class="result-big" id="monthlyRevenue">—</p>
+          <p class="result-sub" id="monthlySentence">—</p>
+        </div>
+
+        <div class="funnel">
+          <h3>One send, from inbox to order</h3>
+          <ul class="funnel-list" id="funnelList">
+            <li><span class="funnel-name">Delivered</span><span class="funnel-bar"><i id="barDelivered"></i></span><b id="nDelivered">—</b></li>
+            <li><span class="funnel-name">Opened</span><span class="funnel-bar"><i id="barOpened"></i></span><b id="nOpened">—</b></li>
+            <li><span class="funnel-name">Clicked</span><span class="funnel-bar"><i id="barClicked"></i></span><b id="nClicked">—</b></li>
+            <li><span class="funnel-name">Ordered</span><span class="funnel-bar"><i id="barOrdered"></i></span><b id="nOrdered">—</b></li>
+          </ul>
+          <p class="fineprint" id="ctorLine">—</p>
+        </div>
+
+        <dl class="kpi-grid">
+          <div class="kpi">
+            <dt>List value</dt>
+            <dd id="listValue">—</dd>
+            <p class="kpi-note" id="listValueNote">—</p>
+          </div>
+          <div class="kpi">
+            <dt>Per subscriber</dt>
+            <dd id="perSubMonth">—</dd>
+            <p class="kpi-note">per month, <span id="perSubYear">—</span> a year</p>
+          </div>
+          <div class="kpi">
+            <dt>Per send</dt>
+            <dd id="revPerSend">—</dd>
+            <p class="kpi-note" id="ordersLine">—</p>
+          </div>
+          <div class="kpi">
+            <dt>Return on tool cost</dt>
+            <dd id="roiMultiple">—</dd>
+            <p class="kpi-note" id="costPerSubNote">—</p>
+          </div>
+        </dl>
+
+        <div class="breakdown">
+          <h3>The month</h3>
+          <ul class="breakdown-list">
+            <li><span>Email revenue</span><b id="revenueOut">—</b></li>
+            <li><span>Email revenue, a year</span><b id="annualRevenueOut">—</b></li>
+            <li><span>Platform cost</span><b id="costOut" class="neg">—</b></li>
+            <li class="total"><span>Net per month</span><b id="netOut">—</b></li>
+            <li><span>Net per year</span><b id="annualNetOut">—</b></li>
+          </ul>
+          <p class="fineprint" id="breakEvenLine">—</p>
+        </div>
+
+        <div class="scenarios">
+          <h3>If your conversion rate is off</h3>
+          <table class="scenario-table">
+            <caption class="visually-hidden">Monthly revenue and list value at half, equal and 1.5 times your conversion rate</caption>
+            <thead>
+              <tr><th scope="col">Case</th><th scope="col">Revenue/mo</th><th scope="col">List value</th></tr>
+            </thead>
+            <tbody id="scenarioBody">
+              <tr><th scope="row">Half</th><td>—</td><td>—</td></tr>
+              <tr><th scope="row">As entered</th><td>—</td><td>—</td></tr>
+              <tr><th scope="row">1.5×</th><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="fineprint">Conversion is the softest number here — it depends on the offer, the landing page and the season. Half and 1.5× bound it.</p>
+        </div>
+
+        <div class="warnings" id="warnings" hidden>
+          <h3>Check this</h3>
+          <ul id="warningList"></ul>
+        </div>
+
+        <p class="result-cta"><a href="#start">Which platform sends it? Kit and GetResponse below →</a></p>
+      </aside>
+    </div>
+
+    <div class="mobile-summary" aria-hidden="true">
+      <div class="ms-item"><span>Revenue / mo</span><b id="mRevenue">—</b></div>
+      <div class="ms-item"><span>Subject</span><b id="mScore">—</b></div>
+      <a class="ms-link" href="#resultPanel">Details</a>
+    </div>
+  </section>
+
+  <section class="affiliate-section wrap" id="start" aria-labelledby="affiliate-heading">
+    <div class="affiliate-head">
+      <h2 id="affiliate-heading">Where to send that email from</h2>
+      <p>Two platforms that fit the numbers above — one free to a large list, one aimed at teams selling from email. Plan prices checked 13 December 2026.</p>
+      <p>Links open each platform's own pricing page in a new tab.</p>
+    </div>
+    <div class="affiliate-grid">
+      <article class="affiliate-card">
+        <div class="affiliate-card-head">
+          <h3>Kit</h3>
+          <p class="tag">Newsletter-first · creator-owned list</p>
+        </div>
+        <p class="affiliate-lede">Best when the list is the business: a free plan that carries you to 10,000 subscribers, and a writing-first editor rather than a campaign builder.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Free plan</span><span class="fact-value">Up to 10,000 subscribers</span></li>
+          <li><span class="fact-label">Creator plan</span><span class="fact-value">From $33/mo billed annually at 1,000 subscribers</span></li>
+          <li><span class="fact-label">Subject line help</span><span class="fact-value">A/B testing on Creator, 2 subject lines</span></li>
+        </ul>
+        <a class="btn btn-affiliate" href="https://kit.com/pricing" rel="noopener" target="_blank">Open Kit pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+
+      <article class="affiliate-card">
+        <div class="affiliate-card-head">
+          <h3>GetResponse</h3>
+          <p class="tag">Email plus funnels · ecommerce friendly</p>
+        </div>
+        <p class="affiliate-lede">Best when the email has to sell: landing pages, abandoned-cart recovery and revenue reporting sit in the same account as the list.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Starter</span><span class="fact-value">$19/mo · $15.58/mo billed yearly, 1,000 contacts</span></li>
+          <li><span class="fact-label">Sending</span><span class="fact-value">Unlimited monthly emails on every paid plan</span></li>
+          <li><span class="fact-label">Trial</span><span class="fact-value">14 days, no card required</span></li>
+        </ul>
+        <a class="btn btn-affiliate" href="https://www.getresponse.com/pricing" rel="noopener" target="_blank">Open GetResponse pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="subject-section wrap" id="subject" aria-labelledby="subject-heading">
+    <h2 id="subject-heading" class="tool-heading"><span class="tool-num">02</span> Subject line pre-check</h2>
+    <p class="tool-lede">Paste the line you are about to send. It is checked for the things that cost opens: length past the phone cut-off, filter phrases, shouting, punctuation noise and a preview that repeats itself.</p>
+
+    <div class="subject-grid">
+      <div class="panel form-panel">
+        <div class="field">
+          <label for="subjectInput">Subject line</label>
+          <textarea id="subjectInput" name="subjectInput" rows="2" maxlength="300" spellcheck="true">Last chance: 50% off ends tonight (expires in 6 hours)</textarea>
+          <div class="counter-row">
+            <p class="hint" id="subjCount">—</p>
+            <p class="hint" id="subjCutHint">—</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="previewInput">Preview text <span class="unit">optional</span></label>
+          <input type="text" id="previewInput" name="previewInput" maxlength="200" value="Two days left to claim the bundle price.">
+          <p class="hint">The grey line under the subject in the inbox. It decides whether the subject finishes the thought.</p>
+        </div>
+
+        <div class="inbox-pair">
+          <div class="inbox-preview phone">
+            <div class="inbox-head"><span>Phone inbox</span><span id="phoneCount" class="inbox-count">—</span></div>
+            <div class="mail-row">
+              <span class="avatar" aria-hidden="true">N</span>
+              <div class="mail-body">
+                <div class="mail-top"><b>Northwind Studio</b><span class="mail-time">9:41</span></div>
+                <p class="mail-subject" id="phoneSubject">—</p>
+                <p class="mail-snippet" id="phoneSnippet">—</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="inbox-preview desktop">
+            <div class="inbox-head"><span>Desktop inbox</span><span id="desktopCount" class="inbox-count">—</span></div>
+            <div class="mail-row">
+              <span class="avatar" aria-hidden="true">N</span>
+              <div class="mail-body">
+                <div class="mail-top"><b>Northwind Studio</b><span class="mail-time">9:41</span></div>
+                <p class="mail-subject" id="desktopSubject">—</p>
+                <p class="mail-snippet" id="desktopSnippet">—</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rewrite" id="rewriteBox">
+          <h3>Phone-safe version <span class="unit">mechanical trim, no rewriting</span></h3>
+          <p class="rewrite-text" id="rewriteText">—</p>
+          <button class="btn btn-quiet btn-small" type="button" id="useRewriteBtn">Use this line</button>
+        </div>
+      </div>
+
+      <aside class="panel score-panel" aria-live="polite" aria-atomic="false">
+        <div class="score-head">
+          <div>
+            <p class="result-label">Subject score</p>
+            <p class="score-big" id="subjScore">—</p>
+          </div>
+          <div class="score-side">
+            <p class="grade-label" id="gradeLabel">—</p>
+            <p class="score-sub" id="gradeNote">—</p>
+          </div>
+        </div>
+
+        <div class="meter" aria-hidden="true"><i id="scoreFill"></i></div>
+
+        <div class="issue-block">
+          <h3>What to fix</h3>
+          <ul class="issue-list" id="issueList"><li class="issue-empty">—</li></ul>
+        </div>
+
+        <div class="positive-block">
+          <h3>Working in your favour</h3>
+          <ul class="positive-list" id="positiveList"><li>—</li></ul>
+        </div>
+
+        <p class="result-cta"><a href="#start">Sending this from Kit or GetResponse? The plans are just above →</a></p>
+
+        <p class="fineprint">Scores are relative to this page's rule set, not to your provider. Inbox placement also depends on sender reputation, SPF/DKIM/DMARC and complaint rates.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="method wrap" id="method" aria-labelledby="method-heading">
+    <h2 id="method-heading">How the numbers are worked out</h2>
+    <div class="method-grid">
+      <div>
+        <h3>Formulas</h3>
+        <ul class="formula-list">
+          <li><code>delivered = subscribers × delivered rate</code></li>
+          <li><code>clicks = delivered × click rate</code></li>
+          <li><code>orders = clicks × conversion rate</code></li>
+          <li><code>revenue per send = orders × value per conversion</code></li>
+          <li><code>monthly revenue = revenue per send × sends</code></li>
+          <li><code>list value = monthly revenue ÷ subscribers × lifetime months × subscribers</code></li>
+          <li><code>break-even orders = platform cost ÷ sends ÷ value per conversion</code></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Why opens are not multiplied in</h3>
+        <p>Most platforms count both opens and clicks against delivered email. Multiplying open rate by click rate would therefore count the same reader twice and inflate revenue by three or four times. Clicks alone carry the money here; the open rate drives the funnel and the click-to-open ratio, which is the honest read on whether the subject line worked.</p>
+      </div>
+      <div>
+        <h3>What is deliberately left out</h3>
+        <ul class="limits-list">
+          <li>List growth and churn month to month — the lifetime field replaces both with one number you control.</li>
+          <li>Refunds, payment fees and cost of goods — use net order value in "value per conversion" if you want net revenue.</li>
+          <li>Automated sequences sending on their own, unless you fold them into the sends-per-month figure.</li>
+          <li>Tax, since every figure is treated as pre-tax.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="source-line">Plan prices: Kit — kit.com/pricing (Free up to 10,000 subscribers; Creator $33/mo billed annually, $390/yr, at 1,000 subscribers; price scales with list size). GetResponse — getresponse.com/pricing (Starter $19/mo, $15.58/mo billed yearly at 1,000 contacts; unlimited sends). Both checked 13 December 2026. The calculator never uses these prices silently — you enter your own platform cost.</p>
+  </section>
+
+  <section class="faq wrap" id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+    <details>
+      <summary>How do I work out what my email list is worth?</summary>
+      <p>Take what one send brings in, divide by the number of subscribers, multiply by sends per month. That is revenue per subscriber per month. Multiply by the months a subscriber stays for a lifetime value, and by the list size for the whole list. The calculator runs all of it from your click and conversion rates.</p>
+    </details>
+    <details>
+      <summary>Should I multiply open rate by click rate?</summary>
+      <p>No. Both figures usually use delivered email as the denominator, so multiplying them counts the same reader twice. This page uses click rate against delivered email for clicks, then conversion rate against clicks for orders. Open rate drives the funnel and the click-to-open ratio.</p>
+    </details>
+    <details>
+      <summary>What counts as a good open rate or click rate?</summary>
+      <p>Apple's Mail Privacy Protection inflates opens for a large share of subscribers, so open rate is a weak benchmark — treat anything above 30% with suspicion on a consumer list. Click rate is harder to fake: 1–3% of delivered email is typical, 5% or more is strong. Your own trend matters more than the industry average.</p>
+    </details>
+    <details>
+      <summary>How is the subject line score calculated?</summary>
+      <p>The checker starts at 100 and subtracts for length past the phone cut-off, phrases on common spam lists, shouting capitals, repeated exclamation marks, currency symbols, too many emoji, fake Re: prefixes, raw links and invisible characters. It adds nothing for style. It is a heuristic for editing, not a prediction of inbox placement.</p>
+    </details>
+    <details>
+      <summary>Does a high subject score guarantee inbox placement?</summary>
+      <p>No. Placement depends mostly on sender reputation, authentication, complaint rates and list hygiene — things a subject line cannot see. A clean subject line only stops your own words from adding to the problem.</p>
+    </details>
+    <details>
+      <summary>Are my numbers sent anywhere?</summary>
+      <p>No. Both tools run entirely in your browser: no account, no tracking cookie, no network request. A share link stores your inputs in the URL, so it only carries what you choose to pass on.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">OpsMath — small calculators for people who run the numbers themselves.</p>
+    <p class="footer-note">Every calculation runs in your browser. No account, no tracking, no data leaves the page. Links to vendor pricing pages are labelled where they appear.</p>
+    <p class="footer-meta">Data checked 13 Dec 2026 · <a href="#method">Method</a> · <a href="#faq">FAQ</a></p>
+  </div>
+</footer>
+
+<noscript>
+  <p class="wrap noscript-note">Both tools need JavaScript to run. The formulas are listed in the Method section so you can reproduce them by hand.</p>
+</noscript>
+
+<script src="calc.js"></script>
+<script src="subject.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

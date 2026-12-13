@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription LTV &amp; Churn Calculator — What Is a Customer Worth?</title>
+<meta name="description" content="Free subscription LTV calculator. Enter your average revenue per customer, monthly churn, gross margin and acquisition cost, and see lifetime value, LTV:CAC, CAC payback and what a point of churn costs you. No sign-up, nothing leaves your browser.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://heeseong-1.github.io/saas-ltv-churn-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpsMath">
+<meta property="og:title" content="Subscription LTV &amp; Churn Calculator — what is a customer worth?">
+<meta property="og:description" content="Lifetime value on gross margin, LTV:CAC, CAC payback and the revenue your churn rate takes out every month.">
+<meta property="og:url" content="https://heeseong-1.github.io/saas-ltv-churn-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Subscription LTV &amp; Churn Calculator">
+<meta name="twitter:description" content="What a subscriber is worth, whether the acquisition cost comes back, and what one point of churn costs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M18 44V20h5l9 15 9-15h5v24h-5V28l-9 14-9-14v16z' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('opsmath-theme');
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) { /* storage blocked — default theme applies */ }
+  }());
+</script>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Subscription LTV & Churn Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "url": "https://heeseong-1.github.io/saas-ltv-churn-calculator/",
+  "description": "Calculate subscription lifetime value on gross margin, the LTV to CAC ratio, CAC payback months and the monthly revenue lost to churn, from your own ARPU, churn rate, margin and acquisition cost.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "dateModified": "2026-12-13",
+  "publisher": { "@type": "Organization", "name": "OpsMath" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is customer lifetime value calculated here?",
+      "acceptedAnswer": { "@type": "Answer", "text": "LTV is the gross profit a subscriber leaves behind over their whole life: revenue per customer per month, times your gross margin, times the average number of months they stay. A $42 subscription at 80% margin with 3.5% monthly churn keeps a customer for about 28.6 months, which is $960 of gross profit." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why divide by the churn rate to get customer lifetime?",
+      "acceptedAnswer": { "@type": "Answer", "text": "With a constant monthly churn rate, the average subscriber stays one divided by the churn rate in months. At 3.5% a month that is 28.6 months; at 5% it is 20 months. It is an average, not a promise: a few long-lived accounts pull it up." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use revenue or gross profit for LTV?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Gross profit. Revenue LTV flatters the number, because hosting, payment fees and support cost money on every customer. If your gross margin is 80%, a $1,000 revenue LTV is $800 of profit, and that is the figure that has to cover the acquisition cost." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good LTV to CAC ratio?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Three to one is the usual rule of thumb: a customer should return three times what it cost to win them. Under 1 means each new customer loses money, and between 1 and 3 leaves little room for overheads or a churn rate that gets worse." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator model expansion revenue?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It assumes a flat monthly revenue per customer, so upgrades and added seats are not counted. If expansion is a material part of your revenue, raise the average revenue per customer field to the level it settles at, and treat the result as conservative for churn that is offset by expansion." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my numbers sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation runs in your browser: no account, no tracking cookie, no network request. A share link puts your inputs in the URL itself, so it carries only what you choose to send." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="OpsMath home">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-name">OpsMath</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#method">Method</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <p class="eyebrow">Free tool · no sign-up · runs in your browser</p>
+    <h1>What is a subscriber actually worth?</h1>
+    <p class="lede">Put in what a customer pays, how fast they leave, what the product costs to run and what you spend to win one. You get lifetime value on gross margin, the LTV to CAC ratio, how many months the acquisition cost takes to come back, and the revenue your churn rate removes every month.</p>
+    <ul class="hero-points">
+      <li>LTV on gross profit, not vanity revenue</li>
+      <li>LTV:CAC and payback months</li>
+      <li>What a point of churn is worth</li>
+    </ul>
+  </section>
+
+  <section class="calc-section wrap" id="calculator" aria-labelledby="calc-heading">
+    <h2 id="calc-heading" class="visually-hidden">Subscription LTV and churn calculator</h2>
+
+    <div class="calc-grid">
+      <form class="panel form-panel" id="calcForm" novalidate>
+        <fieldset>
+          <legend>The subscriber base</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="customers">Active customers</label>
+              <input type="number" id="customers" name="customers" inputmode="decimal" min="0" step="1" value="1200">
+              <p class="hint">Paying accounts, not sign-ups or trials.</p>
+            </div>
+            <div class="field">
+              <label for="arpu">Average revenue <span class="unit">per customer / month</span></label>
+              <div class="input-money">
+                <span class="money-symbol" data-currency-symbol>$</span>
+                <input type="number" id="arpu" name="arpu" inputmode="decimal" min="0" step="1" value="42">
+              </div>
+              <p class="hint">MRR divided by paying customers. Seats and add-ons included.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="currency">Currency</label>
+              <select id="currency" name="currency">
+                <option value="USD">USD — US dollar</option>
+                <option value="EUR">EUR — euro</option>
+                <option value="GBP">GBP — pound sterling</option>
+                <option value="KRW">KRW — Korean won</option>
+              </select>
+              <p class="hint">Changes how results are shown, not the maths.</p>
+            </div>
+            <div class="field">
+              <label for="cac">Cost to win a customer <span class="unit">CAC</span></label>
+              <div class="input-money">
+                <span class="money-symbol" data-currency-symbol>$</span>
+                <input type="number" id="cac" name="cac" inputmode="decimal" min="0" step="1" value="180">
+              </div>
+              <p class="hint">Ad spend and sales cost ÷ new customers in the same period.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Retention and cost</legend>
+
+          <div class="field">
+            <label for="churnPct">Monthly churn</label>
+            <div class="range-row">
+              <input type="range" id="churnRange" min="0" max="20" step="0.1" value="3.5" aria-hidden="true" tabindex="-1">
+              <div class="input-suffix compact">
+                <input type="number" id="churnPct" name="churnPct" inputmode="decimal" min="0" max="100" step="0.1" value="3.5">
+                <span class="suffix">%</span>
+              </div>
+            </div>
+            <p class="hint">Customers who cancel or stop paying each month, as a share of the base. 3–5% is common for small B2B tools.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="marginPct">Gross margin</label>
+              <div class="input-suffix">
+                <input type="number" id="marginPct" name="marginPct" inputmode="decimal" min="0" max="100" step="1" value="80">
+                <span class="suffix">%</span>
+              </div>
+              <p class="hint">After hosting, payment fees and support — not after marketing.</p>
+            </div>
+            <div class="field">
+              <label for="churnNote">What counts as churn here</label>
+              <p class="hint" style="margin-top:4px">Logo churn: a customer who cancels. Downgrades that keep paying are not counted, so a revenue-churn figure would come out higher.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Update result</button>
+          <button class="btn btn-quiet" type="button" id="copyLinkBtn">Copy share link</button>
+          <button class="btn btn-quiet" type="button" id="printBtn">Print / PDF</button>
+          <button class="btn btn-quiet" type="button" id="resetBtn">Reset</button>
+        </div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="panel result-panel" id="resultPanel" aria-live="polite" aria-atomic="false" tabindex="-1">
+        <div class="result-head">
+          <p class="result-label">Lifetime value (gross profit)</p>
+          <p class="result-big" id="ltvValue">—</p>
+          <p class="result-sub" id="ltvSentence">—</p>
+          <p class="verdict" id="verdictPill"><span class="verdict-label" id="verdictLabel">—</span><span id="verdictText">—</span></p>
+        </div>
+
+        <dl class="kpi-grid">
+          <div class="kpi">
+            <dt>LTV : CAC</dt>
+            <dd id="ltvCac">—</dd>
+            <p class="kpi-note">3× is the usual floor</p>
+          </div>
+          <div class="kpi">
+            <dt>CAC payback</dt>
+            <dd id="cacPayback">—</dd>
+            <p class="kpi-note">months to earn the CAC back</p>
+          </div>
+          <div class="kpi">
+            <dt>Customer lifetime</dt>
+            <dd id="lifetime">—</dd>
+            <p class="kpi-note">average, at this churn rate</p>
+          </div>
+          <div class="kpi">
+            <dt>Revenue churned</dt>
+            <dd id="revenueChurned">—</dd>
+            <p class="kpi-note" id="customersChurnedNote">per month</p>
+          </div>
+        </dl>
+
+        <div class="breakdown">
+          <h3>How the lifetime value is built</h3>
+          <ul class="breakdown-list">
+            <li><span>Revenue per customer / month</span><b id="arpuOut">—</b></li>
+            <li><span>× gross margin</span><b id="grossProfitOut">—</b></li>
+            <li><span>× average lifetime</span><b id="lifetimeOut">—</b></li>
+            <li class="total"><span>Lifetime value</span><b id="ltvOut">—</b></li>
+            <li><span>− cost to win (CAC)</span><b id="cacOut" class="neg">—</b></li>
+            <li class="total"><span>Net per customer</span><b id="netLtvOut">—</b></li>
+          </ul>
+          <p class="fineprint" id="mrrLine">—</p>
+        </div>
+
+        <div class="scenarios">
+          <h3>If the churn rate is off</h3>
+          <table class="scenario-table">
+            <caption class="visually-hidden">Lifetime value and LTV to CAC at different churn rates</caption>
+            <thead>
+              <tr><th scope="col">Case</th><th scope="col">Lifetime</th><th scope="col">LTV</th><th scope="col">LTV:CAC</th></tr>
+            </thead>
+            <tbody id="scenarioBody">
+              <tr><th scope="row">Churn halves</th><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">As entered</th><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">Churn 50% worse</th><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="fineprint" id="scenarioNote">The same base, margin and acquisition cost, with the churn rate halved and raised by half.</p>
+        </div>
+
+        <div class="breakdown">
+          <h3>If you stopped selling today</h3>
+          <ul class="breakdown-list">
+            <li><span>Customers left after 12 months</span><b id="retained12">—</b></li>
+            <li><span>Annual churn</span><b id="annualChurn">—</b></li>
+            <li><span>Revenue from this base over 12 months</span><b id="revenue12">—</b></li>
+          </ul>
+          <p class="fineprint">No new customers, no expansion: what the current book keeps paying if nothing is sold. It is the floor the churn rate puts under next year.</p>
+        </div>
+
+        <p class="result-cta"><a href="#start">What moves churn and LTV in practice →</a></p>
+      </aside>
+    </div>
+
+    <div class="mobile-summary" aria-hidden="true">
+      <div class="ms-item"><span>LTV</span><b id="mLtv">—</b></div>
+      <div class="ms-item"><span>LTV:CAC</span><b id="mRatio">—</b></div>
+      <a class="ms-link" href="#resultPanel">See details</a>
+    </div>
+  </section>
+
+  <section class="affiliate-section wrap" id="start" aria-labelledby="affiliate-heading">
+    <div class="affiliate-head">
+      <h2 id="affiliate-heading">Two levers on these numbers</h2>
+      <p>Churn is moved by the emails and onboarding a customer gets after they pay, and acquisition cost comes down when customers bring the next ones. Plan prices checked 13 December 2026.</p>
+      <p>Links open each platform's own pricing page in a new tab.</p>
+    </div>
+    <div class="affiliate-grid">
+      <article class="affiliate-card">
+        <div class="affiliate-card-head">
+          <h3>systeme.io</h3>
+          <p class="tag">Email, funnels and courses in one</p>
+        </div>
+        <p class="affiliate-lede">One account for the retention sequence this page assumes: a welcome flow, a usage nudge, a win-back — instead of three separate subscriptions.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Free plan</span><span class="fact-value">2,000 contacts · unlimited emails</span></li>
+          <li><span class="fact-label">Entry paid plan</span><span class="fact-value">Startup · $17/mo</span></li>
+          <li><span class="fact-label">Limits</span><span class="fact-value">3 funnels · 1 course on free</span></li>
+        </ul>
+        <a class="btn btn-affiliate" href="https://systeme.io/pricing" rel="noopener" target="_blank">Open systeme.io pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+
+      <article class="affiliate-card">
+        <div class="affiliate-card-head">
+          <h3>Tapfiliate</h3>
+          <p class="tag">Referral and affiliate tracking</p>
+        </div>
+        <p class="affiliate-lede">For the other side of the ratio: a referral programme turns happy customers into the next ones, which is how CAC comes down without spending more on ads.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Entry plan</span><span class="fact-value">Launch · $99/mo ($83 billed yearly)</span></li>
+          <li><span class="fact-label">Trial</span><span class="fact-value">14 days</span></li>
+          <li><span class="fact-label">Connects to</span><span class="fact-value">Stripe, Shopify, Zapier</span></li>
+        </ul>
+        <a class="btn btn-affiliate" href="https://tapfiliate.com/pricing/" rel="noopener" target="_blank">Open Tapfiliate pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="method wrap" id="method" aria-labelledby="method-heading">
+    <h2 id="method-heading">How the numbers are worked out</h2>
+    <div class="method-grid">
+      <div>
+        <h3>Formulas</h3>
+        <ul class="formula-list">
+          <li><code>MRR = customers × ARPU</code></li>
+          <li><code>gross profit per customer = ARPU × margin</code></li>
+          <li><code>lifetime = 1 ÷ monthly churn</code></li>
+          <li><code>LTV = gross profit per customer × lifetime</code></li>
+          <li><code>LTV:CAC = LTV ÷ CAC</code></li>
+          <li><code>payback = CAC ÷ gross profit per customer</code></li>
+          <li><code>annual churn = 1 − (1 − monthly churn)¹²</code></li>
+        </ul>
+      </div>
+      <div>
+        <h3>What is deliberately left out</h3>
+        <ul class="limits-list">
+          <li>Expansion and downgrades — revenue per customer is held flat.</li>
+          <li>Fixed costs: salaries, tools and rent are not in gross margin, so the LTV here is not profit.</li>
+          <li>Seasonality — an average churn rate hides a bad January.</li>
+          <li>Time value of money: money that arrives in month 20 is worth less than money today.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Why churn dominates</h3>
+        <p>Lifetime value is inversely proportional to churn: halve the churn rate and a customer is worth twice as much, with no change to price or cost. That is why the table reruns your numbers at half and at one and a half times your churn instead of nudging the price — the churn assumption is the one that decides the answer.</p>
+      </div>
+    </div>
+    <p class="source-line">Plan prices: systeme.io — systeme.io/pricing (Free 2,000 contacts; Startup $17/mo; Webinar $47/mo; Unlimited $97/mo). Tapfiliate — tapfiliate.com/pricing (Launch $99/mo, $83/mo billed yearly; 14-day trial). Both checked 13 December 2026. These are examples for the cost fields; the calculator never uses them silently.</p>
+  </section>
+
+  <section class="faq wrap" id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+    <details>
+      <summary>How is customer lifetime value calculated here?</summary>
+      <p>Revenue per customer per month, times gross margin, times the average number of months a customer stays. A $42 subscription at 80% margin with 3.5% monthly churn keeps a customer about 28.6 months, which is $960 of gross profit — before the $180 it cost to win them.</p>
+    </details>
+    <details>
+      <summary>Why divide by the churn rate to get customer lifetime?</summary>
+      <p>With a constant monthly churn rate, the average subscriber stays one divided by that rate in months: 3.5% gives 28.6 months, 5% gives 20. It is an average — a few long-lived accounts pull it up and a burst of early cancellations pulls it down.</p>
+    </details>
+    <details>
+      <summary>Should I use revenue or gross profit for LTV?</summary>
+      <p>Gross profit. Revenue flatters the number because hosting, payment fees and support cost money on every customer. At an 80% margin a $1,000 revenue LTV is $800 of profit, and only that $800 has to cover the acquisition cost.</p>
+    </details>
+    <details>
+      <summary>What is a good LTV to CAC ratio?</summary>
+      <p>Three to one is the rule of thumb: a customer should return three times what it cost to win them. Below 1 every new customer loses money; between 1 and 3 there is little left for overheads or for a churn rate that gets worse.</p>
+    </details>
+    <details>
+      <summary>Does it model expansion revenue?</summary>
+      <p>No — revenue per customer is held flat, so upgrades and extra seats are not counted. If expansion matters to your numbers, set the average revenue per customer to the level it settles at, and read the result as conservative.</p>
+    </details>
+    <details>
+      <summary>Are my numbers sent anywhere?</summary>
+      <p>No. Everything runs in your browser: no account, no tracking cookie, no network request. A share link stores your inputs in the URL, so it carries only what you choose to send.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">OpsMath — small calculators for people who run the numbers themselves.</p>
+    <p class="footer-note">Every calculation runs in your browser. No account, no tracking, no data leaves the page. Links to vendor pricing pages are labelled where they appear.</p>
+    <p class="footer-meta">Data checked 13 Dec 2026 · <a href="#method">Method</a> · <a href="#faq">FAQ</a></p>
+  </div>
+</footer>
+
+<noscript>
+  <p class="wrap noscript-note">This calculator needs JavaScript to run. The formulas are listed in the Method section so you can reproduce them by hand.</p>
+</noscript>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# OpsMath — free calculators for automation, email and subscriptions
+
+Three small calculators for the decisions that are usually made on a feeling. Every one runs
+entirely in the browser: no account, no sign-up, no tracking, and no data leaves the page.
+
+**Live site: https://heeseong-1.github.io/**
+
+| Calculator | What it answers | Link |
+|---|---|---|
+| **Automation payback** | Does this automation / no-code workflow pay for itself, and when? Runs, minutes, hourly cost and error rate in; payback period, break-even runs and 12-month net out. | [Open](https://heeseong-1.github.io/automation-payback-calculator/) |
+| **Email list value + subject line check** | What one send is worth, what the list is worth over its lifetime, and whether the subject line survives a phone inbox. | [Open](https://heeseong-1.github.io/email-list-value-calculator/) |
+| **SaaS LTV & churn** | LTV on gross margin, LTV:CAC, CAC payback months, and the revenue your churn rate removes every month. | [Open](https://heeseong-1.github.io/saas-ltv-churn-calculator/) |
+
+## Notes
+
+- **Stack:** static HTML, CSS and vanilla JS. No framework, no build step at runtime, no font CDN
+  (Inter is self-hosted), no external requests from any page.
+- **Sharing:** each result can be shared as a link that carries the inputs in the URL fragment.
+- **Prices:** plan prices quoted on the tool pages are checked by hand and dated on the page.
+- **Affiliate links:** some outbound product links are affiliate links and are labelled as such
+  where they appear (`rel="sponsored nofollow"`). They never change what the visitor pays.
+- **Source layout:** `deploy/prepare.py` in the private working copy builds this static output;
+  this repository only holds the published files.
+
+## License
+
+The calculator logic and page code are published for reading and learning. The OpsMath name and
+copy are not licensed for reuse as-is.

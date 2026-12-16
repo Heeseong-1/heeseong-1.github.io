@@ -1,5 +1,5 @@
 /*!
- * OpsMath — Subject Line Pre-Check
+ * NumberGauge — Subject Line Pre-Check
  * Pure rules engine. No DOM access. Exposed as globalThis.SUBJ for tests.
  *
  * It scores a subject line out of 100 (higher is better) against checks that

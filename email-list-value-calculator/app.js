@@ -1,4 +1,4 @@
-/*! OpsMath — Email List Value Calculator & Subject Line Pre-Check · UI wiring */
+/*! NumberGauge — Email List Value Calculator & Subject Line Pre-Check · UI wiring */
 (function () {
   'use strict';
 
@@ -426,7 +426,7 @@
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     this.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
-    try { localStorage.setItem('opsmath-theme', next); } catch (e) { /* ignore */ }
+    try { localStorage.setItem('numbergauge-theme', next); } catch (e) { /* ignore */ }
   });
 
   /* ---------- boot ---------- */

@@ -1,5 +1,5 @@
 /*!
- * OpsMath — Automation Payback Calculator
+ * NumberGauge — Automation Payback Calculator
  * Pure calculation engine. No DOM access. Exposed as globalThis.OPS for tests.
  *
  * Model (all figures monthly unless stated):

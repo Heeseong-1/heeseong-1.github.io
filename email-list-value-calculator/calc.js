@@ -1,5 +1,5 @@
 /*!
- * OpsMath — Email List Value Calculator
+ * NumberGauge — Email List Value Calculator
  * Pure calculation engine. No DOM access. Exposed as globalThis.LIST for tests.
  *
  * Model (monthly unless stated):

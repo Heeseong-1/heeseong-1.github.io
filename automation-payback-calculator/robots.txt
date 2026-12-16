@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://opmath.example/sitemap.xml
+Sitemap: https://numbergauge.com/sitemap.xml

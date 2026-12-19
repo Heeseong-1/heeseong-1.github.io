@@ -1,6 +1,8 @@
-# NumberGauge — free calculators for automation, email and subscriptions
+# NumberGauge — free calculators for automation, email, subscriptions and affiliates
 
-Three small calculators for the decisions that are usually made on a feeling. Every one runs
+[![NoLogin Verified](https://nologin.tools/badges/flat.svg)](https://nologin.tools/badge/numbergauge-com "Verified by NoLoginTools.org")
+
+Four small calculators for the decisions that are usually made on a feeling. Every one runs
 entirely in the browser: no account, no sign-up, no tracking, and no data leaves the page.
 
 **Live site: https://numbergauge.com/**
@@ -10,14 +12,16 @@ entirely in the browser: no account, no sign-up, no tracking, and no data leaves
 | **Automation payback** | Does this automation / no-code workflow pay for itself, and when? Runs, minutes, hourly cost and error rate in; payback period, break-even runs and 12-month net out. | [Open](https://numbergauge.com/automation-payback-calculator/) |
 | **Email list value + subject line check** | What one send is worth, what the list is worth over its lifetime, and whether the subject line survives a phone inbox. | [Open](https://numbergauge.com/email-list-value-calculator/) |
 | **SaaS LTV & churn** | LTV on gross margin, LTV:CAC, CAC payback months, and the revenue your churn rate removes every month. | [Open](https://numbergauge.com/saas-ltv-churn-calculator/) |
+| **Affiliate program profit** | Commission per referred customer, net LTV after commission, affiliate CAC, LTV:CAC, program ROI, break-even signups and the 12-month payout liability. | [Open](https://numbergauge.com/affiliate-program-profit-calculator/) |
 
 **Contact:** hello@numbergauge.com
 
 ## Notes
 
 - **Stack:** static HTML, CSS and vanilla JS. No framework, no build step at runtime, no font CDN
-  (Inter is self-hosted), no external requests from any page.
-- **Sharing:** each result can be shared as a link that carries the inputs in the URL fragment.
+  (Inter is self-hosted). Pages make no external requests except the NoLogin Verified badge image
+  on the home page.
+- **Sharing:** each result can be shared as a link that carries the inputs in the URL query string.
 - **Prices:** plan prices quoted on the tool pages are checked by hand and dated on the page.
 - **Affiliate links:** some outbound product links are affiliate links and are labelled as such
   where they appear (`rel="sponsored nofollow"`). They never change what the visitor pays.

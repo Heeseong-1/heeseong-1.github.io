@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliate Program Profit Calculator — Commission, CAC and ROI</title>
+<meta name="description" content="Free affiliate program profit calculator. Enter price, margin, commission rate and duration, refunds and churn to see commission per referred customer, net LTV, affiliate CAC, LTV:CAC, program ROI, break-even customers and the 12-month payout liability. No sign-up, nothing leaves your browser.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://numbergauge.com/affiliate-program-profit-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumberGauge">
+<meta property="og:title" content="Affiliate Program Profit Calculator — does your program pay?">
+<meta property="og:description" content="Commission per referred customer, net LTV, affiliate CAC, program ROI, break-even signups and the 12-month payout liability — all in your browser.">
+<meta property="og:url" content="https://numbergauge.com/affiliate-program-profit-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Affiliate Program Profit Calculator">
+<meta name="twitter:description" content="What commission really costs after margin, refunds and churn — with affiliate CAC, ROI and a stress test.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M20 44V20h5l14 17V20h5v24h-5L25 27v17z' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('numbergauge-theme');
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) { /* storage blocked — default theme applies */ }
+  }());
+</script>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Affiliate Program Profit Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "url": "https://numbergauge.com/affiliate-program-profit-calculator/",
+  "description": "Calculate affiliate commission per referred customer, net LTV after commission, affiliate CAC, LTV to CAC, program ROI, break-even referred customers and the 12-month payout liability from your own price, margin, commission and churn.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "dateModified": "2026-12-19",
+  "publisher": { "@type": "Organization", "name": "NumberGauge", "url": "https://numbergauge.com", "email": "hello@numbergauge.com" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is affiliate program ROI calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Program ROI is what the affiliate channel keeps after every cost it causes: gross profit from referred customers, minus commission, affiliate software and the admin or bonus budget, divided by those costs. If referred customers bring $1,000 of gross profit a month and commission plus software plus admin come to $200, the program returns 400%." }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as affiliate CAC?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Affiliate CAC is the total cost of winning one customer through the program: the commission paid on that customer over the commission schedule, plus the monthly software subscription and fixed admin cost, divided by the referred customers won in the month. It is compared with the lifetime gross profit of the customer to give LTV:CAC." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why subtract commission from gross profit instead of revenue?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because commission is usually quoted as a share of revenue, which makes it look smaller than it is. A 30% commission on an 80% gross margin takes about 38% of gross profit. Deducting commission from gross profit shows what is actually left to pay for hosting, salaries and everything else." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good LTV:CAC ratio for an affiliate program?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Three to one is the usual rule of thumb, the same as for paid acquisition: a referred customer should bring three times the gross profit the program spends to win them. This calculator also checks program ROI: under 100% the program pays for itself thinly, and a negative ROI means every referred customer loses money." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should affiliates be paid for life or a fixed number of months?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Lifetime commission grows with retention: on a $49 monthly product at 3.5% churn, a 30% lifetime commission is worth about $399 per customer, against $139 for a 12-month schedule. A fixed schedule keeps the payout liability bounded; the commission duration field shows the difference." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the monthly payout liability?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The commission this month's referred cohort will earn while it is due. The calculator shows the next 12 months (what a year of this cohort will be paid) and the whole commission schedule. On a 12-month schedule they are the same number." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my numbers sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation runs in your browser: no account, no tracking cookie, no network request. A share link puts your inputs in the URL, so it carries only what you choose to send." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="NumberGauge home">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-name">NumberGauge</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#method">Method</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <p class="eyebrow">Free tool · no sign-up · runs in your browser</p>
+    <h1>Does your affiliate program actually pay?</h1>
+    <p class="lede">Commission is easy to see and hard to price. Put in what a referred customer pays, your margin, the commission rate and how long it runs. You get what one referred customer keeps after commission, what the program really costs to win them, what each dollar of commission returns, and what this month's signups have already been promised.</p>
+    <ul class="hero-points">
+      <li>Net LTV after commission, on gross profit</li>
+      <li>Affiliate CAC, LTV:CAC and program ROI</li>
+      <li>12-month payout liability and a stress test</li>
+    </ul>
+  </section>
+
+  <section class="calc-section wrap" id="calculator" aria-labelledby="calc-heading">
+    <h2 id="calc-heading" class="visually-hidden">Affiliate program profit calculator</h2>
+
+    <div class="calc-grid">
+      <form class="panel form-panel" id="calcForm" novalidate>
+        <fieldset>
+          <legend>What a referred customer pays</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <span class="field-label" id="billingLabel">Billing model</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="billingLabel">
+                <label><input type="radio" name="billing" value="recurring" checked><span>Recurring</span></label>
+                <label><input type="radio" name="billing" value="onetime"><span>One-time</span></label>
+              </div>
+              <p class="hint">Recurring pays commission on renewals; one-time pays once.</p>
+            </div>
+            <div class="field">
+              <label for="price">Price <span class="unit" id="priceUnit">per customer / month</span></label>
+              <div class="input-money">
+                <span class="money-symbol" data-currency-symbol>$</span>
+                <input type="number" id="price" name="price" inputmode="decimal" min="0" step="1" value="49">
+              </div>
+              <p class="hint" id="priceHint">Average revenue from a referred customer each month.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="currency">Currency</label>
+              <select id="currency" name="currency">
+                <option value="USD">USD — US dollar</option>
+                <option value="EUR">EUR — euro</option>
+                <option value="GBP">GBP — pound sterling</option>
+                <option value="KRW">KRW — Korean won</option>
+              </select>
+              <p class="hint">Changes how results are shown, not the maths.</p>
+            </div>
+            <div class="field">
+              <label for="marginPct">Gross margin</label>
+              <div class="input-suffix">
+                <input type="number" id="marginPct" name="marginPct" inputmode="decimal" min="0" max="100" step="1" value="80">
+                <span class="suffix">%</span>
+              </div>
+              <p class="hint">After hosting, payment fees and support — not after marketing.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>The commission you pay</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <span class="field-label" id="commissionTypeLabel">Commission type</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="commissionTypeLabel">
+                <label><input type="radio" name="commissionType" value="percent" checked><span>Percent</span></label>
+                <label><input type="radio" name="commissionType" value="fixed"><span>Fixed $</span></label>
+              </div>
+              <p class="hint">A share of each payment, or a flat amount.</p>
+            </div>
+            <div class="field" data-show-commission="percent">
+              <label for="commissionPct">Commission rate</label>
+              <div class="input-suffix">
+                <input type="number" id="commissionPct" name="commissionPct" inputmode="decimal" min="0" max="100" step="1" value="30">
+                <span class="suffix">%</span>
+              </div>
+              <p class="hint">Share of each payment paid to the affiliate.</p>
+            </div>
+            <div class="field" data-show-commission="fixed" hidden>
+              <label for="commissionFixed">Fixed commission</label>
+              <div class="input-money">
+                <span class="money-symbol" data-currency-symbol>$</span>
+                <input type="number" id="commissionFixed" name="commissionFixed" inputmode="decimal" min="0" step="1" value="20">
+              </div>
+              <p class="hint">Flat amount paid to the affiliate per payment.</p>
+            </div>
+          </div>
+
+          <div class="field" data-show-billing="recurring">
+            <label for="commissionDuration">How long commission is paid</label>
+            <select id="commissionDuration" name="commissionDuration">
+              <option value="0">One-time — first payment only</option>
+              <option value="12" selected>12 months</option>
+              <option value="24">24 months</option>
+              <option value="-1">Lifetime of the customer</option>
+            </select>
+            <p class="hint">Every extra month adds to the payout liability and cuts net LTV — but only on customers who are still paying.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Referred customers</legend>
+
+          <div class="field">
+            <span class="field-label" id="volumeModeLabel">How you count referrals</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="volumeModeLabel">
+              <label><input type="radio" name="volumeMode" value="customers" checked><span>Customers / month</span></label>
+              <label><input type="radio" name="volumeMode" value="visits"><span>Visits × conversion</span></label>
+            </div>
+          </div>
+
+          <div class="field-row" style="margin-top:18px">
+            <div class="field" data-show-volume="customers">
+              <label for="referredCustomers">Referred customers <span class="unit">per month</span></label>
+              <input type="number" id="referredCustomers" name="referredCustomers" inputmode="decimal" min="0" step="1" value="25">
+              <p class="hint">New paying customers won through affiliates each month.</p>
+            </div>
+            <div class="field" data-show-volume="visits" hidden>
+              <label for="referredVisits">Affiliate visits <span class="unit">per month</span></label>
+              <input type="number" id="referredVisits" name="referredVisits" inputmode="decimal" min="0" step="100" value="2500">
+              <p class="hint">Clicks and visits that arrive through affiliate links.</p>
+            </div>
+            <div class="field" data-show-volume="visits" hidden>
+              <label for="conversionPct">Visit → customer conversion</label>
+              <div class="input-suffix">
+                <input type="number" id="conversionPct" name="conversionPct" inputmode="decimal" min="0" max="100" step="0.1" value="2">
+                <span class="suffix">%</span>
+              </div>
+              <p class="hint">Share of referred visits that become paying customers.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Program cost and leakage</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="softwareCost">Affiliate software <span class="unit">per month</span></label>
+              <div class="input-money">
+                <span class="money-symbol" data-currency-symbol>$</span>
+                <input type="number" id="softwareCost" name="softwareCost" inputmode="decimal" min="0" step="1" value="49">
+              </div>
+              <p class="hint">FirstPromoter or Rewardful Starter, for example: $49 a month.</p>
+            </div>
+            <div class="field">
+              <label for="fixedCost">Admin / bonus budget <span class="unit">per month</span></label>
+              <div class="input-money">
+                <span class="money-symbol" data-currency-symbol>$</span>
+                <input type="number" id="fixedCost" name="fixedCost" inputmode="decimal" min="0" step="10" value="100">
+              </div>
+              <p class="hint">Time spent recruiting and paying affiliates, spiffs and contest prizes.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="refundPct">Refund rate</label>
+              <div class="input-suffix">
+                <input type="number" id="refundPct" name="refundPct" inputmode="decimal" min="0" max="100" step="0.1" value="5">
+                <span class="suffix">%</span>
+              </div>
+              <p class="hint">Refunded customers pay no commission and bring in no revenue.</p>
+            </div>
+            <div class="field" data-show-billing="recurring">
+              <label for="churnPct">Monthly churn</label>
+              <div class="input-suffix">
+                <input type="number" id="churnPct" name="churnPct" inputmode="decimal" min="0" max="100" step="0.1" value="3.5">
+                <span class="suffix">%</span>
+              </div>
+              <p class="hint">Customers who cancel each month; average lifetime is 1 ÷ churn.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Update result</button>
+          <button class="btn btn-quiet" type="button" id="copyLinkBtn">Copy share link</button>
+          <button class="btn btn-quiet" type="button" id="printBtn">Print / PDF</button>
+          <button class="btn btn-quiet" type="button" id="resetBtn">Reset</button>
+        </div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+        <div class="form-note">
+          <h3>Reading the result</h3>
+          <ul>
+            <li><b>Program ROI under 100%</b> — the program still pays for itself, but thinly: one slow month or a higher commission rate turns it negative.</li>
+            <li><b>LTV:CAC under 3×</b> — commission plus software plus admin is eating more than a third of the gross profit a referred customer brings in.</li>
+            <li><b>Duration is the expensive dial</b> — lifetime commission on a low-churn product can cost three times a 12-month schedule.</li>
+          </ul>
+        </div>
+      </form>
+
+      <aside class="panel result-panel" id="resultPanel" aria-live="polite" aria-atomic="false" tabindex="-1">
+        <div class="result-head">
+          <p class="result-label">Monthly contribution profit</p>
+          <p class="result-big" id="resultProfit">—</p>
+          <p class="result-sub" id="resultSentence">—</p>
+          <p class="verdict" id="verdictPill"><span class="verdict-label" id="verdictLabel">—</span><span id="verdictText">—</span></p>
+        </div>
+
+        <dl class="kpi-grid">
+          <div class="kpi">
+            <dt>Program ROI</dt>
+            <dd id="roiValue">—</dd>
+            <p class="kpi-note">monthly return on every program cost</p>
+          </div>
+          <div class="kpi">
+            <dt>LTV : CAC</dt>
+            <dd id="ltvCacValue">—</dd>
+            <p class="kpi-note">3× is the usual floor</p>
+          </div>
+          <div class="kpi">
+            <dt>Affiliate CAC</dt>
+            <dd id="cacValue">—</dd>
+            <p class="kpi-note">commission + software + admin per referred customer</p>
+          </div>
+          <div class="kpi">
+            <dt>Kept per $1 of commission</dt>
+            <dd id="keptValue">—</dd>
+            <p class="kpi-note">net profit after every program cost</p>
+          </div>
+        </dl>
+
+        <div class="breakdown">
+          <h3>What one referred customer is worth</h3>
+          <ul class="breakdown-list">
+            <li><span>Lifetime revenue (after refunds)</span><b id="revOut">—</b></li>
+            <li><span>× gross margin</span><b id="marginOut">—</b></li>
+            <li class="total"><span>Lifetime gross profit</span><b id="lifetimeGpOut">—</b></li>
+            <li><span>− total commission per referred customer</span><b id="commissionOut" class="neg">—</b></li>
+            <li class="total"><span>Net LTV after commission</span><b id="netLtvOut">—</b></li>
+            <li><span>Net revenue after commission</span><b id="netRevenueOut">—</b></li>
+            <li><span>Commission as a share of revenue</span><b id="commShareOut">—</b></li>
+            <li><span>Commission payments</span><b id="commPaymentsOut">—</b></li>
+          </ul>
+          <p class="fineprint" id="priceLine">—</p>
+        </div>
+
+        <div class="breakdown">
+          <h3>The program as a whole — per month</h3>
+          <ul class="breakdown-list">
+            <li><span>Referred customers a month</span><b id="referredOut">—</b></li>
+            <li><span>Gross profit from referred customers</span><b id="monthlyGpOut">—</b></li>
+            <li><span>− commission payouts</span><b id="monthlyCommissionOut" class="neg">—</b></li>
+            <li><span>− affiliate software</span><b id="softwareOut" class="neg">—</b></li>
+            <li><span>− admin / bonus budget</span><b id="fixedOut" class="neg">—</b></li>
+            <li class="total"><span>Monthly contribution profit</span><b id="monthlyProfitOut">—</b></li>
+          </ul>
+          <p class="fineprint">Break-even to cover software and admin: <b id="breakEvenOut">—</b>.</p>
+        </div>
+
+        <div class="scenarios">
+          <h3>If signups or commission come in worse</h3>
+          <table class="scenario-table">
+            <caption class="visually-hidden">Program ROI and monthly profit with 50% fewer signups and 1.5 times the commission</caption>
+            <thead>
+              <tr><th scope="col">Case</th><th scope="col">Signups / mo</th><th scope="col">ROI</th><th scope="col">Profit / mo</th></tr>
+            </thead>
+            <tbody id="scenarioBody">
+              <tr><th scope="row">As entered</th><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="fineprint" id="scenarioNote">Same price, margin, refund and churn, with the referrals and the commission pushed.</p>
+        </div>
+
+        <div class="breakdown">
+          <h3>This month's cohort over 12 months</h3>
+          <ul class="breakdown-list">
+            <li class="total"><span>12-month cumulative contribution profit</span><b id="cohort12Out">—</b></li>
+            <li><span>Commission on this month's cohort, next 12 months</span><b id="payout12Out">—</b></li>
+            <li><span>Commission on this month's cohort, whole schedule</span><b id="cohortCommissionOut">—</b></li>
+          </ul>
+          <table class="scenario-table" aria-label="Cohort contribution by month">
+            <thead>
+              <tr><th scope="col">Month</th><th scope="col">Commission</th><th scope="col">Net</th><th scope="col">Cumulative</th></tr>
+            </thead>
+            <tbody id="cohortBody">
+              <tr><th scope="row">Month 1</th><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="fineprint" id="cohortNote">—</p>
+        </div>
+
+        <p class="result-cta"><a href="/saas-ltv-churn-calculator/">Check the subscriber LTV these commissions are paid out of →</a></p>
+      </aside>
+    </div>
+
+    <div class="mobile-summary" aria-hidden="true">
+      <div class="ms-item"><span>Profit / mo</span><b id="mProfit">—</b></div>
+      <div class="ms-item"><span>ROI</span><b id="mRoi">—</b></div>
+      <a class="ms-link" href="#resultPanel">See details</a>
+    </div>
+  </section>
+
+  <section class="partner-section wrap" aria-labelledby="partner-heading">
+    <div class="partner-box">
+      <div class="partner-copy">
+        <p class="partner-label">Recommended tool <span class="partner-chip">Affiliate link</span></p>
+        <h2 id="partner-heading">Running the program these numbers describe?</h2>
+        <p class="partner-text">FirstPromoter is affiliate and referral program software for SaaS — partner links, referred signups and recurring commissions tracked in one dashboard. Commission schedules like the one above are set there.</p>
+        <ul class="partner-facts">
+          <li>14-day free trial</li>
+          <li>No credit card required</li>
+          <li>Starter $49/mo</li>
+        </ul>
+      </div>
+      <div class="partner-action">
+        <a class="btn-partner" href="https://firstpromoter.com/?fpr=r7fix0" target="_blank" rel="sponsored nofollow noopener noreferrer">Try FirstPromoter<span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>
+        <p class="card-disclosure">Affiliate link — we may earn a commission.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="affiliate-section wrap" id="start" aria-labelledby="affiliate-heading">
+    <div class="affiliate-head">
+      <h2 id="affiliate-heading">Tools that run the program</h2>
+      <p>One tracks the referrals and pays the commission; the other can carry the product and the follow-up emails the commission is paid out of. Prices checked 19 December 2026.</p>
+      <p class="disclosure" id="affiliateDisclosure"><strong>Affiliate disclosure:</strong> the links on this page are affiliate links. If you subscribe through one, NumberGauge may earn a commission at no extra cost to you. It does not change the price you pay, and it does not change any number on this page.</p>
+    </div>
+    <div class="affiliate-grid">
+      <article class="affiliate-card">
+        <div class="affiliate-card-head">
+          <h3>Rewardful</h3>
+          <p class="tag">Referral and affiliate tracking</p>
+        </div>
+        <p class="affiliate-lede">Affiliate tracking built for Stripe subscriptions: referral links, recurring or fixed-term commissions, and a 0% transaction fee on attributed revenue.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Entry plan</span><span class="fact-value">Starter · $49/mo</span></li>
+          <li><span class="fact-label">Free trial</span><span class="fact-value">14 days</span></li>
+          <li><span class="fact-label">Transaction fee</span><span class="fact-value">0% on attributed revenue</span></li>
+        </ul>
+        <a class="btn btn-affiliate" href="https://www.rewardful.com/?via=98ce06" rel="sponsored nofollow noopener" target="_blank">Open Rewardful pricing<span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>
+        <p class="card-disclosure">Affiliate link — we may earn a commission.</p>
+      </article>
+
+      <article class="affiliate-card">
+        <div class="affiliate-card-head">
+          <h3>systeme.io</h3>
+          <p class="tag">Email, funnels and courses in one</p>
+        </div>
+        <p class="affiliate-lede">One account for the product, checkout and the follow-up emails that keep a referred customer paying long enough for the commission to pay off.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Free plan</span><span class="fact-value">2,000 contacts · unlimited emails</span></li>
+          <li><span class="fact-label">Entry paid plan</span><span class="fact-value">Startup · $17/mo</span></li>
+          <li><span class="fact-label">Limits</span><span class="fact-value">3 funnels · 1 course on free</span></li>
+        </ul>
+        <a class="btn btn-affiliate" href="https://systeme.io/?sa=sa028878128849dddd695d6ef7fad1f21a937ea770" rel="sponsored nofollow noopener" target="_blank">Open systeme.io pricing<span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>
+        <p class="card-disclosure">Affiliate link — we may earn a commission.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="method wrap" id="method" aria-labelledby="method-heading">
+    <h2 id="method-heading">How the numbers are worked out</h2>
+    <div class="method-grid">
+      <div>
+        <h3>Formulas</h3>
+        <ul class="formula-list">
+          <li><code>commission per payment = price × rate (or fixed $)</code></li>
+          <li><code>keep rate = 1 − refund rate</code></li>
+          <li><code>paying months = (1 − (1 − churn)ⁿ) ÷ churn</code></li>
+          <li><code>commission per customer = keep rate × commission × paying months in the commission window</code></li>
+          <li><code>lifetime gross profit = keep rate × price × margin ÷ churn</code></li>
+          <li><code>net LTV = lifetime gross profit − commission per customer</code></li>
+          <li><code>affiliate CAC = (commission payouts + software + fixed) ÷ referred customers</code></li>
+          <li><code>program ROI = monthly contribution ÷ (commission payouts + software + fixed)</code></li>
+          <li><code>break-even customers = (software + fixed) ÷ net LTV</code></li>
+        </ul>
+      </div>
+      <div>
+        <h3>What is deliberately left out</h3>
+        <ul class="limits-list">
+          <li>Cannibalisation — some referred customers would have bought anyway; that makes the real return lower.</li>
+          <li>Two-sided discounts and promo codes: put them in the admin budget, or lower the price.</li>
+          <li>Payout processing and payment-processor fees — they belong in gross margin.</li>
+          <li>Expansion revenue: revenue per customer is held flat.</li>
+          <li>Time value of money: a commission paid in month 20 is cheaper than one paid today.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Why commission duration decides the answer</h3>
+        <p>A referral fee on the first payment is paid once and is easy to price. A recurring commission keeps being paid on every renewal, so its cost grows with retention — the same thing that makes the customer valuable. On a $49 monthly product at 3.5% churn, a 30% commission is about $139 per customer over 12 months and about $399 for life. The duration selector exists because that gap is usually where an affiliate programme stops paying.</p>
+      </div>
+    </div>
+    <p class="source-line">Plan prices: FirstPromoter — firstpromoter.com/pricing (Starter $49/mo or $490/yr; Business $99/mo or $990/yr; 14-day free trial, no credit card). Rewardful — rewardful.com/pricing (Starter $49/mo, Growth $99/mo, Enterprise $149+/mo, 14-day trial, 0% transaction fee). Both checked 19 December 2026. systeme.io — systeme.io/pricing (Free 2,000 contacts; Startup $17/mo; Webinar $47/mo; Unlimited $97/mo), checked 13 December 2026. These are examples for the cost fields; the calculator never uses them silently.</p>
+  </section>
+
+  <section class="faq wrap" id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+    <details>
+      <summary>How is affiliate program ROI calculated?</summary>
+      <p>Program ROI is what the affiliate channel keeps after every cost it causes: gross profit from referred customers, minus commission, affiliate software and the admin or bonus budget, divided by those costs. If referred customers bring $1,000 of gross profit a month and commission plus software plus admin come to $200, the program returns 400%.</p>
+    </details>
+    <details>
+      <summary>What counts as affiliate CAC?</summary>
+      <p>Affiliate CAC is the total cost of winning one customer through the program: the commission paid on that customer over the commission schedule, plus the monthly software subscription and fixed admin cost, divided by the referred customers won in the month. It is compared with the lifetime gross profit of the customer to give LTV:CAC.</p>
+    </details>
+    <details>
+      <summary>Why subtract commission from gross profit instead of revenue?</summary>
+      <p>Because commission is usually quoted as a share of revenue, which makes it look smaller than it is. A 30% commission on an 80% gross margin takes about 38% of gross profit. Deducting commission from gross profit shows what is actually left to pay for hosting, salaries and everything else.</p>
+    </details>
+    <details>
+      <summary>What is a good LTV:CAC ratio for an affiliate program?</summary>
+      <p>Three to one is the usual rule of thumb, the same as for paid acquisition: a referred customer should bring three times the gross profit the program spends to win them. This calculator also checks program ROI: under 100% the program pays for itself thinly, and a negative ROI means every referred customer loses money.</p>
+    </details>
+    <details>
+      <summary>Should affiliates be paid for life or a fixed number of months?</summary>
+      <p>Lifetime commission grows with retention: on a $49 monthly product at 3.5% churn, a 30% lifetime commission is worth about $399 per customer, against $139 for a 12-month schedule. A fixed schedule keeps the payout liability bounded; the commission duration field shows the difference.</p>
+    </details>
+    <details>
+      <summary>What is the monthly payout liability?</summary>
+      <p>The commission this month's referred cohort will earn while it is due. The calculator shows the next 12 months (what a year of this cohort will be paid) and the whole commission schedule. On a 12-month schedule they are the same number.</p>
+    </details>
+    <details>
+      <summary>Are my numbers sent anywhere?</summary>
+      <p>No. Every calculation runs in your browser: no account, no tracking cookie, no network request. A share link puts your inputs in the URL, so it carries only what you choose to send.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">NumberGauge — small calculators for people who run the numbers themselves.</p>
+    <p class="footer-note">Every calculation runs in your browser. No account, no tracking, no data leaves the page. Affiliate links are marked where they appear.</p>
+    <p class="footer-meta">Contact: <a href="mailto:hello@numbergauge.com">hello@numbergauge.com</a></p>
+    <p class="footer-meta">Data checked 19 Dec 2026 · <a href="#method">Method</a> · <a href="#faq">FAQ</a> · <a href="/saas-ltv-churn-calculator/">Subscription LTV calculator</a></p>
+  </div>
+</footer>
+
+<noscript>
+  <p class="wrap noscript-note">This calculator needs JavaScript to run. The formulas are listed in the Method section so you can reproduce them by hand.</p>
+</noscript>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

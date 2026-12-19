@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NumberGauge — free calculators for automation, email and subscriptions</title>
-<meta name="description" content="Three free, no-sign-up calculators: the payback period of an automation project, what an email list is worth per send, and what a subscription customer is worth at your churn rate.">
+<title>NumberGauge — free calculators for automation, email, subscriptions and affiliates</title>
+<meta name="description" content="Four free, no-sign-up calculators: the payback period of an automation project, what an email list is worth per send, what a subscription customer is worth at your churn rate, and whether an affiliate program pays after commission.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://numbergauge.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NumberGauge">
-<meta property="og:title" content="NumberGauge — free calculators for automation, email and subscriptions">
-<meta property="og:description" content="Payback maths for automation projects, list value for email, and lifetime value for subscriptions. All run entirely in your browser.">
+<meta property="og:title" content="NumberGauge — free calculators for automation, email, subscriptions and affiliates">
+<meta property="og:description" content="Payback maths for automation projects, list value for email, lifetime value for subscriptions, and affiliate program ROI. All run entirely in your browser.">
 <meta property="og:url" content="https://numbergauge.com/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M20 44V20h5l14 17V20h5v24h-5L25 27v17z' fill='white'/%3E%3C/svg%3E">
@@ -34,7 +34,7 @@ header.site{border-bottom:1px solid var(--line)}
 main{padding:56px 0 24px}
 h1{font-size:clamp(34px,5vw,52px);font-weight:780;line-height:1.12;letter-spacing:-.025em;margin:0;max-width:18ch}
 .lede{margin:18px 0 0;font-size:clamp(16px,2vw,18.5px);color:var(--soft);max-width:62ch}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:34px;align-items:stretch}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));margin-top:34px;align-items:stretch}
 a.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;color:inherit;text-decoration:none;box-shadow:var(--shadow);transition:border-color .15s ease,transform .1s ease}
 a.card:hover,a.card:focus-visible{border-color:var(--accent)}
 a.card:active{transform:translateY(1px)}
@@ -45,6 +45,11 @@ a.card p{margin:0;color:var(--soft);font-size:.95rem}
 .ph-badge{display:inline-flex;align-items:center;gap:9px;max-width:100%;margin-top:20px;padding:8px 14px 8px 9px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);text-decoration:none;font-size:13.5px;font-weight:500;line-height:1.2;box-shadow:var(--shadow);transition:border-color .15s ease,transform .1s ease}
 .ph-badge:hover,.ph-badge:focus-visible{border-color:var(--accent)}
 .ph-badge:active{transform:translateY(1px)}
+.badges{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:20px}
+.badges .ph-badge{margin-top:0}
+.nl-badge{display:inline-flex;align-items:center;border-radius:4px;line-height:0;text-decoration:none}
+.nl-badge:hover,.nl-badge:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nl-badge img{display:block;width:118px;height:20px}
 .ph-mark{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#ff6154;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.02em}
 .ph-badge strong{font-weight:700}
 .ph-out{flex:none;color:var(--mute);font-size:12px}
@@ -77,12 +82,17 @@ footer .fb{color:var(--fg);font-weight:600;font-size:14px}
 </header>
 <main class="wrap">
   <h1>Free numbers before you commit.</h1>
-  <p class="lede">Three calculators for the decisions that are usually made on a feeling: whether an automation project pays for itself, what an email list is actually worth, and what a subscriber leaves behind after the acquisition cost. No account, no tracking — the maths runs in your browser.</p>
-  <a class="ph-badge" href="https://www.producthunt.com/posts/numbergauge" target="_blank" rel="noopener noreferrer">
-    <span class="ph-mark" aria-hidden="true">P</span>
-    <span>Live on <strong>Product Hunt</strong></span>
-    <span class="ph-out" aria-hidden="true">↗</span>
-  </a>
+  <p class="lede">Four calculators for the decisions that are usually made on a feeling: whether an automation project pays for itself, what an email list is actually worth, what a subscriber leaves behind after the acquisition cost, and whether an affiliate program pays for itself after commission. No account, no tracking — the maths runs in your browser.</p>
+  <div class="badges">
+    <a class="ph-badge" href="https://www.producthunt.com/posts/numbergauge" target="_blank" rel="noopener noreferrer">
+      <span class="ph-mark" aria-hidden="true">P</span>
+      <span>Live on <strong>Product Hunt</strong></span>
+      <span class="ph-out" aria-hidden="true">↗</span>
+    </a>
+    <a class="nl-badge" href="https://nologin.tools/badge/numbergauge-com" target="_blank" rel="noopener noreferrer">
+      <img src="https://nologin.tools/badges/flat.svg" alt="NoLogin Verified" title="Verified by NoLoginTools.org" width="118" height="20">
+    </a>
+  </div>
   <div class="grid">
     <a class="card" href="/automation-payback-calculator/">
       <span class="card-label">Automation</span>
@@ -100,6 +110,12 @@ footer .fb{color:var(--fg);font-weight:600;font-size:14px}
       <span class="card-label">Subscriptions</span>
       <h2>Subscription LTV &amp; churn calculator</h2>
       <p>Lifetime value on gross margin, LTV:CAC and payback months, plus the revenue your churn rate removes every month.</p>
+      <span class="card-go">Open the calculator &rarr;</span>
+    </a>
+    <a class="card" href="/affiliate-program-profit-calculator/">
+      <span class="card-label">Affiliates</span>
+      <h2>Affiliate program profit calculator</h2>
+      <p>Commission per referred customer, net LTV, affiliate CAC and program ROI — with the 12-month payout liability and a stress test.</p>
       <span class="card-go">Open the calculator &rarr;</span>
     </a>
   </div>

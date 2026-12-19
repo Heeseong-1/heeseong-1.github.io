@@ -423,6 +423,11 @@ html[data-theme="dark"] .btn-affiliate { color: #0b0f14; }
 html[data-theme="dark"] .btn-affiliate:hover { color: #06211f; }
 .card-disclosure { font-size: 11.5px; color: var(--text-mute); }
 
+
+.related-tool { margin-top: 14px; font-size: 14px; }
+.related-tool a { text-decoration: none; font-weight: 600; }
+.related-tool a:hover { text-decoration: underline; }
+
 /* ---------- method & faq ---------- */
 
 .method { padding-top: 56px; padding-bottom: 8px; }

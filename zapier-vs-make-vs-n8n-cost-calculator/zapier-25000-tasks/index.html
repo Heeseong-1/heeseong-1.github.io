@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zapier 25,000 tasks: $289/mo yearly ($433.50 monthly), no 25k plan — 2026</title>
+<meta name="description" content="Zapier has no 25,000-task tier: 24,999 tasks lands on the 50,000-task plan at $289/mo billed yearly ($3,468/yr) or $433.50/mo monthly ($5,202/yr). Same workload: Make $27.20/mo, Pabbly $48/mo.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/zapier-25000-tasks/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NumberGauge">
+<meta property="og:title" content="Zapier 25,000 tasks cost — NumberGauge">
+<meta property="og:description" content="Zapier has no 25,000-task tier: 24,999 tasks lands on the 50,000-task plan at $289/mo billed yearly ($3,468/yr) or $433.50/mo monthly ($5,202/yr). Same workload: Make $27.20/mo, Pabbly $48/mo.">
+<meta property="og:url" content="https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/zapier-25000-tasks/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Zapier 25,000 tasks: $289/mo yearly ($433.50 monthly), no 25k plan">
+<meta name="twitter:description" content="Zapier has no 25,000-task tier: 24,999 tasks lands on the 50,000-task plan at $289/mo billed yearly ($3,468/yr) or $433.50/mo monthly ($5,202/yr). Same workload: Make $27.20/mo, Pabbly $48/mo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M20 44V20h5l14 17V20h5v24h-5L25 27v17z' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('numbergauge-theme');
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) { /* storage blocked — default theme applies */ }
+  }());
+</script>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-top: 22px; font-size: 13px; color: var(--text-mute); }
+  .crumbs a { color: var(--text-soft); text-decoration: none; }
+  .crumbs a:hover { color: var(--text); text-decoration: underline; }
+  .crumbs [aria-current] { color: var(--text); }
+  .answer-section { padding-top: 26px; }
+  .answer-box { padding: 26px; }
+  .answer-box .result-big { font-size: clamp(32px, 5vw, 48px); }
+  .answer-box .result-sub { max-width: 74ch; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .updated-line { margin-top: 12px; font-size: 12.5px; color: var(--text-mute); }
+  .table-section, .tier-section, .related-section { padding-top: 44px; }
+  .table-section h2, .tier-section h2, .related-section h2 { font-size: clamp(22px, 2.7vw, 28px); font-weight: 760; }
+  .section-lede { margin-top: 10px; color: var(--text-soft); max-width: 80ch; font-size: 15px; }
+  .table-panel { padding: 16px 18px; margin-top: 16px; overflow-x: auto; }
+  .pseo-table thead th { text-align: right; }
+  .pseo-table thead th:first-child { text-align: left; }
+  .pseo-table td:first-child { text-align: left; }
+  .pseo-table tbody th { font-weight: 600; }
+  .tier-table tr.is-current th, .tier-table tr.is-current td { background: color-mix(in srgb, var(--accent) 9%, transparent); font-weight: 700; color: var(--text); }
+  .tier-table td { white-space: nowrap; }
+  .tier-notes { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+  .tier-notes li { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 14px; color: var(--text-soft); }
+  .tier-notes b { color: var(--text); }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; margin-top: 16px; }
+  .related-grid a { display: block; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 13px 15px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); }
+  .related-grid a:hover, .related-grid a:focus-visible { border-color: var(--accent); }
+  .related-grid .rel-label { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-mute); margin-bottom: 3px; }
+  .related-grid .rel-title { font-weight: 600; font-size: 14.5px; line-height: 1.35; }
+  .related-grid .rel-num { display: block; color: var(--accent-text); font-size: 13.5px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .related-more { margin-top: 14px; font-size: 14px; }
+  @media (max-width: 720px) {
+    body { padding-bottom: 0; }
+    .answer-box { padding: 20px; }
+    .table-panel { padding: 12px 12px; }
+    .pseo-table { font-size: 11.6px; }
+    .pseo-table th, .pseo-table td { padding: 6px 3px; }
+    .tier-table { font-size: 11.8px; }
+    .tier-table th, .tier-table td { padding: 6px 3px; }
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Zapier 25,000 tasks: $289/mo billed yearly ($433.50 monthly) — there is no 25,000-task plan",
+  "url": "https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/zapier-25000-tasks/",
+  "description": "Zapier has no 25,000-task tier: 24,999 tasks lands on the 50,000-task plan at $289/mo billed yearly ($3,468/yr) or $433.50/mo monthly ($5,202/yr). Same workload: Make $27.20/mo, Pabbly $48/mo.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "NumberGauge",
+    "url": "https://numbergauge.com/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Zapier vs Make vs n8n Cost Calculator",
+    "url": "https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NumberGauge",
+    "url": "https://numbergauge.com",
+    "email": "hello@numbergauge.com"
+  },
+  "breadcrumb": {
+    "@id": "https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/zapier-25000-tasks/#breadcrumb"
+  },
+  "mainEntity": {
+    "@id": "https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/zapier-25000-tasks/#faq"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/zapier-25000-tasks/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://numbergauge.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Zapier vs Make vs n8n Cost Calculator",
+      "item": "https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Zapier 25,000 tasks: $289/mo billed yearly ($433.50 monthly) — there is no 25,000-task plan",
+      "item": "https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/zapier-25000-tasks/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/zapier-25000-tasks/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Zapier cost for 25,000 tasks a month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no 25,000-task plan. The next published band is 50,000 tasks: $289 a month billed yearly ($3,468 a year) or $433.50 a month billed monthly ($5,202 a year) on Zapier Professional. Trigger steps are free; each action step uses one task."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do Make, n8n Cloud and Pabbly Connect charge for the same 25,000 tasks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 7,936 runs × 3 action steps with 5% retries (24,999 tasks, 33,332 Make credits, 8,333 n8n executions), billed yearly: Make Core $27.20/mo ($326.40/yr), Pabbly Connect Standard $48/mo ($576/yr) and n8n Cloud Pro $50/mo ($600/yr)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does Zapier's price jump after 50,000 tasks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 50,004 tasks (15,874 runs with 3 action steps and 5% retries) the plan moves to 100,000 tasks at $489/mo billed yearly ($733.50 monthly)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is yearly billing cheaper than monthly on the 50,000-task plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Monthly billing is $433.50 a month ($5,202 a year); yearly billing is $289 a month ($3,468 a year) — $1,734 less a year."
+      }
+    }
+  ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47719191f66348bab34674040b3b81ed"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip-link" href="#answer">Skip to the answer</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="NumberGauge home">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-name">NumberGauge</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="/zapier-vs-make-vs-n8n-cost-calculator/?r=7936">Calculator</a>
+      <a href="#tiers">Price tiers</a>
+      <a href="#method">Method</a>
+      <a href="#faq">FAQ</a>
+      <a href="/email-marketing-cost-calculator/">Email pricing</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <nav class="crumbs wrap" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/zapier-vs-make-vs-n8n-cost-calculator/">Zapier vs Make vs n8n cost calculator</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Zapier 25,000 tasks</span>
+  </nav>
+
+  <section class="hero wrap">
+    <p class="eyebrow">Price page · USD list prices checked 20 December 2026</p>
+    <h1>Zapier 25,000 tasks: $289/mo billed yearly ($433.50 monthly) — there is no 25,000-task plan</h1>
+    <p class="lede">Zapier has no 25,000-task plan. The Professional tiers step from 20,000 tasks ($189 a month billed yearly, $283.50 monthly) to 50,000 tasks, so a 25,000-task month lands on the 50,000-task plan: $289 a month billed yearly ($3,468 a year) or $433.50 a month billed monthly ($5,202 a year). The same 7,936 runs × 3 action steps, with a 5% retry allowance (24,999 tasks), is $27.20/mo on Make Core, $48/mo on Pabbly Connect Standard and $50/mo on n8n Cloud Pro, all billed yearly.</p>
+  </section>
+
+  <section class="wrap answer-section" id="answer">
+    <div class="answer-box panel">
+      <p class="result-label">The number</p>
+      <p class="result-big">$289/mo</p>
+      <p class="result-sub">Zapier · Professional · 50,000 tasks — $3,468 a year on yearly billing; $433.50 a month billed monthly ($5,202 a year).</p>
+      <dl class="kpi-grid">
+        <div class="kpi"><dt>Billed yearly</dt><dd>$289/mo</dd><p class="kpi-note">Professional · 50,000 tasks</p></div>
+        <div class="kpi"><dt>Billed monthly</dt><dd>$433.50/mo</dd><p class="kpi-note">$5,202 a year if you pay monthly</p></div>
+        <div class="kpi"><dt>Yearly total</dt><dd>$3,468/yr</dd><p class="kpi-note">saves $1,734 vs monthly billing ($5,202)</p></div>
+        <div class="kpi"><dt>Next price jump</dt><dd>100,000 tasks</dd><p class="kpi-note">→ $489/mo billed yearly ($733.50 monthly)</p></div>
+      </dl>
+      <p class="cta-row"><a class="btn btn-primary" href="/zapier-vs-make-vs-n8n-cost-calculator/?r=7936">Open the calculator with these numbers →</a><a class="btn btn-quiet" href="/zapier-vs-make-vs-n8n-cost-calculator/?r=7936&amp;b=monthly">Monthly-billing view</a></p>
+      <p class="updated-line">Share link opens <a href="/zapier-vs-make-vs-n8n-cost-calculator/">the Zapier vs Make vs n8n vs Pabbly calculator</a> with 7,936 runs a month, 3 action steps and a 5% retry rate already filled in.</p>
+    </div>
+  </section>
+
+  <section class="wrap table-section" aria-labelledby="compare-heading">
+    <h2 id="compare-heading">What the same workload costs on all four platforms</h2>
+    <p class="section-lede">Workload: 7,936 runs a month × 3 action steps with a 5% retry allowance = 24,999 Zapier/Pabbly tasks, 33,332 Make credits, 8,333 n8n executions. Billed yearly and billed monthly prices are both shown; prices are USD list prices checked 20 December 2026.</p>
+    <div class="panel table-panel">
+      <table class="scenario-table compare-table pseo-table">
+        <caption class="visually-hidden">Monthly cost billed yearly, annual cost, monthly cost billed monthly and annual saving against Zapier for Zapier, Make, n8n Cloud and Pabbly Connect at 24,999 tasks</caption>
+        <thead>
+          <tr><th scope="col">Tool · plan</th><th scope="col">$/mo billed yearly</th><th scope="col">$/yr</th><th scope="col">$/mo billed monthly</th><th scope="col">vs Zapier / yr</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="ct-name">Zapier</span><span class="ct-plan">Professional · 50,000 tasks · 24,999 tasks billed</span></th>
+            <td>$289</td><td>$3,468</td><td>$433.50</td><td class="">—</td>
+          </tr>
+          <tr class="is-best">
+            <th scope="row"><span class="ct-name">Make<span class="ct-badge">Cheapest</span></span><span class="ct-plan">Core · 20,000 credits + 14,000 extra · 33,332 credits billed</span></th>
+            <td>$27.20</td><td>$326.40</td><td>$31.99</td><td class="is-save">−$3,141.60 <span class="ct-pct">(91%)</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="ct-name">n8n Cloud</span><span class="ct-plan">Pro · 10,000 executions · 8,333 executions billed</span></th>
+            <td>$50</td><td>$600</td><td>$60</td><td class="is-save">−$2,868 <span class="ct-pct">(83%)</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="ct-name">Pabbly Connect</span><span class="ct-plan">Standard · 30,000 tasks (3 stacked) · 24,999 tasks billed</span></th>
+            <td>$48</td><td>$576</td><td>$57</td><td class="is-save">−$2,892 <span class="ct-pct">(83%)</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="fineprint">Yearly-billing columns use each vendor's annual price (÷ 12 for the monthly figure). Monthly-billing columns show the monthly list price. Savings compare the annual cost with Zapier's $3,468 a year (Professional · 50,000 tasks).</p>
+    </div>
+  </section>
+
+  <section class="wrap tier-section" id="tiers" aria-labelledby="tiers-heading">
+    <h2 id="tiers-heading">Zapier Professional tiers around 50,000 tasks</h2>
+    <p class="section-lede">Zapier Professional is priced in task bands: each band covers a fixed number of tasks a month and the price does not change inside the band. Triggers and polling are free; each action step uses one task.</p>
+    <div class="panel table-panel">
+      <table class="scenario-table tier-table">
+        <caption class="visually-hidden">Zapier Professional tiers around 50,000 tasks</caption>
+        <thead>
+          <tr><th scope="col">Tasks / month</th><th scope="col">$/mo billed yearly</th><th scope="col">$/mo billed monthly</th><th scope="col">Per task (yearly)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">10,000 tasks</th><td>$129</td><td>$193.50</td><td>$0.0129</td></tr>
+          <tr><th scope="row">20,000 tasks</th><td>$189</td><td>$283.50</td><td>$0.0095</td></tr>
+          <tr class="is-current"><th scope="row">50,000 tasks</th><td>$289</td><td>$433.50</td><td>$0.0058</td></tr>
+          <tr><th scope="row">100,000 tasks</th><td>$489</td><td>$733.50</td><td>$0.0049</td></tr>
+          <tr><th scope="row">200,000 tasks</th><td>$769</td><td>$1,149</td><td>$0.0038</td></tr>
+        </tbody>
+      </table>
+      <p class="fineprint">Highlighted row is the tier this page prices. Prices in USD; yearly-billing figures are annual prices ÷ 12 for the monthly figure.</p>
+    </div>
+    <ul class="tier-notes">
+      <li><b>No 25,000-task plan.</b> Zapier's Professional bands go from 20,000 tasks ($189/mo billed yearly, $283.50 monthly) straight to 50,000 tasks ($289/mo billed yearly, $433.50 monthly). A 25,000-task month pays for 50,000.</li>
+      <li><b>Where 25,000 lands.</b> At 3 action steps and a 5% retry rate, 6,349 runs is 20,000 tasks (the $189/mo band) and 6,350 runs is 20,003 tasks — already on the $289/mo 50,000-task band. 15,873 runs (50,000 tasks) is the edge of the 50,000-task plan; 15,874 runs (50,004 tasks) moves to 100,000 tasks at $489/mo billed yearly.</li>
+      <li><b>Yearly billing.</b> Paying yearly cuts this band from $433.50 to $289 a month: $1,734 saved a year (33%).</li>
+      <li><b>Free plan.</b> Zapier Free covers 100 tasks a month and two-step Zaps only (one action step). It does not come close to 25,000 tasks.</li>
+    </ul>
+  </section>
+
+  <section class="wrap related-section" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related price pages</h2>
+    <div class="related-grid">
+      <a href="/zapier-vs-make-vs-n8n-cost-calculator/zapier-10000-tasks/"><span class="rel-label">Same platform</span><span class="rel-title">Zapier 10,000 tasks</span><span class="rel-num">$129/mo billed yearly ($1,548/yr)</span></a>
+      <a href="/zapier-vs-make-vs-n8n-cost-calculator/zapier-5000-tasks/"><span class="rel-label">Same platform</span><span class="rel-title">Zapier 5,000 tasks</span><span class="rel-num">$89/mo billed yearly ($1,068/yr)</span></a>
+      <a href="/zapier-vs-make-vs-n8n-cost-calculator/zapier-2000-tasks/"><span class="rel-label">Same platform</span><span class="rel-title">Zapier 2,000 tasks</span><span class="rel-num">$49/mo billed yearly ($588/yr)</span></a>
+      <a href="/zapier-vs-make-vs-n8n-cost-calculator/make-40000-credits/"><span class="rel-label">Similar workload</span><span class="rel-title">Make 40,000 credits</span><span class="rel-num">$29/mo billed yearly ($348/yr)</span></a>
+      <a href="/zapier-vs-make-vs-n8n-cost-calculator/n8n-10000-executions/"><span class="rel-label">Similar workload</span><span class="rel-title">n8n Cloud 10,000 executions</span><span class="rel-num">$50/mo billed yearly ($600/yr)</span></a>
+      <a href="/zapier-vs-make-vs-n8n-cost-calculator/pabbly-10000-tasks/"><span class="rel-label">Similar workload</span><span class="rel-title">Pabbly Connect 10,000 tasks</span><span class="rel-num">$16/mo billed yearly ($192/yr)</span></a>
+    </div>
+    <p class="related-more"><a href="/zapier-vs-make-vs-n8n-cost-calculator/?r=7936">Run these numbers through the Zapier vs Make vs n8n vs Pabbly calculator →</a></p>
+  </section>
+
+  <section class="affiliate-section wrap" id="start" aria-labelledby="affiliate-heading">
+    <div class="affiliate-head">
+      <h2 id="affiliate-heading">Ready to pick one?</h2>
+      <p>The three platforms this comparison lands on, plus Albato — with the plan each starts at and how it counts usage. All prices checked 20 December 2026.</p>
+      <p class="disclosure" id="affiliateDisclosure"><strong>Disclosure:</strong> the Pabbly Connect and Albato links on this page are affiliate links — if you sign up through them, NumberGauge may earn a commission at no extra cost to you. The Make and n8n links are plain links to each vendor’s own pricing page, with no commission. An affiliate link never changes the price you pay or any number on this page.</p>
+    </div>
+    <div class="affiliate-grid">
+      <article class="affiliate-card" data-provider="make">
+        <div class="affiliate-card-head">
+          <h3>Make</h3>
+          <p class="tag">Visual builder · 3,500+ apps</p>
+        </div>
+        <p class="affiliate-lede">Best when the workflow is mostly “when this happens in one app, do that in another” and a non-developer has to maintain it.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Entry plan</span><span class="fact-value">Core · $9/mo billed annually ($10.59 monthly, 10,000 credits)</span></li>
+          <li><span class="fact-label">Billing unit</span><span class="fact-value">1 credit per module action — trigger included, routers free</span></li>
+          <li><span class="fact-label">Free tier</span><span class="fact-value">1,000 credits/month · 2 active scenarios</span></li>
+          <li><span class="fact-label">Extra credits</span><span class="fact-value">1,000-credit bundles at the plan’s rate</span></li>
+        </ul>
+        <a class="btn btn-affiliate" href="https://www.make.com/en/pricing" rel="noopener" target="_blank">Open Make pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+
+      <article class="affiliate-card" data-provider="n8n">
+        <div class="affiliate-card-head">
+          <h3>n8n</h3>
+          <p class="tag">Code-friendly · self-host option</p>
+        </div>
+        <p class="affiliate-lede">Best when the workflow needs real logic, an AI step, or you want the option to self-host later without rebuilding.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Entry plan</span><span class="fact-value">Starter · $20/mo billed annually ($24 monthly, 2,500 executions)</span></li>
+          <li><span class="fact-label">Billing unit</span><span class="fact-value">1 execution per workflow run, unlimited steps</span></li>
+          <li><span class="fact-label">Top Cloud plan</span><span class="fact-value">Pro · 50,000 executions · $120/mo billed annually</span></li>
+          <li><span class="fact-label">Free option</span><span class="fact-value">Community Edition, self-hosted</span></li>
+        </ul>
+        <a class="btn btn-affiliate" href="https://n8n.io/pricing/" rel="noopener" target="_blank">Open n8n pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+
+      <article class="affiliate-card" data-provider="pabbly">
+        <div class="affiliate-card-head">
+          <h3>Pabbly Connect</h3>
+          <p class="tag">2,000+ apps · lifetime option</p>
+        </div>
+        <p class="affiliate-lede">Best when the workflow runs at high volume: triggers and internal steps such as filters, routers and formatters never use up the monthly task count, and a one-time lifetime plan is available instead of a subscription.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Entry plan</span><span class="fact-value">Standard · $19/mo monthly ($16/mo billed yearly, 10,000 tasks)</span></li>
+          <li><span class="fact-label">Billing unit</span><span class="fact-value">1 task per action step; triggers and internal steps are free</span></li>
+          <li><span class="fact-label">Free tier</span><span class="fact-value">100 tasks/month · two-step workflows</span></li>
+          <li><span class="fact-label">Unlimited</span><span class="fact-value">Unlimited tasks (fair use) · $79/mo monthly ($69/mo yearly)</span></li>
+          <li><span class="fact-label">Lifetime</span><span class="fact-value">From $349 one-time (3,000 tasks/month)</span></li>
+        </ul>
+        <a class="btn btn-affiliate btn-partner" href="https://payments.pabbly.com/api/affurl/RVYZ07kQyUZ0Z1HUKZ1m/dbpbhUzIZ2fZ2kbpOq?target=9Z2AHyhSldo6KI1Fn" rel="sponsored nofollow noopener noreferrer" target="_blank">Try Pabbly Connect<span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>
+        <p class="card-disclosure">Affiliate link — we may earn a commission.</p>
+      </article>
+
+      <article class="affiliate-card" data-provider="albato">
+        <div class="affiliate-card-head">
+          <h3>Albato</h3>
+          <p class="tag">1,000+ apps · AI Copilot</p>
+        </div>
+        <p class="affiliate-lede">Best as a lower-cost Zapier alternative: 1,000+ apps in a visual builder, an AI Copilot that turns a plain description into a workflow, and a free plan with no time limit to test on.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Entry plan</span><span class="fact-value">Pro · $22/mo monthly ($15/mo billed annually, 1,000 transactions)</span></li>
+          <li><span class="fact-label">Billing unit</span><span class="fact-value">1 transaction per automation step after the trigger; triggers are free</span></li>
+          <li><span class="fact-label">Free tier</span><span class="fact-value">100 transactions/month · 5 active automations · 2 steps per automation</span></li>
+          <li><span class="fact-label">First purchase</span><span class="fact-value">20% off with code GIMME20%OFF</span></li>
+        </ul>
+        <a class="btn btn-affiliate btn-partner" href="https://albato.com/automate?fpr=heeseong-7e3b93" rel="sponsored nofollow noopener noreferrer" target="_blank">Try Albato<span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>
+        <p class="card-disclosure">Affiliate link — we may earn a commission.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="method wrap" id="method" aria-labelledby="method-heading">
+    <h2 id="method-heading">How these numbers are worked out</h2>
+    <div class="method-grid">
+      <div>
+        <h3>Formulas</h3>
+        <ul class="formula-list">
+          <li><code>tasks (Zapier, Pabbly) = runs × action steps × (1 + retry rate)</code></li>
+          <li><code>Make credits = runs × (action steps + 1) × (1 + retry rate)</code></li>
+          <li><code>n8n executions = runs × (1 + retry rate)</code></li>
+          <li><code>billable units are rounded up to the next whole unit</code></li>
+          <li><code>monthly cost = cheapest published plan that covers the units</code></li>
+          <li><code>annual cost = yearly price, or monthly price × 12</code></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Assumptions on this page</h3>
+        <ul class="limits-list">
+          <li>Workload: 7,936 runs a month × 3 action steps, 5 active workflows, 5% retry overhead.</li>
+          <li>Billable units: 24,999 Zapier tasks, 33,332 Make credits, 8,333 n8n executions, 24,999 Pabbly tasks.</li>
+          <li>Free plans are included when the workload fits (Zapier and Pabbly: 100 tasks and two steps; Make: 1,000 credits and 2 scenarios).</li>
+          <li>Left out: team seats and SSO, taxes, currency conversion, migration time, and self-hosted n8n server cost.</li>
+          <li>USD list prices checked 20 December 2026; sources on each vendor&#x27;s pricing page.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Why the prices differ</h3>
+        <p>Zapier, Pabbly Connect and Make all bill per step, but not the same step: Zapier and Pabbly skip the trigger, Make counts it. n8n Cloud bills one execution per run, so long workflows are cheaper there. On a 3-step workflow the same run count is 3 tasks on Zapier, 4 credits on Make, 1 execution on n8n Cloud and 3 tasks on Pabbly.</p>
+      </div>
+    </div>
+    <p class="source-line">Zapier — zapier.com/pricing (Professional tiers: 750 tasks $29.99/mo monthly or $19.99/mo billed annually; 1,500 $58.50 or $39; 2,000 $73.50 or $49; 5,000 $133.50 or $89; 10,000 $193.50 or $129; 20,000 $283.50 or $189; 50,000 $433.50 or $289; 100,000 $733.50 or $489; 200,000 $1,149 or $769; Free 100 tasks, two-step Zaps only; trigger steps free, one task per action). Make — make.com/en/pricing (Free 1,000 credits, 2 active scenarios; Core 10,000 credits $10.59/mo monthly or $9/mo billed annually; Core 300,000 credits $214.31 or $182.16; extra credits in 1,000-credit bundles at the plan rate). n8n — n8n.io/pricing (Cloud Starter 2,500 executions $24/mo monthly or $20/mo billed annually; Pro 10,000 $60 or $50; Pro 50,000 $144 or $120; no free Cloud plan). Pabbly Connect — pabbly.com/connect (Standard 10,000 tasks $19/mo monthly or $16/mo billed yearly, stackable; Unlimited $79 or $69; Free 100 tasks). USD list prices checked 20 December 2026; the calculator holds the full tier tables.</p>
+  </section>
+
+  <section class="faq wrap" id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+      <details>
+        <summary>How much does Zapier cost for 25,000 tasks a month?</summary>
+        <p>There is no 25,000-task plan. The next published band is 50,000 tasks: $289 a month billed yearly ($3,468 a year) or $433.50 a month billed monthly ($5,202 a year) on Zapier Professional. Trigger steps are free; each action step uses one task.</p>
+      </details>
+      <details>
+        <summary>What do Make, n8n Cloud and Pabbly Connect charge for the same 25,000 tasks?</summary>
+        <p>At 7,936 runs × 3 action steps with 5% retries (24,999 tasks, 33,332 Make credits, 8,333 n8n executions), billed yearly: Make Core $27.20/mo ($326.40/yr), Pabbly Connect Standard $48/mo ($576/yr) and n8n Cloud Pro $50/mo ($600/yr).</p>
+      </details>
+      <details>
+        <summary>Where does Zapier&#x27;s price jump after 50,000 tasks?</summary>
+        <p>At 50,004 tasks (15,874 runs with 3 action steps and 5% retries) the plan moves to 100,000 tasks at $489/mo billed yearly ($733.50 monthly).</p>
+      </details>
+      <details>
+        <summary>Is yearly billing cheaper than monthly on the 50,000-task plan?</summary>
+        <p>Yes. Monthly billing is $433.50 a month ($5,202 a year); yearly billing is $289 a month ($3,468 a year) — $1,734 less a year.</p>
+      </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">NumberGauge — small calculators for people who run the numbers themselves.</p>
+    <p class="footer-note">Every calculation runs in your browser. No account, no cookies — your inputs never leave the page; only cookieless page views are counted by Cloudflare Web Analytics. Links to vendor pricing pages are labelled where they appear.</p>
+    <p class="footer-meta">Contact: <a href="mailto:hello@numbergauge.com">hello@numbergauge.com</a></p>
+    <p class="footer-meta">Data checked 20 Dec 2026 · <a href="#method">Method</a> · <a href="#faq">FAQ</a> · <a href="/automation-payback-calculator/">Automation payback calculator</a> · <a href="/email-marketing-cost-calculator/">Email marketing cost calculator</a></p>
+    <div class="footer-badges" aria-label="As seen on">
+      <span class="footer-badges-label">As seen on</span>
+      <a class="footer-badge" href="https://postyourstartup.com/startup/numbergauge?ref=badge" target="_blank" rel="noopener"><img src="https://postyourstartup.com/api/badge/numbergauge?theme=light" alt="Featured on PostYourStartup" width="212" height="55"></a>
+      <a href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&amp;theme=light" alt="Featured on Fazier" width="182" height="43"></a>
+      <a href="https://openlaunch.co" target="_blank" rel="noopener" title="Featured on OpenLaunch — weekly product launches"><img src="https://openlaunch.co/badge.webp" alt="Featured on OpenLaunch" width="541" height="151" style="height:42px;width:auto"></a>
+      <a href="https://openhunts.com" target="_blank" rel="noopener" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width:195px;height:auto" width="486"></a>
+      <a href="https://toolscase.com/directory" target="_blank" rel="noopener"><img src="https://toolscase.com/badge/featured-on-toolscase.svg" alt="Featured on Toolscase" width="200" height="54"></a>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p class="wrap noscript-note">These numbers are static for the workload described above. To change runs, steps or billing, open the calculator, which needs JavaScript.</p>
+</noscript>
+
+<script>
+(function () {
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  var root = document.documentElement;
+  btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    btn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+    try { localStorage.setItem('numbergauge-theme', next); } catch (e) { /* ignore */ }
+  });
+}());
+</script>
+
+</body>
+</html>

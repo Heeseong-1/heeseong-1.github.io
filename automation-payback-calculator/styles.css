@@ -323,7 +323,7 @@ html[data-theme="dark"] .result-big { color: var(--accent-text); }
   background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
   border-radius: var(--radius-sm); padding: 11px 14px; margin-top: 14px;
 }
-.affiliate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+.affiliate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
 .affiliate-card {
   background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 22px; display: flex; flex-direction: column; gap: 12px;
@@ -335,7 +335,7 @@ html[data-theme="dark"] .result-big { color: var(--accent-text); }
 .affiliate-lede { font-size: 14.5px; color: var(--text-soft); }
 .affiliate-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13.5px; }
 .affiliate-facts li { display: flex; justify-content: space-between; gap: 14px; border-top: 1px dashed var(--border); padding-top: 8px; }
-.fact-label { color: var(--text-mute); }
+.fact-label { color: var(--text-mute); white-space: nowrap; flex: none; }
 .fact-value { text-align: right; font-weight: 500; }
 .btn-affiliate {
   margin-top: auto; align-self: flex-start;
@@ -390,7 +390,8 @@ html[data-theme="dark"] .btn-affiliate:hover { color: #06211f; }
 /* ---------- responsive ---------- */
 
 @media (max-width: 980px) {
-  .calc-grid, .affiliate-grid { grid-template-columns: 1fr; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .affiliate-grid { grid-template-columns: 1fr 1fr; }
   .method-grid { grid-template-columns: 1fr 1fr; }
 }
 

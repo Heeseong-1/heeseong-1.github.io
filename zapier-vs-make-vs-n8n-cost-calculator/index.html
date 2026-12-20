@@ -284,21 +284,20 @@
 
   <!-- ============================================================
        TOOLS / AFFILIATE SLOT
-       The three cards below are the only outbound product links on this page.
-       They are plain pricing links today (rel="noopener", no affiliate chip).
-       To turn one into an affiliate link later, change only that card:
-         <a class="btn btn-affiliate" href="..." rel="sponsored nofollow noopener" target="_blank">
-       add the "Affiliate link" chip to the card, add a
-       <p class="card-disclosure">Affiliate link — we may earn a commission.</p>
-       and update the disclosure paragraph under the section heading.
+       The four cards below are the only outbound product links on this page.
+       Make, n8n and Pabbly Connect are plain pricing links (rel="noopener").
+       Albato is an affiliate link: rel="sponsored nofollow noopener noreferrer",
+       an affiliate label in the button text, and a card-disclosure line.
+       To change one card, edit only that card, its card-disclosure line and
+       the disclosure paragraph under the section heading.
        ============================================================ -->
   <section class="affiliate-section wrap" id="start" aria-labelledby="affiliate-heading">
     <div class="affiliate-head">
       <h2 id="affiliate-heading">Ready to pick one?</h2>
-      <p>Three of the four platforms this comparison lands on, with the plan each starts at and how it counts usage. All prices checked 20 December 2026.</p>
-      <p class="disclosure" id="affiliateDisclosure"><strong>Disclosure:</strong> the links on this page are plain links to each vendor’s own pricing page, opened in a new tab. No affiliate links are used here yet. If that changes, the cards will say so here.</p>
+      <p>The three platforms this comparison lands on, plus Albato — with the plan each starts at and how it counts usage. All prices checked 20 December 2026.</p>
+      <p class="disclosure" id="affiliateDisclosure"><strong>Disclosure:</strong> only the Albato link on this page is an affiliate link — if you sign up through it, NumberGauge may earn a commission at no extra cost to you. The Make, n8n and Pabbly Connect links are plain links to each vendor’s own pricing page, with no commission. An affiliate link never changes the price you pay or any number on this page.</p>
     </div>
-    <div class="affiliate-grid three-up">
+    <div class="affiliate-grid">
       <article class="affiliate-card" data-provider="make">
         <div class="affiliate-card-head">
           <h3>Make</h3>
@@ -343,6 +342,22 @@
           <li><span class="fact-label">Lifetime</span><span class="fact-value">From $349 one-time (3,000 tasks/month)</span></li>
         </ul>
         <a class="btn btn-affiliate" href="https://www.pabbly.com/connect/" rel="noopener" target="_blank">Open Pabbly Connect pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+
+      <article class="affiliate-card" data-provider="albato">
+        <div class="affiliate-card-head">
+          <h3>Albato</h3>
+          <p class="tag">1,000+ apps · AI Copilot</p>
+        </div>
+        <p class="affiliate-lede">Best as a lower-cost Zapier alternative: 1,000+ apps in a visual builder, an AI Copilot that turns a plain description into a workflow, and a free plan with no time limit to test on.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Entry plan</span><span class="fact-value">Pro · $22/mo monthly ($15/mo billed annually, 1,000 transactions)</span></li>
+          <li><span class="fact-label">Billing unit</span><span class="fact-value">1 transaction per automation step after the trigger; triggers are free</span></li>
+          <li><span class="fact-label">Free tier</span><span class="fact-value">100 transactions/month · 5 active automations · 2 steps per automation</span></li>
+          <li><span class="fact-label">First purchase</span><span class="fact-value">20% off with code GIMME20%OFF</span></li>
+        </ul>
+        <a class="btn btn-affiliate btn-partner" href="https://albato.com/automate?fpr=heeseong-7e3b93" rel="sponsored nofollow noopener noreferrer" target="_blank">Try Albato<span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>
+        <p class="card-disclosure">Affiliate link — we may earn a commission.</p>
       </article>
     </div>
   </section>

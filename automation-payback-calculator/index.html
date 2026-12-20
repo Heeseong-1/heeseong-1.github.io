@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Automation Payback Calculator — Will This Automation Pay for Itself?</title>
-<meta name="description" content="Free automation payback calculator. Enter the hours a task eats, your hourly cost, the errors it causes and what a platform costs, and see the payback period, break-even run count and 12-month return. No sign-up, nothing leaves your browser.">
+<meta name="description" content="Free automation payback calculator. Enter the hours a task eats, your hourly cost, the errors it causes and what a platform costs, and see the payback period, break-even run count and 12-month return. No sign-up, no cookies: calculations run in your browser, and cookieless page views are counted by Cloudflare Web Analytics.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
@@ -71,7 +71,7 @@
     {
       "@type": "Question",
       "name": "Are my numbers sent anywhere?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation runs in your browser with no account, no cookies for tracking and no network request. The share link encodes your inputs in the URL itself, so it only carries what you choose to send." }
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation runs in your browser with no account and no cookies. The only request a page makes is a cookieless page view counted by Cloudflare Web Analytics. The share link encodes your inputs in the URL itself, so it only carries what you choose to send." }
     },
     {
       "@type": "Question",
@@ -81,6 +81,7 @@
   ]
 }
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47719191f66348bab34674040b3b81ed"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
 <a class="skip-link" href="#calculator">Skip to the calculator</a>
@@ -408,7 +409,7 @@
     </details>
     <details>
       <summary>Are my numbers sent anywhere?</summary>
-      <p>No. Everything runs in your browser: no account, no tracking cookie, no network request. A share link stores your inputs in the URL, so it only carries what you choose to send.</p>
+      <p>No. Everything runs in your browser: no account and no cookies. Your inputs are never sent anywhere — the only request a page makes is a cookieless page view counted by Cloudflare Web Analytics. A share link stores your inputs in the URL, so it only carries what you choose to send.</p>
     </details>
     <details>
       <summary>Why recommend Make, n8n and Pabbly Connect?</summary>
@@ -420,7 +421,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p class="footer-brand">NumberGauge — small calculators for people who run the numbers themselves.</p>
-    <p class="footer-note">Every calculation runs in your browser. No account, no tracking, no data leaves the page. Links to vendor pricing pages are labelled where they appear.</p>
+    <p class="footer-note">Every calculation runs in your browser. No account, no cookies — your inputs never leave the page; only cookieless page views are counted by Cloudflare Web Analytics. Links to vendor pricing pages are labelled where they appear.</p>
     <p class="footer-meta">Contact: <a href="mailto:hello@numbergauge.com">hello@numbergauge.com</a></p>
     <p class="footer-meta">Data checked 20 Dec 2026 · <a href="#method">Method</a> · <a href="#faq">FAQ</a></p>
     <p class="footer-badge"><a href="https://postyourstartup.com/startup/numbergauge?ref=badge" target="_blank"> <img src="https://postyourstartup.com/api/badge/numbergauge?theme=light" alt="Featured on PostYourStartup" width="212" height="55" /> </a></p>

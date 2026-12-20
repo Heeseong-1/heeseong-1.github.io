@@ -21,6 +21,18 @@ entirely in the browser: no account, no sign-up, no tracking, and no data leaves
 | **Zapier vs Make vs n8n cost** | Monthly runs, action steps, workflows and retry rate in; monthly and annual cost of Zapier, Make, n8n Cloud and Pabbly Connect, and annual savings against Zapier. | [Open](https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/) |
 | **Email marketing cost (Mailchimp vs AWeber vs Brevo vs Kit)** | Subscribers and emails per subscriber per month in; monthly and annual cost of Mailchimp Essentials and Standard, AWeber Lite and Plus, Brevo Starter and Kit Creator, and savings against Mailchimp Standard. | [Open](https://numbergauge.com/email-marketing-cost-calculator/) |
 
+### Price-tier pages (30)
+
+Under the two cost calculators there are 30 static price pages, one per tier or list size: 15 for
+automation (`/zapier-vs-make-vs-n8n-cost-calculator/zapier-5000-tasks/`, `make-10000-credits/`,
+`n8n-2500-executions/`, `pabbly-10000-tasks/` and neighbours) and 15 for email
+(`/email-marketing-cost-calculator/mailchimp-5000-subscribers/`, `aweber-10000-subscribers/`,
+`kit-5000-subscribers/`, `brevo-20000-emails/` and neighbours). Each page gives the exact price
+for that tier, the four- or six-plan comparison at the same workload, the bands around it, and a
+share link that opens the calculator with those inputs filled in. They are linked from the
+"Prices by tier" / "Prices by list size" section of each calculator and listed in `sitemap.xml`
+(37 URLs in total).
+
 **Contact:** hello@numbergauge.com
 
 ## Notes

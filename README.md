@@ -41,7 +41,7 @@ share link that opens the calculator with those inputs filled in. They are linke
   (Inter is self-hosted). Pages make no external requests except the directory badge images
   (NoLogin Verified, PostYourStartup, Fazier, OpenLaunch, OpenHunts, Toolscase) and the
   Cloudflare Web Analytics beacon.
-- **Sharing:** each result can be shared as a link that carries the inputs in the URL query string.
+- **Sharing:** each result can be shared as a link that carries the inputs in the URL query string. The two cost calculators (automation and email) also render a one-page summary card — current vs cheapest tool, annual savings and rate, comparison table, `numbergauge.com` watermark — to a PNG on an HTML5 canvas in the browser, with no server round-trip.
 - **Prices:** plan prices quoted on the tool pages are checked by hand and dated on the page.
 - **Affiliate links:** some outbound product links are affiliate links and are labelled as such
   where they appear (`rel="sponsored nofollow"`). They never change what the visitor pays.

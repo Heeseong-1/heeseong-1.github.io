@@ -257,6 +257,7 @@ html[data-theme="dark"] .btn-primary { color: #06211f; }
 .btn-primary:hover { background: var(--accent-strong); }
 .btn-quiet { background: transparent; color: var(--text-soft); border-color: var(--border-strong); }
 .btn-quiet:hover { color: var(--text); border-color: var(--text-mute); }
+.btn-quiet.is-done { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); }
 .form-status { margin-top: 12px; font-size: 13px; color: var(--accent-text); min-height: 20px; }
 
 /* ---------- results ---------- */

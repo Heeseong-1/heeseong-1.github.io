@@ -341,6 +341,438 @@
     return true;
   }
 
+  /* ---------- share link + summary PNG (all client-side) ---------- */
+
+  var SUMMARY_FILE = 'numbergauge-email-marketing-cost-summary.png';
+  var SC = {
+    page: '#f6f7f9', sheet: '#ffffff', border: '#e2e6ea', hairline: '#edf0f2',
+    text: '#12161c', textSoft: '#4b5563', textMute: '#6b7480',
+    accent: '#0f766e', accentStrong: '#0b5c56', accentSoft: '#e6f4f1', accentText: '#0a514c',
+    cardSoft: '#f5f7f9', danger: '#b42318', white: '#ffffff',
+    bandFrom: '#0f766e', bandTo: '#0b5c56'
+  };
+  var SFONT = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+  var SW = 1200;
+
+  function sFont(weight, size) { return weight + ' ' + size + 'px ' + SFONT; }
+
+  function sRoundRect(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function sEllipsize(ctx, text, font, maxW) {
+    ctx.font = font;
+    var str = String(text);
+    if (ctx.measureText(str).width <= maxW) return str;
+    var ell = '\u2026';
+    var lo = 0, hi = str.length;
+    while (lo < hi) {
+      var mid = Math.ceil((lo + hi) / 2);
+      if (ctx.measureText(str.slice(0, mid).replace(/\s+$/, '') + ell).width <= maxW) lo = mid;
+      else hi = mid - 1;
+    }
+    return str.slice(0, lo).replace(/\s+$/, '') + ell;
+  }
+
+  function sWrap(ctx, text, font, maxW, maxLines) {
+    ctx.font = font;
+    var words = String(text).split(/\s+/).filter(Boolean);
+    var lines = [], cur = '';
+    words.forEach(function (w) {
+      var next = cur ? cur + ' ' + w : w;
+      if (!cur || ctx.measureText(next).width <= maxW) cur = next;
+      else { lines.push(cur); cur = w; }
+    });
+    if (cur) lines.push(cur);
+    if (maxLines && lines.length > maxLines) {
+      var kept = lines.slice(0, maxLines - 1);
+      kept.push(sEllipsize(ctx, lines.slice(maxLines - 1).join(' '), font, maxW));
+      return kept;
+    }
+    return lines;
+  }
+
+  function sChips(ctx, ops, chips, x0, y, maxW) {
+    var font = sFont(600, 18);
+    ctx.font = font;
+    var padX = 14, h = 42, gap = 9, lineGap = 10;
+    var cx = x0, cy = y;
+    chips.forEach(function (chip) {
+      var w = Math.ceil(ctx.measureText(chip).width) + padX * 2;
+      if (cx > x0 && cx + w > x0 + maxW) { cx = x0; cy += h + lineGap; }
+      ops.push({ t: 'rr', x: cx, y: cy, w: w, h: h, r: h / 2, fill: SC.accentSoft });
+      ops.push({ t: 'text', text: chip, x: cx + padX, y: cy + h / 2 + 1, font: font, color: SC.accentText, align: 'left', baseline: 'middle' });
+      cx += w + gap;
+    });
+    return cy + h;
+  }
+
+  function buildSummaryLayout(ctx, r) {
+    var W = SW, M = 32, PAD = 56;
+    var X0 = M + PAD, X1 = W - M - PAD, CW = X1 - X0;
+    var ops = [];
+    var y = M + PAD;
+    var m = r.input;
+    var anchor = r.anchor;
+    var ch = r.cheapest;
+    var anchorName = anchor ? anchor.name : 'Mailchimp Standard';
+
+    function t(str, x, yy, font, color, align, baseline) {
+      ops.push({ t: 'text', text: String(str), x: x, y: yy, font: font, color: color, align: align || 'left', baseline: baseline || 'top' });
+    }
+
+    /* header */
+    ops.push({ t: 'rr', x: X0, y: y, w: 52, h: 52, r: 14, fill: SC.accent });
+    t('N', X0 + 26, y + 27, sFont(800, 30), SC.white, 'center', 'middle');
+    t('NumberGauge', X0 + 68, y + 11, sFont(800, 28), SC.text);
+    t('Free calculator · no sign-up', X1, y + 16, sFont(500, 19), SC.textMute, 'right');
+    y += 52 + 40;
+
+    /* title */
+    t('EMAIL MARKETING COST SUMMARY', X0, y, sFont(700, 17), SC.accentText);
+    y += 22 + 10;
+    var titleFont = sFont(780, 42);
+    var titleLines = sWrap(ctx, 'Mailchimp vs AWeber vs Brevo vs Kit', titleFont, CW, 2);
+    titleLines.forEach(function (ln, i) { t(ln, X0, y + i * 50, titleFont, SC.text); });
+    y += titleLines.length * 50 + 8;
+    var subFont = sFont(450, 21);
+    var subLines = sWrap(ctx, 'What this list costs across six plans — and what leaving Mailchimp Standard would save a year.', subFont, CW, 2);
+    subLines.forEach(function (ln, i) { t(ln, X0, y + i * 29, subFont, SC.textSoft); });
+    y += subLines.length * 29 + 26;
+
+    /* scenario chips */
+    var sendsLabel = fmtSends(m.sendsPerMonth) + (m.sendsPerMonth === 1 ? ' send per subscriber' : ' sends per subscriber');
+    var chips = [
+      NG.formatNumber(m.subscribers) + (m.subscribers === 1 ? ' subscriber' : ' subscribers'),
+      sendsLabel,
+      NG.formatNumber(r.usage.emailsPerMonth) + ' emails / month',
+      m.billing === 'annual' ? 'Annual billing' : 'Monthly billing'
+    ];
+    y = sChips(ctx, ops, chips, X0, y, CW) + 30;
+
+    /* current tool vs recommended tool */
+    var cardGap = 24;
+    var cardW = (CW - cardGap) / 2;
+    var cardInner = 28;
+
+    function cardContent(x, info) {
+      var list = [];
+      var tx = x + cardInner;
+      var tw = cardW - cardInner * 2;
+      var cy = cardInner;
+      function ct(str, xx, yy, font, color, align, baseline) {
+        list.push({ t: 'text', text: String(str), x: xx, y: yy, font: font, color: color, align: align || 'left', baseline: baseline || 'top' });
+      }
+      ct(info.overline, tx, cy, sFont(700, 15), info.overlineColor || SC.textMute);
+      cy += 18 + 10;
+      var nameFont = sFont(800, 30);
+      ct(sEllipsize(ctx, info.name, nameFont, tw), tx, cy, nameFont, SC.text);
+      cy += 36 + 4;
+      var planFont = sFont(500, 18);
+      var planLines = sWrap(ctx, info.plan || '—', planFont, tw, 2);
+      planLines.forEach(function (ln, i) { ct(ln, tx, cy + i * 24, planFont, SC.textSoft); });
+      cy += planLines.length * 24 + 18;
+      if (info.monthly === null || info.monthly === undefined) {
+        ct('Custom quote', tx, cy, sFont(800, 40), info.bigColor || SC.text);
+        cy += 46 + 8;
+      } else {
+        ct(money(info.monthly) + '/mo', tx, cy, sFont(800, 52), info.bigColor || SC.text);
+        cy += 60 + 4;
+      }
+      ct(info.annual === null || info.annual === undefined ? 'Contact sales for a quote' : money(info.annual) + ' a year', tx, cy, sFont(600, 22), SC.textSoft);
+      cy += 28;
+      return { ops: list, h: cy + cardInner };
+    }
+
+    var sameAsCurrent = ch.key === 'mailchimp-standard';
+    var anchorPlan = anchor
+      ? (anchor.planLabel + (anchor.coversSends ? '' : ' · over send cap'))
+      : '—';
+    var leftOps = cardContent(X0, {
+      overline: 'CURRENT TOOL',
+      name: anchorName,
+      plan: anchorPlan,
+      monthly: anchor ? anchor.monthly : null,
+      annual: anchor ? anchor.annual : null
+    });
+    var rightOps = cardContent(X0 + cardW + cardGap, {
+      overline: sameAsCurrent ? 'CHEAPEST · ALREADY YOUR TOOL' : 'RECOMMENDED · CHEAPEST',
+      overlineColor: SC.accentText,
+      name: ch.name,
+      plan: ch.planLabel + (ch.coversSends ? '' : ' · over send cap'),
+      monthly: ch.monthly,
+      annual: ch.annual,
+      bigColor: SC.accentStrong
+    });
+    var cardH = Math.max(leftOps.h, rightOps.h);
+    ops.push({ t: 'rr', x: X0, y: y, w: cardW, h: cardH, r: 22, fill: SC.cardSoft, stroke: SC.border, sw: 1 });
+    ops.push({ t: 'rr', x: X0 + cardW + cardGap, y: y, w: cardW, h: cardH, r: 22, fill: SC.accentSoft, stroke: 'rgba(15, 118, 110, 0.5)', sw: 2 });
+    leftOps.ops.forEach(function (o) { o.y += y; ops.push(o); });
+    rightOps.ops.forEach(function (o) { o.y += y; ops.push(o); });
+    y += cardH + 22;
+
+    /* annual savings band */
+    var bandH = 158;
+    ops.push({ t: 'grad', x: X0, y: y, w: CW, h: bandH, r: 22, from: SC.bandFrom, to: SC.bandTo });
+    var bx = X0 + 36;
+    var rx = X1 - 36;
+    var anchorEligible = !!(anchor && anchor.annual !== null && anchor.coversSends);
+    var savingsKnown = sameAsCurrent || (anchorEligible && ch.annual !== null);
+    var saving = savingsKnown ? (sameAsCurrent ? 0 : anchor.annual - ch.annual) : null;
+    if (savingsKnown && saving < 0) saving = 0;
+    t(savingsKnown ? 'ANNUAL SAVINGS vs MAILCHIMP STANDARD' : 'RECOMMENDED · ANNUAL COST', bx, y + 24, sFont(700, 16), 'rgba(255,255,255,0.8)');
+    var bigBandFont = sFont(800, 62);
+    var bigAmt = savingsKnown ? money(saving) : money(ch.annual);
+    t(bigAmt, bx, y + 52, bigBandFont, SC.white);
+    ctx.font = bigBandFont;
+    var amtW = ctx.measureText(bigAmt).width;
+    t(' a year', bx + amtW + 8, y + 52 + 36, sFont(600, 24), 'rgba(255,255,255,0.85)');
+    if (savingsKnown) {
+      var pct = (anchor && anchor.annual > 0) ? saving / anchor.annual : 0;
+      t(NG.formatPercent(pct, 0), rx, y + 52, bigBandFont, SC.white, 'right');
+      var note;
+      if (saving > 0.005) note = 'less than ' + anchorName + '\u2019s ' + money(anchor.annual) + ' a year';
+      else if (sameAsCurrent) note = anchorName + ' is already the cheapest';
+      else note = 'the same annual cost as ' + anchorName;
+      t(note, rx, y + 118, sFont(500, 19), 'rgba(255,255,255,0.85)', 'right');
+    } else {
+      var why = (!anchor || anchor.annual === null)
+        ? anchorName + ' is a custom quote at this list size'
+        : anchorName + ' does not cover this send volume';
+      t(why, rx, y + 88, sFont(500, 19), 'rgba(255,255,255,0.88)', 'right');
+      t('so there is no published saving to show yet', rx, y + 116, sFont(500, 19), 'rgba(255,255,255,0.75)', 'right');
+    }
+    y += bandH + 34;
+
+    /* comparison table */
+    t('All six plans at this list size', X0, y, sFont(700, 24), SC.text);
+    t('Cheapest highlighted', X1, y + 7, sFont(500, 16), SC.textMute, 'right');
+    y += 34 + 10;
+    var colName = X0 + 12;
+    var colMonth = X0 + 620;
+    var colAnnual = X0 + 800;
+    var colSaving = X1 - 12;
+    var hFont = sFont(700, 15);
+    t('PLAN', colName, y, hFont, SC.textMute);
+    t('MONTHLY', colMonth, y, hFont, SC.textMute, 'right');
+    t('ANNUAL', colAnnual, y, hFont, SC.textMute, 'right');
+    t('VS MAILCHIMP STD / YR', colSaving, y, hFont, SC.textMute, 'right');
+    y += 22 + 8;
+    ops.push({ t: 'line', x1: X0, y1: y, x2: X1, y2: y, color: SC.border, w: 1 });
+    y += 2;
+    var rowH = 52;
+    r.plans.forEach(function (p, idx) {
+      var rowTop = y;
+      if (p.cheapest) ops.push({ t: 'rr', x: X0 - 6, y: rowTop + 3, w: CW + 12, h: rowH - 6, r: 12, fill: SC.accentSoft });
+      var midY = rowTop + rowH / 2 + 1;
+      var nameFont = sFont(700, 20);
+      var planFont = sFont(500, 17);
+      ctx.font = nameFont;
+      var nameStr = p.name;
+      var nameW = ctx.measureText(nameStr).width;
+      var planLabel = p.custom ? 'Custom (contact sales)' : (p.planLabel + (p.coversSends ? '' : ' · over send cap'));
+      var planStr = ' · ' + planLabel;
+      var avail = (colMonth - 24) - (colName + nameW);
+      ctx.font = planFont;
+      if (ctx.measureText(planStr).width > avail) planStr = sEllipsize(ctx, planStr, planFont, Math.max(0, avail));
+      t(nameStr, colName, midY, nameFont, p.cheapest ? SC.accentStrong : SC.text, 'left', 'middle');
+      t(planStr, colName + nameW, midY + 1, planFont, SC.textSoft, 'left', 'middle');
+      t(p.monthly === null ? 'Custom' : money(p.monthly), colMonth, midY, sFont(600, 19), SC.text, 'right', 'middle');
+      t(p.annual === null ? 'Custom' : money(p.annual), colAnnual, midY, sFont(600, 19), SC.text, 'right', 'middle');
+      var sTxt = '—', sCol = SC.textMute;
+      if (p.key !== 'mailchimp-standard' && p.savingsVsAnchor !== null) {
+        if (p.savingsVsAnchor > 0.005) {
+          sTxt = '\u2212' + money(p.savingsVsAnchor) + (p.savingsPct !== null ? ' (' + NG.formatPercent(p.savingsPct, 0) + ')' : '');
+          sCol = SC.accentStrong;
+        } else if (p.savingsVsAnchor < -0.005) {
+          sTxt = '+' + money(-p.savingsVsAnchor);
+          sCol = SC.danger;
+        } else {
+          sTxt = '$0';
+        }
+      }
+      t(sTxt, colSaving, midY, sFont(700, 19), sCol, 'right', 'middle');
+      if (!p.cheapest && idx < r.plans.length - 1) {
+        ops.push({ t: 'line', x1: X0, y1: rowTop + rowH, x2: X1, y2: rowTop + rowH, color: SC.hairline, w: 1 });
+      }
+      y += rowH;
+    });
+    y += 28;
+
+    /* footnote + footer watermark */
+    var footFont = sFont(400, 16);
+    var footLines = sWrap(ctx, 'USD list prices checked 20 December 2026; taxes and add-ons excluded. Mailchimp annual = 12 × its monthly price.', footFont, CW, 2);
+    footLines.forEach(function (ln, i) { t(ln, X0, y + i * 22, footFont, SC.textMute); });
+    y += footLines.length * 22 + 18;
+    ops.push({ t: 'line', x1: X0, y1: y, x2: X1, y2: y, color: SC.border, w: 1 });
+    y += 22;
+    ops.push({ t: 'rr', x: X0, y: y, w: 38, h: 38, r: 10, fill: SC.accent });
+    t('N', X0 + 19, y + 20, sFont(800, 22), SC.white, 'center', 'middle');
+    t('numbergauge.com', X0 + 50, y + 3, sFont(800, 28), SC.accentStrong);
+    t('Free to use · no sign-up · runs in your browser', X1, y + 10, sFont(500, 18), SC.textMute, 'right');
+    y += 38;
+
+    var height = Math.round(y + PAD + M);
+    ops.unshift({ t: 'rr', x: M, y: M, w: W - 2 * M, h: height - 2 * M, r: 30, fill: SC.sheet, stroke: SC.border, sw: 1, shadow: true });
+    return { width: W, height: height, ops: ops };
+  }
+
+  function paintSummary(ctx, layout) {
+    ctx.clearRect(0, 0, layout.width, layout.height);
+    ctx.fillStyle = SC.page;
+    ctx.fillRect(0, 0, layout.width, layout.height);
+    layout.ops.forEach(function (op) {
+      if (op.t === 'rr') {
+        ctx.save();
+        if (op.shadow) { ctx.shadowColor = 'rgba(15, 23, 42, 0.10)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14; }
+        sRoundRect(ctx, op.x, op.y, op.w, op.h, op.r);
+        ctx.fillStyle = op.fill;
+        ctx.fill();
+        ctx.restore();
+        if (op.stroke) {
+          sRoundRect(ctx, op.x, op.y, op.w, op.h, op.r);
+          ctx.strokeStyle = op.stroke;
+          ctx.lineWidth = op.sw || 1;
+          ctx.stroke();
+        }
+      } else if (op.t === 'grad') {
+        sRoundRect(ctx, op.x, op.y, op.w, op.h, op.r);
+        var g = ctx.createLinearGradient(op.x, op.y, op.x + op.w, op.y);
+        g.addColorStop(0, op.from);
+        g.addColorStop(1, op.to);
+        ctx.fillStyle = g;
+        ctx.fill();
+      } else if (op.t === 'line') {
+        ctx.beginPath();
+        ctx.moveTo(op.x1, op.y1);
+        ctx.lineTo(op.x2, op.y2);
+        ctx.strokeStyle = op.color;
+        ctx.lineWidth = op.w || 1;
+        ctx.stroke();
+      } else if (op.t === 'text') {
+        ctx.font = op.font;
+        ctx.fillStyle = op.color;
+        ctx.textAlign = op.align || 'left';
+        ctx.textBaseline = op.baseline || 'top';
+        ctx.fillText(op.text, op.x, op.y);
+      }
+    });
+  }
+
+  function summaryLayoutNow() {
+    var r = NG.compute(readForm());
+    if (!r.hasVolume || !r.cheapest) return null;
+    var measure = document.createElement('canvas').getContext('2d');
+    return buildSummaryLayout(measure, r);
+  }
+
+  function buildSummaryCanvas(layout) {
+    var canvas = document.createElement('canvas');
+    canvas.width = layout.width;
+    canvas.height = layout.height;
+    paintSummary(canvas.getContext('2d'), layout);
+    return canvas;
+  }
+
+  function withSummaryFonts(fn) {
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+      document.fonts.ready.then(fn, fn);
+    } else {
+      fn();
+    }
+  }
+
+  var copyBtn = $('copyLinkBtn');
+  var summaryBtn = $('summaryBtn');
+
+  function flashButton(btn, label) {
+    if (!btn) return;
+    if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+    btn.textContent = label;
+    btn.classList.add('is-done');
+    if (btn.__ngTimer) window.clearTimeout(btn.__ngTimer);
+    btn.__ngTimer = window.setTimeout(function () {
+      btn.textContent = btn.getAttribute('data-label');
+      btn.classList.remove('is-done');
+      btn.__ngTimer = null;
+    }, 1800);
+  }
+
+  function copyShareLink() {
+    render(); // make sure the query string matches the inputs on screen
+    var url = location.href;
+    function done() {
+      flashButton(copyBtn, 'Copied!');
+      status.textContent = 'Copied! The link carries your inputs — nothing else.';
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, url.length);
+        var ok = document.execCommand && document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) { done(); return; }
+      } catch (e) { /* fall through */ }
+      status.textContent = 'Copy failed. The address bar already holds the shareable URL.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function saveSummaryPng() {
+    var pre = NG.compute(readForm());
+    if (!pre.hasVolume || !pre.cheapest) {
+      status.textContent = 'Add your subscribers first — the summary PNG needs a price to show.';
+      return;
+    }
+    withSummaryFonts(function () {
+      var layout = summaryLayoutNow();
+      if (!layout) return;
+      var canvas = buildSummaryCanvas(layout);
+      function download(url, revoke) {
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = SUMMARY_FILE;
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        if (revoke) window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+      function saved() {
+        flashButton(summaryBtn, 'Saved!');
+        status.textContent = 'Summary PNG saved — a one-page card with the plans, savings and source.';
+      }
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { download(canvas.toDataURL('image/png'), false); saved(); return; }
+          download(URL.createObjectURL(blob), true);
+          saved();
+        }, 'image/png');
+      } else {
+        download(canvas.toDataURL('image/png'), false);
+        saved();
+      }
+    });
+  }
+
   /* events */
   NUMBER_IDS.forEach(function (id) {
     var el = $(id);
@@ -378,16 +810,8 @@
 
   $('printBtn').addEventListener('click', function () { window.print(); });
 
-  $('copyLinkBtn').addEventListener('click', function () {
-    var url = location.href;
-    function done() { status.textContent = 'Link copied — it carries your inputs, nothing else.'; }
-    function fail() { status.textContent = 'Copy failed. The address bar already holds the shareable URL.'; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done, fail);
-    } else {
-      fail();
-    }
-  });
+  copyBtn.addEventListener('click', copyShareLink);
+  if (summaryBtn) summaryBtn.addEventListener('click', saveSummaryPng);
 
   $('themeToggle').addEventListener('click', function () {
     var root = document.documentElement;
@@ -403,5 +827,11 @@
   loadFromUrl();
   render();
 
-  window.NGEM_UI = { render: render, readForm: readForm, loadFromUrl: loadFromUrl };
+  window.NGEM_UI = {
+    render: render,
+    readForm: readForm,
+    loadFromUrl: loadFromUrl,
+    summaryLayout: summaryLayoutNow,
+    summaryCanvas: function () { var l = summaryLayoutNow(); return l ? buildSummaryCanvas(l) : null; }
+  };
 }());

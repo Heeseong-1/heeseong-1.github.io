@@ -2,6 +2,10 @@
 
 [![NoLogin Verified](https://nologin.tools/badges/flat.svg)](https://nologin.tools/badge/numbergauge-com "Verified by NoLoginTools.org")
 [![Featured on PostYourStartup](https://postyourstartup.com/api/badge/numbergauge?theme=light)](https://postyourstartup.com/startup/numbergauge?ref=badge "Featured on PostYourStartup")
+[![Featured on Fazier](https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light)](https://fazier.com "Featured on Fazier")
+[![Featured on OpenLaunch](https://openlaunch.co/badge.webp)](https://openlaunch.co "Featured on OpenLaunch")
+[![OpenHunts Club Member](https://cdn.openhunts.com/badges/club.webp)](https://openhunts.com "OpenHunts Club")
+[![Featured on Toolscase](https://toolscase.com/badge/featured-on-toolscase.svg)](https://toolscase.com/directory "Featured on Toolscase")
 
 Six small calculators for the decisions that are usually made on a feeling. Every one runs
 entirely in the browser: no account, no sign-up, no tracking, and no data leaves the page.
@@ -22,8 +26,9 @@ entirely in the browser: no account, no sign-up, no tracking, and no data leaves
 ## Notes
 
 - **Stack:** static HTML, CSS and vanilla JS. No framework, no build step at runtime, no font CDN
-  (Inter is self-hosted). Pages make no external requests except two directory badge images
-  (NoLogin Verified and PostYourStartup) in the footer.
+  (Inter is self-hosted). Pages make no external requests except the directory badge images
+  (NoLogin Verified, PostYourStartup, Fazier, OpenLaunch, OpenHunts, Toolscase) and the
+  Cloudflare Web Analytics beacon.
 - **Sharing:** each result can be shared as a link that carries the inputs in the URL query string.
 - **Prices:** plan prices quoted on the tool pages are checked by hand and dated on the page.
 - **Affiliate links:** some outbound product links are affiliate links and are labelled as such

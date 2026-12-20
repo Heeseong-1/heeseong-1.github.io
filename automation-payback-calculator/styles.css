@@ -382,9 +382,15 @@ html[data-theme="dark"] .btn-affiliate:hover { color: #06211f; }
 .footer-inner { display: grid; gap: 6px; }
 .footer-brand { font-weight: 600; font-size: 14.5px; }
 .footer-note, .footer-meta { font-size: 12.8px; color: var(--text-mute); }
-.footer-badge { margin-top: 8px; line-height: 0; }
-.footer-badge a { display: inline-block; }
-.footer-badge img { display: block; width: 212px; height: 55px; }
+.footer-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; }
+.footer-badges-label { flex: none; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-mute); }
+.footer-badges a { display: inline-flex; align-items: center; border-radius: 10px; line-height: 0; text-decoration: none; }
+.footer-badges a:hover, .footer-badges a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.footer-badges img { display: block; height: 42px; width: auto; }
+@media (max-width: 560px) {
+  .footer-badges { gap: 8px 10px; }
+  .footer-badges-label { flex-basis: 100%; }
+}
 .noscript-note { padding-top: 16px; padding-bottom: 24px; color: var(--warn); }
 
 /* ---------- responsive ---------- */
@@ -432,7 +438,7 @@ html[data-theme="dark"] .btn-affiliate:hover { color: #06211f; }
 }
 
 @media print {
-  .site-header, .site-nav, .theme-toggle, .form-actions, .affiliate-section, .site-footer .footer-meta, .footer-badge, .skip-link { display: none !important; }
+  .site-header, .site-nav, .theme-toggle, .form-actions, .affiliate-section, .site-footer .footer-meta, .footer-badges, .footer-badge, .skip-link { display: none !important; }
   body { background: #fff; color: #000; }
   .panel { box-shadow: none; break-inside: avoid; }
   .calc-grid { grid-template-columns: 1fr; }

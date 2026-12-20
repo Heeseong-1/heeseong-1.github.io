@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zapier vs Make vs n8n Cost Calculator — 2026 Pricing Comparison</title>
+<meta name="description" content="Free Zapier vs Make vs n8n vs Pabbly Connect cost calculator. Enter your monthly runs, steps per run, active workflows and retry rate to see each platform's monthly and annual bill, and how much you save a year against Zapier. No sign-up, no cookies: calculations run in your browser, and cookieless page views are counted by Cloudflare Web Analytics.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumberGauge">
+<meta property="og:title" content="Zapier vs Make vs n8n vs Pabbly — cost calculator">
+<meta property="og:description" content="What would your workflow cost on Zapier, Make, n8n Cloud and Pabbly Connect? Monthly and annual bill per tool, and savings vs Zapier.">
+<meta property="og:url" content="https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Zapier vs Make vs n8n Cost Calculator">
+<meta name="twitter:description" content="Enter runs, action steps and retries — see the monthly and annual cost of Zapier, Make, n8n Cloud and Pabbly Connect side by side.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M20 44V20h5l14 17V20h5v24h-5L25 27v17z' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('numbergauge-theme');
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) { /* storage blocked — default theme applies */ }
+  }());
+</script>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Zapier vs Make vs n8n Cost Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "url": "https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/",
+  "description": "Compare the monthly and annual cost of Zapier, Make, n8n Cloud and Pabbly Connect for the same automation workload: monthly runs, action steps per run, active workflows and retry rate in; monthly bill, annual bill and annual savings against Zapier out.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "dateModified": "2026-12-20",
+  "publisher": { "@type": "Organization", "name": "NumberGauge", "url": "https://numbergauge.com", "email": "hello@numbergauge.com" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does this Zapier vs Make vs n8n cost calculator work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It turns your workload into the billing unit each platform charges for. Zapier and Pabbly Connect count tasks (one per action step), Make counts credits (one per module, trigger included) and n8n Cloud counts executions (one per workflow run, however many steps it has). For each tool the calculator picks the cheapest published plan that covers those units, at monthly or yearly billing, and shows the monthly bill, the annual bill and the difference against Zapier." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is cheaper: Zapier, Make, n8n or Pabbly Connect?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on the workload, and the calculator shows the answer for yours. At small volumes the free tiers and Make Core (from $9 a month billed annually for 10,000 credits) are usually the cheapest. n8n Cloud charges per run rather than per step, so it gets relatively cheaper as workflows get longer. Pabbly Connect charges only for action steps, and its Unlimited plan at $69 a month billed yearly undercuts stacked plans from about 40,000 tasks a month." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Make need one more credit per run than Zapier or Pabbly Connect?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Make counts every module in a scenario, including the trigger module, as one credit. Zapier and Pabbly Connect leave the trigger out and charge only for action steps. Routers and error-handler modules are free on Make, and filters, routers and formatters are free on Pabbly Connect, so the gap is one credit per run on a simple workflow." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does annual billing save on each platform?",
+      "acceptedAnswer": { "@type": "Answer", "text": "On 20 December 2026 list prices, paying yearly cuts Zapier by about 33% (Professional from $29.99 to $19.99 a month), Make by 15%, n8n Cloud by 17% (Starter from $24 to $20 a month) and Pabbly Connect by 15% (Standard from $19 to $16 a month). The billing selector shows the same workload both ways." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the free plans included in the comparison?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, when the volume fits. Zapier's free plan includes 100 tasks a month but only two-step Zaps; Pabbly Connect's free plan includes 100 tasks a month and two-step workflows; Make's free plan includes 1,000 credits a month and at most 2 active scenarios. n8n Cloud has no free plan (14-day trial; the Community Edition is free if you self-host). The free-plan switch decides whether those tiers are used." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the retry rate affect the cost?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Every platform is billed again when a run is retried, so the calculator adds the retry overhead to the billable volume on all four tools: billable units = runs × (1 + retry rate). On Zapier a failed action that never succeeds is not charged, so its real bill can come in a little below the estimate." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is left out of the comparison?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Setup and migration time, feature differences beyond the plans used here, team seats and SSO (Zapier Team and Make Teams cost more per task), overage rates (the calculator rounds up to the next plan that covers the volume), the server cost of self-hosting n8n, taxes and currency conversion. Prices are USD list prices checked on 20 December 2026." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my numbers sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation runs in your browser: no account and no cookies. Your inputs are never sent anywhere — the only request a page makes is a cookieless page view counted by Cloudflare Web Analytics. A share link puts your inputs in the URL, so it carries only what you choose to send." }
+    }
+  ]
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47719191f66348bab34674040b3b81ed"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="NumberGauge home">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-name">NumberGauge</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#method">Method</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <p class="eyebrow">Free tool · no sign-up · runs in your browser</p>
+    <h1>Zapier vs Make vs n8n: which one actually costs less?</h1>
+    <p class="lede">Put in how many workflows you run a month, how many action steps each one takes and how many retries you allow. You get the monthly and annual bill for Zapier, Make, n8n Cloud and Pabbly Connect side by side — and what choosing another one would save against Zapier.</p>
+    <ul class="hero-points">
+      <li>Four tools priced on the same workload</li>
+      <li>Free-plan and annual-billing aware</li>
+      <li>Savings vs Zapier in dollars a year</li>
+    </ul>
+  </section>
+
+  <section class="calc-section wrap" id="calculator" aria-labelledby="calc-heading">
+    <h2 id="calc-heading" class="visually-hidden">Zapier vs Make vs n8n vs Pabbly Connect cost calculator</h2>
+
+    <div class="calc-grid">
+      <form class="panel form-panel" id="calcForm" novalidate>
+        <fieldset>
+          <legend>Your workload</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="runs">Workflow runs <span class="unit">per month</span></label>
+              <input type="number" id="runs" name="runs" inputmode="decimal" min="0" step="100" value="2000">
+              <p class="hint">One run is one trigger event that starts a workflow.</p>
+            </div>
+            <div class="field">
+              <label for="steps">Action steps <span class="unit">per run</span></label>
+              <input type="number" id="steps" name="steps" inputmode="decimal" min="0" step="1" value="3">
+              <p class="hint">App actions after the trigger — “add row → send email → post to Slack” is 3 steps.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="workflows">Active workflows</label>
+              <input type="number" id="workflows" name="workflows" inputmode="decimal" min="0" step="1" value="5">
+              <p class="hint">Scenarios on Make. Make’s free plan allows only 2 active scenarios.</p>
+            </div>
+            <div class="field">
+              <label for="retryPct">Retry / error overhead</label>
+              <div class="input-suffix">
+                <input type="number" id="retryPct" name="retryPct" inputmode="decimal" min="0" max="100" step="1" value="5">
+                <span class="suffix">%</span>
+              </div>
+              <p class="hint">Share of runs that error and get re-run. Re-runs are billed again on every platform.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Billing and free plans</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <span class="field-label" id="billingLabel">Billing cycle</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="billingLabel">
+                <label><input type="radio" name="billing" value="annual" checked><span>Annual</span></label>
+                <label><input type="radio" name="billing" value="monthly"><span>Monthly</span></label>
+              </div>
+              <p class="hint">Yearly billing cuts Zapier by about 33%, Make by 15%, n8n by 17% and Pabbly by 15%.</p>
+            </div>
+            <div class="field">
+              <span class="field-label" id="freeLabel">Use free plans when the volume fits</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="freeLabel">
+                <label><input type="radio" name="useFree" value="true" checked><span>Yes</span></label>
+                <label><input type="radio" name="useFree" value="false"><span>No — paid only</span></label>
+              </div>
+              <p class="hint">Zapier and Pabbly free: 100 tasks and two-step workflows only. Make free: 1,000 credits and 2 scenarios.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Update result</button>
+          <button class="btn btn-quiet" type="button" id="copyLinkBtn">Copy share link</button>
+          <button class="btn btn-quiet" type="button" id="printBtn">Print / PDF</button>
+          <button class="btn btn-quiet" type="button" id="resetBtn">Reset</button>
+        </div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+        <div class="form-note">
+          <h3>Reading the result</h3>
+          <ul>
+            <li><b>Steps change the ranking</b> — Zapier and Pabbly bill every action step, Make also bills the trigger module, while n8n bills one execution per run. Long workflows favour n8n; short, low-volume ones favour the free tiers and Make.</li>
+            <li><b>Free tiers are narrow</b> — 100 tasks (and two-step only) on Zapier and Pabbly, 1,000 credits and 2 active scenarios on Make. n8n Cloud has no free plan.</li>
+            <li><b>Annual billing moves every price</b> — yearly billing cuts Zapier by about a third and the other three by 15–17%.</li>
+          </ul>
+        </div>
+      </form>
+
+      <aside class="panel result-panel" id="resultPanel" aria-live="polite" aria-atomic="false" tabindex="-1">
+        <div class="result-head">
+          <p class="result-label">Cheapest at your volume</p>
+          <p class="result-big" id="resultBig">—</p>
+          <p class="result-sub" id="resultSub">—</p>
+          <p class="verdict" id="verdictPill"><span class="verdict-label" id="verdictLabel">—</span><span id="verdictText">—</span></p>
+        </div>
+
+        <dl class="kpi-grid">
+          <div class="kpi">
+            <dt>Cheapest tool</dt>
+            <dd id="cheapestValue">—</dd>
+            <p class="kpi-note" id="cheapestNote">—</p>
+          </div>
+          <div class="kpi">
+            <dt>Saves vs Zapier / yr</dt>
+            <dd id="saveValue">—</dd>
+            <p class="kpi-note" id="saveNote">—</p>
+          </div>
+          <div class="kpi">
+            <dt>Zapier / yr</dt>
+            <dd id="zapierValue">—</dd>
+            <p class="kpi-note" id="zapierNote">—</p>
+          </div>
+          <div class="kpi">
+            <dt>Billable volume</dt>
+            <dd id="volumeValue">—</dd>
+            <p class="kpi-note" id="volumeNote">—</p>
+          </div>
+        </dl>
+
+        <div class="breakdown compare-block" id="compare">
+          <h3>Monthly and annual cost at your volume</h3>
+          <table class="scenario-table compare-table">
+            <caption class="visually-hidden">Monthly cost, annual cost and annual saving against Zapier for Zapier, Make, n8n Cloud and Pabbly Connect</caption>
+            <thead>
+              <tr><th scope="col">Tool / plan</th><th scope="col">Monthly</th><th scope="col">Annual</th><th scope="col">vs Zapier / yr</th></tr>
+            </thead>
+            <tbody id="compareBody">
+              <tr><th scope="row"><span class="ct-name">Zapier</span><span class="ct-plan">—</span></th><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="fineprint" id="compareNote">—</p>
+        </div>
+
+        <div class="breakdown">
+          <h3>How each tool counts the same runs</h3>
+          <ul class="breakdown-list conversion-list" id="breakdownList">
+            <li><span>—</span></li>
+          </ul>
+        </div>
+
+        <div class="scenarios">
+          <h3>If your volume is higher or lower</h3>
+          <table class="scenario-table sensitivity-table">
+            <caption class="visually-hidden">Annual cost of each tool at half, one, two and five times the runs entered</caption>
+            <thead>
+              <tr><th scope="col">Case</th><th scope="col">Zapier</th><th scope="col">Make</th><th scope="col">n8n</th><th scope="col">Pabbly</th></tr>
+            </thead>
+            <tbody id="scenarioBody">
+              <tr><th scope="row">As entered</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="fineprint" id="scenarioNote">—</p>
+        </div>
+
+        <p class="result-cta"><a href="/automation-payback-calculator/">Does the automation pay for itself? Work out the payback period →</a></p>
+      </aside>
+    </div>
+
+    <div class="mobile-summary" aria-hidden="true">
+      <div class="ms-item"><span>Cheapest</span><b id="mCheapest">—</b></div>
+      <div class="ms-item"><span>Cost</span><b id="mCost">—</b></div>
+      <div class="ms-item"><span>vs Zapier</span><b id="mSave">—</b></div>
+      <a class="ms-link" href="#resultPanel">See details</a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TOOLS / AFFILIATE SLOT
+       The three cards below are the only outbound product links on this page.
+       They are plain pricing links today (rel="noopener", no affiliate chip).
+       To turn one into an affiliate link later, change only that card:
+         <a class="btn btn-affiliate" href="..." rel="sponsored nofollow noopener" target="_blank">
+       add the "Affiliate link" chip to the card, add a
+       <p class="card-disclosure">Affiliate link — we may earn a commission.</p>
+       and update the disclosure paragraph under the section heading.
+       ============================================================ -->
+  <section class="affiliate-section wrap" id="start" aria-labelledby="affiliate-heading">
+    <div class="affiliate-head">
+      <h2 id="affiliate-heading">Ready to pick one?</h2>
+      <p>Three of the four platforms this comparison lands on, with the plan each starts at and how it counts usage. All prices checked 20 December 2026.</p>
+      <p class="disclosure" id="affiliateDisclosure"><strong>Disclosure:</strong> the links on this page are plain links to each vendor’s own pricing page, opened in a new tab. No affiliate links are used here yet. If that changes, the cards will say so here.</p>
+    </div>
+    <div class="affiliate-grid three-up">
+      <article class="affiliate-card" data-provider="make">
+        <div class="affiliate-card-head">
+          <h3>Make</h3>
+          <p class="tag">Visual builder · 3,500+ apps</p>
+        </div>
+        <p class="affiliate-lede">Best when the workflow is mostly “when this happens in one app, do that in another” and a non-developer has to maintain it.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Entry plan</span><span class="fact-value">Core · $9/mo billed annually ($10.59 monthly, 10,000 credits)</span></li>
+          <li><span class="fact-label">Billing unit</span><span class="fact-value">1 credit per module action — trigger included, routers free</span></li>
+          <li><span class="fact-label">Free tier</span><span class="fact-value">1,000 credits/month · 2 active scenarios</span></li>
+          <li><span class="fact-label">Extra credits</span><span class="fact-value">1,000-credit bundles at the plan’s rate</span></li>
+        </ul>
+        <a class="btn btn-affiliate" href="https://www.make.com/en/pricing" rel="noopener" target="_blank">Open Make pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+
+      <article class="affiliate-card" data-provider="n8n">
+        <div class="affiliate-card-head">
+          <h3>n8n</h3>
+          <p class="tag">Code-friendly · self-host option</p>
+        </div>
+        <p class="affiliate-lede">Best when the workflow needs real logic, an AI step, or you want the option to self-host later without rebuilding.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Entry plan</span><span class="fact-value">Starter · $20/mo billed annually ($24 monthly, 2,500 executions)</span></li>
+          <li><span class="fact-label">Billing unit</span><span class="fact-value">1 execution per workflow run, unlimited steps</span></li>
+          <li><span class="fact-label">Top Cloud plan</span><span class="fact-value">Pro · 50,000 executions · $120/mo billed annually</span></li>
+          <li><span class="fact-label">Free option</span><span class="fact-value">Community Edition, self-hosted</span></li>
+        </ul>
+        <a class="btn btn-affiliate" href="https://n8n.io/pricing/" rel="noopener" target="_blank">Open n8n pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+
+      <article class="affiliate-card" data-provider="pabbly">
+        <div class="affiliate-card-head">
+          <h3>Pabbly Connect</h3>
+          <p class="tag">2,000+ apps · lifetime option</p>
+        </div>
+        <p class="affiliate-lede">Best when the workflow runs at high volume: triggers and internal steps such as filters, routers and formatters never use up the monthly task count, and a one-time lifetime plan is available instead of a subscription.</p>
+        <ul class="affiliate-facts">
+          <li><span class="fact-label">Entry plan</span><span class="fact-value">Standard · $19/mo monthly ($16/mo billed yearly, 10,000 tasks)</span></li>
+          <li><span class="fact-label">Billing unit</span><span class="fact-value">1 task per action step; triggers and internal steps are free</span></li>
+          <li><span class="fact-label">Free tier</span><span class="fact-value">100 tasks/month · two-step workflows</span></li>
+          <li><span class="fact-label">Unlimited</span><span class="fact-value">Unlimited tasks (fair use) · $79/mo monthly ($69/mo yearly)</span></li>
+          <li><span class="fact-label">Lifetime</span><span class="fact-value">From $349 one-time (3,000 tasks/month)</span></li>
+        </ul>
+        <a class="btn btn-affiliate" href="https://www.pabbly.com/connect/" rel="noopener" target="_blank">Open Pabbly Connect pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="method wrap" id="method" aria-labelledby="method-heading">
+    <h2 id="method-heading">How the numbers are worked out</h2>
+    <div class="method-grid">
+      <div>
+        <h3>Formulas</h3>
+        <ul class="formula-list">
+          <li><code>retry allowance = 1 + retry rate</code></li>
+          <li><code>Zapier / Pabbly tasks = runs × action steps × retry allowance</code></li>
+          <li><code>Make credits = runs × (action steps + 1) × retry allowance</code></li>
+          <li><code>n8n executions = runs × retry allowance</code></li>
+          <li><code>monthly cost = cheapest published plan covering the units</code></li>
+          <li><code>annual cost = monthly cost × 12</code></li>
+          <li><code>savings vs Zapier = Zapier annual − tool annual</code></li>
+        </ul>
+      </div>
+      <div>
+        <h3>What is deliberately left out</h3>
+        <ul class="limits-list">
+          <li>Setup and migration time, and the cost of rebuilding workflows on another tool.</li>
+          <li>Team seats and SSO: Zapier Team and Make Teams cost more per task than the solo plans used here.</li>
+          <li>Overage charges: the calculator rounds up to the next plan that covers the volume (Make’s extra-credit bundles are included when they are cheaper).</li>
+          <li>Self-hosted n8n Community Edition: free software, but the server and maintenance are your bill.</li>
+          <li>Taxes, currency conversion and premium-app differences between plans.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Why step count decides the answer</h3>
+        <p>Zapier and Pabbly Connect charge for each action step, and Make also charges for the trigger module. n8n Cloud charges per workflow run, so a ten-step workflow costs the same as a two-step one. With 3 action steps the ratio is 3 tasks : 4 credits : 1 execution — which is why n8n pulls ahead on long workflows while Make and the free tiers win on short, low-volume ones.</p>
+      </div>
+    </div>
+    <p class="source-line">Plan prices: Zapier — zapier.com/pricing (Free 100 tasks; Professional 750 tasks $29.99/mo billed monthly, $19.99/mo billed annually; 10,000 tasks $193.50/mo or $129/mo; 2,000,000 tasks $5,099/mo or $3,389/mo; trigger steps free, one task per action). Make — make.com/en/pricing (Free 1,000 credits and 2 active scenarios; Core 10,000 credits $10.59/mo monthly, $9.00/mo billed annually; Core 300,000 credits $214.31/mo or $182.16/mo; Pro 1,500,000 credits $1,268.44/mo or $1,078.18/mo; extra credits in 1,000-credit bundles at the plan rate). n8n — n8n.io/pricing (Cloud Starter 2,500 executions $24/mo billed monthly, $20/mo billed annually; Pro 10,000 executions $60/mo or $50/mo; Pro 50,000 executions $144/mo or $120/mo). Pabbly Connect — pabbly.com/connect (Free 100 tasks; Standard 10,000 tasks $19/mo monthly, $16/mo billed yearly, stackable; Unlimited $79/mo monthly, $69/mo billed yearly; lifetime from $349 one-time for 3,000 tasks/month). All checked 20 December 2026 in USD. These prices drive the comparison directly; the calculator holds the full tier tables.</p>
+  </section>
+
+  <section class="faq wrap" id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+    <details>
+      <summary>How does this Zapier vs Make vs n8n cost calculator work?</summary>
+      <p>It turns your workload into the billing unit each platform charges for. Zapier and Pabbly Connect count tasks (one per action step), Make counts credits (one per module, trigger included) and n8n Cloud counts executions (one per workflow run, however many steps it has). For each tool the calculator picks the cheapest published plan that covers those units, at monthly or yearly billing, and shows the monthly bill, the annual bill and the difference against Zapier.</p>
+    </details>
+    <details>
+      <summary>Which is cheaper: Zapier, Make, n8n or Pabbly Connect?</summary>
+      <p>It depends on the workload, and the calculator shows the answer for yours. At small volumes the free tiers and Make Core (from $9 a month billed annually for 10,000 credits) are usually the cheapest. n8n Cloud charges per run rather than per step, so it gets relatively cheaper as workflows get longer. Pabbly Connect charges only for action steps, and its Unlimited plan at $69 a month billed yearly undercuts stacked plans from about 40,000 tasks a month.</p>
+    </details>
+    <details>
+      <summary>Why does Make need one more credit per run than Zapier or Pabbly Connect?</summary>
+      <p>Make counts every module in a scenario, including the trigger module, as one credit. Zapier and Pabbly Connect leave the trigger out and charge only for action steps. Routers and error-handler modules are free on Make, and filters, routers and formatters are free on Pabbly Connect, so the gap is one credit per run on a simple workflow.</p>
+    </details>
+    <details>
+      <summary>How much does annual billing save on each platform?</summary>
+      <p>On 20 December 2026 list prices, paying yearly cuts Zapier by about 33% (Professional from $29.99 to $19.99 a month), Make by 15%, n8n Cloud by 17% (Starter from $24 to $20 a month) and Pabbly Connect by 15% (Standard from $19 to $16 a month). The billing selector shows the same workload both ways.</p>
+    </details>
+    <details>
+      <summary>Are the free plans included in the comparison?</summary>
+      <p>Yes, when the volume fits. Zapier’s free plan includes 100 tasks a month but only two-step Zaps; Pabbly Connect’s free plan includes 100 tasks a month and two-step workflows; Make’s free plan includes 1,000 credits a month and at most 2 active scenarios. n8n Cloud has no free plan (14-day trial; the Community Edition is free if you self-host). The free-plan switch decides whether those tiers are used.</p>
+    </details>
+    <details>
+      <summary>How does the retry rate affect the cost?</summary>
+      <p>Every platform is billed again when a run is retried, so the calculator adds the retry overhead to the billable volume on all four tools: billable units = runs × (1 + retry rate). On Zapier a failed action that never succeeds is not charged, so its real bill can come in a little below the estimate.</p>
+    </details>
+    <details>
+      <summary>What is left out of the comparison?</summary>
+      <p>Setup and migration time, feature differences beyond the plans used here, team seats and SSO (Zapier Team and Make Teams cost more per task), overage rates (the calculator rounds up to the next plan that covers the volume), the server cost of self-hosting n8n, taxes and currency conversion. Prices are USD list prices checked on 20 December 2026.</p>
+    </details>
+    <details>
+      <summary>Are my numbers sent anywhere?</summary>
+      <p>No. Every calculation runs in your browser: no account and no cookies. Your inputs are never sent anywhere — the only request a page makes is a cookieless page view counted by Cloudflare Web Analytics. A share link puts your inputs in the URL, so it carries only what you choose to send.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">NumberGauge — small calculators for people who run the numbers themselves.</p>
+    <p class="footer-note">Every calculation runs in your browser. No account, no cookies — your inputs never leave the page; only cookieless page views are counted by Cloudflare Web Analytics. Links to vendor pricing pages are labelled where they appear.</p>
+    <p class="footer-meta">Contact: <a href="mailto:hello@numbergauge.com">hello@numbergauge.com</a></p>
+    <p class="footer-meta">Data checked 20 Dec 2026 · <a href="#method">Method</a> · <a href="#faq">FAQ</a> · <a href="/automation-payback-calculator/">Automation payback calculator</a></p>
+    <p class="footer-badge"><a href="https://postyourstartup.com/startup/numbergauge?ref=badge" target="_blank"> <img src="https://postyourstartup.com/api/badge/numbergauge?theme=light" alt="Featured on PostYourStartup" width="212" height="55" /> </a></p>
+  </div>
+</footer>
+
+<noscript>
+  <p class="wrap noscript-note">This calculator needs JavaScript to run. The formulas are listed in the Method section so you can reproduce them by hand.</p>
+</noscript>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

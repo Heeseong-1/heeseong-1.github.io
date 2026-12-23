@@ -616,3 +616,89 @@ html[data-theme="dark"] .segmented input:checked + span { color: #06211f; }
 @media (max-width: 720px) {
   .related-section { padding-top: 36px; }
 }
+
+/* ---------- 2026-12-23: MailerLite affiliate path (shared result card, quick answer, who-to-pick) ---------- */
+
+.result-disclosure {
+  margin: 0 0 14px; font-size: 11.8px; line-height: 1.5; color: var(--text-mute);
+}
+
+.ngrc { margin-top: 14px; }
+.ngrc-inline {
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 16px 16px 14px; margin-top: 16px;
+}
+.ngrc-kicker {
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent-text);
+}
+.ngrc-title {
+  margin-top: 6px; font-size: 21px; font-weight: 780; letter-spacing: -.015em; color: var(--text);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+}
+.ngrc-price { font-size: 15.5px; font-weight: 700; color: var(--accent-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ngrc-plan { margin-top: 2px; font-size: 12.5px; color: var(--text-mute); }
+.ngrc-text { margin-top: 8px; font-size: 13.8px; color: var(--text-soft); line-height: 1.55; }
+.ngrc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 12px; }
+.btn-rec { background: var(--accent); color: #fff; }
+html[data-theme="dark"] .btn-rec { color: #06211f; }
+.btn-rec:hover { background: var(--accent-strong); color: #fff; }
+html[data-theme="dark"] .btn-rec:hover { color: #06211f; }
+.btn-rec-alt {
+  background: var(--accent-soft); color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.btn-rec-alt:hover { background: var(--accent); color: #fff; }
+html[data-theme="dark"] .btn-rec-alt:hover { color: #06211f; }
+.btn-small { height: 36px; padding: 0 14px; font-size: 13.4px; }
+.ngrc-note { margin-top: 10px; font-size: 11.8px; line-height: 1.5; color: var(--text-mute); }
+.ngrc-secondary {
+  margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);
+}
+.ngrc-tiers { margin-top: 12px; font-size: 12.6px; color: var(--text-mute); line-height: 1.7; }
+.ngrc-tiers a { color: var(--accent-text); text-decoration: underline; }
+.ngrc-share { margin-top: 8px; font-size: 12.8px; }
+.link-btn {
+  padding: 0; border: 0; background: none; font: inherit; font-size: 12.8px;
+  color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.link-btn:hover { color: var(--text); }
+
+.ct-row-link {
+  display: inline-block; margin-top: 5px; font-size: 11.8px; font-weight: 600;
+  color: var(--accent-text); text-decoration: none; white-space: nowrap;
+  border-bottom: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.ct-row-link:hover { color: var(--text); border-bottom-style: solid; }
+
+.quick-answer { margin-top: 20px; padding: 20px 22px; max-width: 900px; }
+.qa-label {
+  font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent-text);
+}
+.qa-text { margin-top: 6px; font-size: 15.8px; color: var(--text); max-width: 78ch; line-height: 1.55; }
+.quick-answer .ngrc { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); }
+
+.who-section { padding-top: 44px; }
+.who-section h2 { font-size: clamp(22px, 2.7vw, 28px); font-weight: 760; }
+.who-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+.who-list li {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 14px 16px; box-shadow: var(--shadow);
+}
+.who-text { flex: 1 1 320px; max-width: 72ch; font-size: 14.4px; color: var(--text-soft); line-height: 1.5; }
+.who-text b { color: var(--text); }
+.who-note { margin-top: 12px; font-size: 12px; color: var(--text-mute); }
+
+@media (max-width: 720px) {
+  .ngrc-title { font-size: 19px; }
+  .quick-answer { padding: 16px 16px; }
+  .who-list li { align-items: flex-start; }
+  .who-list .btn { width: 100%; }
+  .ct-row-link { font-size: 10.6px; }
+}
+
+@media print {
+  .ngrc-actions, .ngrc-share, .ngrc-tiers, .who-section { display: none !important; }
+}

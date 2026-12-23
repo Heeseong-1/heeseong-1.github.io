@@ -44,7 +44,13 @@ share link that opens the calculator with those inputs filled in. They are linke
 - **Sharing:** each result can be shared as a link that carries the inputs in the URL query string. The two cost calculators (automation and email) also render a one-page summary card — current vs cheapest tool, annual savings and rate, comparison table, `numbergauge.com` watermark — to a PNG on an HTML5 canvas in the browser, with no server round-trip.
 - **Prices:** plan prices quoted on the tool pages are checked by hand and dated on the page.
 - **Affiliate links:** some outbound product links are affiliate links and are labelled as such
-  where they appear (`rel="sponsored nofollow"`). They never change what the visitor pays.
+  where they appear (`rel="sponsored nofollow noopener"`). They never change what the visitor pays.
+  Partner URLs, enabled flags and disclosure strings live in one place,
+  `email-marketing-cost-calculator/affiliates.js`. The email calculator and its 15 price pages use it
+  for the shared result card (lowest-priced plan for the inputs entered; no single pick on a tie,
+  custom quote or over-cap result), comparison-table row buttons and the "Who should pick which"
+  lines, and each click emits a local `affiliate_click` event (provider, page_type, placement,
+  subscriber_bucket) through `affiliate-ui.js` — the page sends nothing itself.
 - **Source layout:** `deploy/prepare.py` in the private working copy builds this static output;
   this repository only holds the published files.
 

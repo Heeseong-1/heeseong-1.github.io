@@ -121,12 +121,53 @@
     return rows;
   }
 
+  /* Shared affiliate result card: lowest priced plan, CTA, disclosure, tier links. */
+  function renderAffiliate(r) {
+    var box = $('affRecommend');
+    if (!box || !window.NGAffiliateUI) return;
+    var cardLink = document.querySelector('.affiliate-card a[data-placement="affiliate_card"]');
+    if (cardLink) cardLink.setAttribute('data-subscriber-bucket', window.NGAffiliateUI.bucketOf(r.input.subscribers));
+    window.NGAffiliateUI.renderResultCard(box, r, {
+      pageType: 'email_cost_calculator',
+      placement: 'result_card',
+      kicker: 'Lowest priced plan at your list size',
+      compareHref: '#compare',
+      showSecondary: true,
+      showTierLinks: true,
+      showShare: true
+    });
+  }
+
+  function rowLinkFor(p, bucket) {
+    var ui = window.NGAffiliateUI;
+    if (!ui) return null;
+    var prov = ui.providerOf(p.vendorKey);
+    if (!prov) return null;
+    var a = document.createElement('a');
+    a.className = 'ct-row-link';
+    a.href = prov.url;
+    a.target = '_blank';
+    a.rel = prov.affiliate ? 'sponsored nofollow noopener' : 'noopener';
+    a.setAttribute('data-ng-affiliate', prov.provider || p.vendorKey);
+    a.setAttribute('data-provider', prov.provider || p.vendorKey);
+    a.setAttribute('data-page-type', 'email_cost_calculator');
+    a.setAttribute('data-placement', 'table_row');
+    a.setAttribute('data-subscriber-bucket', bucket);
+    a.appendChild(document.createTextNode(prov.affiliate ? 'Open ' + prov.name + ' \u2192' : 'See ' + prov.name + ' pricing \u2192'));
+    var sr = document.createElement('span');
+    sr.className = 'visually-hidden';
+    sr.textContent = ' (' + (prov.affiliate ? 'affiliate link' : 'plain link') + ', opens in a new tab)';
+    a.appendChild(sr);
+    return a;
+  }
+
   function render() {
     var state = readForm();
     var r = NG.compute(state);
     var m = r.input;
     var cheapest = r.cheapest;
     var anchor = r.anchor;
+    var bucket = window.NGAffiliateUI ? window.NGAffiliateUI.bucketOf(m.subscribers) : '0';
 
     /* headline */
     var big = $('resultBig');
@@ -212,6 +253,8 @@
       plan.textContent = p.custom ? 'Custom (contact sales)' : (p.planLabel + (p.coversSends ? '' : ' · over send cap'));
       th.appendChild(name);
       th.appendChild(plan);
+      var rowLink = rowLinkFor(p, bucket);
+      if (rowLink) th.appendChild(rowLink);
 
       var tdM = document.createElement('td');
       tdM.textContent = p.monthly === null ? '—' : money(p.monthly);
@@ -309,6 +352,7 @@
       setText('mSave', '—');
     }
 
+    renderAffiliate(r);
     syncUrl(state);
   }
 
@@ -813,6 +857,14 @@
   copyBtn.addEventListener('click', copyShareLink);
   if (summaryBtn) summaryBtn.addEventListener('click', saveSummaryPng);
 
+  var affBox = $('affRecommend');
+  if (affBox) {
+    affBox.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('[data-copy-share]')) copyBtn.click();
+    });
+  }
+
   $('themeToggle').addEventListener('click', function () {
     var root = document.documentElement;
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -832,6 +884,7 @@
     readForm: readForm,
     loadFromUrl: loadFromUrl,
     summaryLayout: summaryLayoutNow,
-    summaryCanvas: function () { var l = summaryLayoutNow(); return l ? buildSummaryCanvas(l) : null; }
+    summaryCanvas: function () { var l = summaryLayoutNow(); return l ? buildSummaryCanvas(l) : null; },
+    recommendation: function () { return window.NGAffiliateUI ? window.NGAffiliateUI.recommend(NG.compute(readForm())) : null; }
   };
 }());

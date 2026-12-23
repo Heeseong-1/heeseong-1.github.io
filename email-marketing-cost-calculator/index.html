@@ -195,12 +195,15 @@
       </form>
 
       <aside class="panel result-panel" id="resultPanel" aria-live="polite" aria-atomic="false" tabindex="-1">
+        <p class="result-disclosure" id="resultDisclosure">We may earn a commission if you sign up through our links. Rankings are based on your inputs, not on commissions.</p>
         <div class="result-head">
           <p class="result-label">Cheapest at your list size</p>
           <p class="result-big" id="resultBig">—</p>
           <p class="result-sub" id="resultSub">—</p>
           <p class="verdict" id="verdictPill"><span class="verdict-label" id="verdictLabel">—</span><span id="verdictText">—</span></p>
         </div>
+
+        <div class="ngrc ngrc-inline" id="affRecommend" hidden></div>
 
         <dl class="kpi-grid">
           <div class="kpi">
@@ -266,6 +269,7 @@
         </div>
 
         <p class="result-cta"><a href="/email-list-value-calculator/">What is your list worth per send? Email list value calculator →</a></p>
+        <p class="result-cta"><a href="/zapier-vs-make-vs-n8n-cost-calculator/">Connecting your email tool to other apps? Compare Zapier vs Make vs n8n costs →</a></p>
       </aside>
     </div>
 
@@ -290,7 +294,7 @@
     <div class="affiliate-head">
       <h2 id="affiliate-heading">Ready to pick one?</h2>
       <p>The four platforms this comparison lands on — with the plans each starts at, how they price a list and what they charge. All prices checked 20 December 2026.</p>
-      <p class="disclosure" id="affiliateDisclosure"><strong>Disclosure:</strong> the AWeber link on this page is an affiliate link — if you subscribe through it, NumberGauge may earn a commission at no extra cost to you. The Mailchimp, Brevo and Kit links are plain links to each vendor’s own pricing page, with no commission. An affiliate link never changes the price you pay or any number on this page.</p>
+      <p class="disclosure" id="affiliateDisclosure"><strong>Disclosure:</strong> the AWeber link on this page is an affiliate link — if you subscribe through it, NumberGauge may earn a commission at no extra cost to you. The MailerLite links are affiliate links too. The Mailchimp, Brevo and Kit links are plain links to each vendor’s own pricing page, with no commission. An affiliate link never changes the price you pay or any number on this page. Following an affiliate link takes you to the vendor’s site, which may set its own referral cookie.</p>
     </div>
     <div class="affiliate-grid">
       <article class="affiliate-card" data-provider="mailchimp">
@@ -321,7 +325,7 @@
           <li><span class="fact-label">Plus</span><span class="fact-value">$30/mo or $240/yr at 500 · $400/mo or $4,000/yr at 50,000 · 12× subscribers sends</span></li>
           <li><span class="fact-label">Trial</span><span class="fact-value">14 days on paid plans</span></li>
         </ul>
-        <a class="btn btn-affiliate" href="https://www.aweber.com/easy-email.htm?id=562975" rel="sponsored nofollow noopener noreferrer" target="_blank">Open AWeber<span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>
+        <a class="btn btn-affiliate" href="https://www.aweber.com/easy-email.htm?id=562975" rel="sponsored nofollow noopener noreferrer" target="_blank" data-ng-affiliate="aweber" data-provider="aweber" data-page-type="email_cost_calculator" data-placement="affiliate_card" data-subscriber-bucket="dynamic">Open AWeber<span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>
         <p class="card-disclosure">Affiliate link — we may earn a commission.</p>
       </article>
 
@@ -477,6 +481,8 @@
 </noscript>
 
 <script src="calc.js"></script>
+<script src="affiliates.js"></script>
+<script src="affiliate-ui.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

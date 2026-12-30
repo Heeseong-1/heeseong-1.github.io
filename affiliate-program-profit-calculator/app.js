@@ -118,6 +118,20 @@
     return Math.abs(fraction) < 0.1 ? 1 : 0;
   }
 
+  /** "1 referred customer" / "25 referred customers" */
+  function customerCountText(n) {
+    return formatCount(n) + (Math.abs(n - 1) < 1e-9 ? ' referred customer' : ' referred customers');
+  }
+
+  /** "63 referred customers a month (62.7 exact)" — null means no volume breaks even. */
+  function customersPerMonthText(n) {
+    if (n === null || n === undefined || isNaN(n) || !isFinite(n)) return 'never at this price and commission';
+    if (n <= 0) return 'none — no software or admin cost to cover';
+    var whole = Math.ceil(n - 1e-9);
+    var label = whole === 1 ? '1 referred customer a month' : NGAP.formatNumber(whole) + ' referred customers a month';
+    return label + (Math.abs(n - whole) > 1e-9 ? ' (' + NGAP.formatNumber(n, n < 10 ? 1 : 0) + ' exact)' : '');
+  }
+
   function render() {
     syncVisibility();
 
@@ -129,18 +143,29 @@
     var pct = function (v, d) { return NGAP.formatPercent(v, d === undefined ? 0 : d); };
     var isRecurring = r.input.billing === 'recurring';
 
-    /* headline */
+    /* headline: first-month profit first, the lifetime-average contribution below it */
     var profitEl = $('resultProfit');
-    profitEl.textContent = money(r.monthlyProfit);
-    profitEl.classList.toggle('is-bad', r.monthlyProfit < 0);
+    profitEl.textContent = money(r.firstMonthProfit);
+    profitEl.classList.toggle('is-bad', r.firstMonthProfit < 0);
 
     if (r.referredCustomers <= 0) {
       setText('resultSentence', 'No referred customers yet — enter the signups you expect a month.');
     } else {
       setText('resultSentence',
-        formatCount(r.referredCustomers) +
-        ' referred customers a month × ' + moneyFine(r.netLtv) + ' net each, after ' + money(r.monthlyCommission) +
-        ' in commission and ' + money(r.fixedMonthly) + ' of software and admin.');
+        customerCountText(r.referredCustomers) + ' a month × ' + moneyFine(r.firstMonthNetPerCustomer) +
+        ' in month one (after refunds and commission), less ' + money(r.fixedMonthly) + ' of software and admin. ' +
+        'Renewals from existing customers are not counted here.');
+    }
+
+    var longEl = $('resultLongTerm');
+    longEl.textContent = money(r.monthlyProfit);
+    longEl.classList.toggle('is-bad', r.monthlyProfit < 0);
+    if (r.referredCustomers <= 0) {
+      setText('resultLongTermSentence', 'Enter the signups you expect a month to see the lifetime average.');
+    } else {
+      setText('resultLongTermSentence',
+        formatCount(r.referredCustomers) + ' a month × ' + moneyFine(r.netLtv) + ' net each over their lifetime, after ' +
+        money(r.monthlyCommission) + ' in commission and ' + money(r.fixedMonthly) + ' of software and admin.');
     }
 
     var v = r.verdict;
@@ -190,13 +215,25 @@
       moneyFine(r.commissionPerPayment) + ' per payment — ' + commissionDesc + durationDesc + '. ' +
       'Refunded customers (' + pct(r.input.refund, 0) + ') are removed before anything is counted. Amounts in ' + cur + '.');
 
-    /* programme as a whole */
+    /* first month — this month's new customers only */
+    setText('fmReferredOut', customerCountText(r.referredCustomers));
+    setText('fmGpOut', money(r.firstMonthGrossProfit));
+    setText('fmCommissionOut', '−' + money(r.firstMonthCommission));
+    setText('fmNetOut', moneyFine(r.firstMonthNetPerCustomer) + ' each');
+    setText('fmSoftwareOut', '−' + money(r.input.softwareCost));
+    setText('fmFixedOut', '−' + money(r.input.fixedCost));
+    setText('fmProfitOut', money(r.firstMonthProfit));
+    $('fmProfitOut').classList.toggle('is-bad', r.firstMonthProfit < 0);
+    setText('fmBreakEvenOut', customersPerMonthText(r.breakEvenCustomersFirstMonth));
+
+    /* programme as a whole — lifetime average */
     setText('referredOut', formatCount(r.referredCustomers) + ' customers');
     setText('monthlyGpOut', money(r.monthlyGrossProfit));
     setText('monthlyCommissionOut', '−' + money(r.monthlyCommission));
     setText('softwareOut', '−' + money(r.input.softwareCost));
     setText('fixedOut', '−' + money(r.input.fixedCost));
     setText('monthlyProfitOut', money(r.monthlyProfit));
+    $('monthlyProfitOut').classList.toggle('is-bad', r.monthlyProfit < 0);
 
     var breakEvenText;
     if (r.fixedMonthly <= 0) {
@@ -266,8 +303,50 @@
         ? 'In a steady state with the same signups every month, 12 months of contribution would be ' + money(r.steadyState12Profit) + '.'
         : ''));
 
+    /* partner CTA only while the program is in profit on both views and there is a commission to track.
+       Otherwise the CTA is hidden and the break-even conditions take its place. */
+    var showCta = r.recommendTrackingTool;
+    var showBreakEven = r.referredCustomers > 0 && !showCta && (r.firstMonthProfit <= 0 || r.monthlyProfit <= 0);
+    $('partnerSection').hidden = !(showCta || showBreakEven);
+    $('partnerCta').hidden = !showCta;
+    $('breakEvenBox').hidden = !showBreakEven;
+    $('start').hidden = !showCta;
+
+    if (showBreakEven) {
+      setText('beFirstMonthOut', customersPerMonthText(r.breakEvenCustomersFirstMonth));
+      setText('beLongTermOut', customersPerMonthText(r.breakEvenCustomers));
+      if (r.maxCommissionPerPaymentFirstMonth === null) {
+        setText('beMaxCommissionOut', '—');
+      } else if (r.maxCommissionPerPaymentFirstMonth < 0) {
+        setText('beMaxCommissionOut', 'not possible at this volume — even a 0% commission loses money in month one');
+      } else {
+        setText('beMaxCommissionOut',
+          'up to ' + moneyFine(r.maxCommissionPerPaymentFirstMonth) + ' per payment' +
+          (r.maxCommissionRateFirstMonth !== null ? ' (' + pct(r.maxCommissionRateFirstMonth, 1) + ' of the ' + moneyFine(r.input.price) + ' price)' : '') +
+          ' at ' + formatCount(r.referredCustomers) + ' a month');
+      }
+
+      var summary;
+      if (r.firstMonthProfit === 0) {
+        summary = 'Month one is exactly at break-even ($0) at these inputs — ' +
+          customersPerMonthText(r.breakEvenCustomersFirstMonth) + '. One more referred customer a month turns month one positive.';
+      } else if (r.firstMonthProfit < 0 && r.monthlyProfit < 0) {
+        summary = 'At these inputs the program loses ' + money(r.firstMonthProfit) + ' in month one and ' +
+          money(r.monthlyProfit) + ' a month on a lifetime basis. It needs ' + customersPerMonthText(r.breakEvenCustomersFirstMonth) +
+          ' to break even in month one, or ' + customersPerMonthText(r.breakEvenCustomers) + ' once each customer\'s lifetime is counted.';
+      } else if (r.firstMonthProfit < 0) {
+        summary = 'Month one is down ' + money(r.firstMonthProfit) + ', although the lifetime numbers work (' +
+          money(r.monthlyProfit) + ' a month). Month one needs ' + customersPerMonthText(r.breakEvenCustomersFirstMonth) +
+          '; on a lifetime basis break-even is ' + customersPerMonthText(r.breakEvenCustomers) + '.';
+      } else {
+        summary = 'Month one breaks even, but the commission paid over the customer\'s lifetime turns the program negative (' +
+          money(r.monthlyProfit) + ' a month). Lifetime-basis break-even is ' + customersPerMonthText(r.breakEvenCustomers) + '.';
+      }
+      setText('breakEvenSummary', summary);
+    }
+
     /* mobile summary */
-    setText('mProfit', money(r.monthlyProfit));
+    setText('mProfit', money(r.firstMonthProfit));
     setText('mRoi', r.roi === null ? '—' : pct(r.roi, roiDigits(r.roi)));
 
     syncMoneySymbols(cur);

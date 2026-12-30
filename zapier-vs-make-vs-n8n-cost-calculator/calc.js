@@ -10,6 +10,12 @@
  *                       up to 2,000,000 tasks $5,099/mo monthly ($3,389/mo billed annually)
  *     Team            more expensive per task than Professional (adds 25 seats and SSO); not used
  *     Billing unit    one task per successful action step; triggers and polling are free
+ *     Pay-per-task    optional: tasks over a plan's limit are charged at the account's overage
+ *                     rate (Zapier Help Center, updated 11 Dec 2026: rate depends on plan and
+ *                     billing cycle and is shown in Billing settings; multiplier 1.25× on yearly
+ *                     billing and 2.5× on monthly billing, capped at 3× the plan's task limit).
+ *                     The dollar rate is account-specific, so this calculator does NOT price it
+ *                     and always uses the next flat plan that covers the volume.
  *
  *   Make (make.com/en/pricing)
  *     Free            1,000 credits/month, 2 active scenarios
@@ -19,7 +25,12 @@
  *                       up to $1,268.44/mo ($1,078.18) for 1,500,000 credits
  *     Billing unit    one credit per module action, including the trigger module; routers and
  *                     error-handler modules are free
- *     Extra credits   buyable in 1,000-credit bundles at the plan's per-1,000-credit rate
+ *     Extra credits   bought manually in 1,000-credit units, or by auto-purchasing in
+ *                     10,000-credit blocks (capped at the plan's own credit count); both cost
+ *                     1.25× the plan's per-1,000-credit rate (25% surcharge — Make Help Center
+ *                     "Extra credits", updated 29 Oct 2026: "$9 plan, 10,000 credits → 1,000
+ *                     extra credits cost $1.125 = 1,000 × $0.0009 × 1.25"). This calculator
+ *                     assumes manual 1,000-credit top-ups (only the units the workload needs).
  *
  *   n8n Cloud (n8n.io/pricing)
  *     (no free Cloud plan; 14-day free trial; Community Edition is free to self-host)
@@ -50,6 +61,10 @@
   };
 
   var VALID_BILLING = ['annual', 'monthly'];
+
+  /* Make Help Center "Extra credits": extra 1,000-credit bundles cost the plan's per-credit
+     rate plus 25% — a $9 / 10,000-credit plan pays $1.125 for 1,000 extra credits. */
+  var MAKE_EXTRA_MULTIPLIER = 1.25;
 
   /* Zapier Professional: [tasks included, $/mo billed monthly, $/mo billed annually] */
   var ZAPIER_TIERS = [
@@ -213,7 +228,11 @@
       monthlyRate: m.billing === 'annual' ? annualRate : monthly,
       monthly: m.billing === 'annual' ? annualRate : monthly,
       annual: (m.billing === 'annual' ? annualRate : monthly) * 12,
-      note: freeBlocked + 'Trigger steps are free; each action step uses one task.'
+      payPerTask: true,
+      note: freeBlocked + 'Trigger steps are free; each action step uses one task. Priced at the smallest flat plan that covers ' +
+        formatNumber(tasks) + ' tasks. With pay-per-task billing on, tasks above a plan limit are charged at your account\'s overage rate instead (' +
+        'Zapier shows the exact rate in Billing settings; its published multiplier is 1.25× the plan\'s per-task rate on yearly billing, 2.5× on monthly, capped at 3× the plan\'s tasks). ' +
+        'That rate is account-specific, so no overage dollar amount is included here.'
     });
   }
 
@@ -272,19 +291,19 @@
     }
 
     var best = choosePlan(tier);
-    var chosen = { name: best.name, cap: tier[0], cost: best.monthly, extra: 0 };
+    var chosen = { name: best.name, cap: tier[0], cost: best.monthly, extra: 0, extraCost: 0 };
 
-    // Candidate B: the tier below plus extra 1,000-credit bundles at that tier's rate.
+    // Candidate B: the tier below plus extra 1,000-credit bundles at that plan's rate + 25%.
     var idxTier = MAKE_TIERS.indexOf(tier);
     if (idxTier > 0) {
       var below = MAKE_TIERS[idxTier - 1];
       var belowPlan = choosePlan(below);
       var extraUnits = ceilUnits((credits - below[0]) / 1000);
       if (extraUnits > 0) {
-        var extraCost = (belowPlan.monthly / (below[0] / 1000)) * extraUnits;
+        var extraCost = (belowPlan.monthly / (below[0] / 1000)) * extraUnits * MAKE_EXTRA_MULTIPLIER;
         var total = belowPlan.monthly + extraCost;
         if (total < chosen.cost - 1e-9) {
-          chosen = { name: belowPlan.name, cap: below[0], cost: total, extra: extraUnits * 1000 };
+          chosen = { name: belowPlan.name, cap: below[0], cost: total, extra: extraUnits * 1000, extraCost: extraCost };
         }
       }
     }
@@ -295,11 +314,13 @@
       ...base,
       planLabel: planLabel,
       planTasks: chosen.cap,
+      extraCredits: chosen.extra,
+      extraCost: chosen.extraCost,
       monthly: chosen.cost,
       annual: chosen.cost * 12,
       note: 'Make counts the trigger module too: ' + formatNumber(m.steps + 1) +
         ' modules a run. Routers and error-handler modules are free.' +
-        (chosen.extra > 0 ? ' Extra credits are bought in 1,000-credit bundles at the plan rate.' : '')
+        (chosen.extra > 0 ? ' Extra credits cost 25% above the plan\'s per-1,000 rate, bought manually in 1,000-credit units or by auto-purchasing in 10,000-credit blocks; both cost the same (Make Help Center: 1,000 extra credits on a $9 / 10,000-credit plan cost $1.125). This estimate assumes manual 1,000-credit top-ups.' : '')
     });
   }
 
@@ -547,6 +568,7 @@
     PROVIDERS: PROVIDERS,
     ZAPIER_TIERS: ZAPIER_TIERS,
     MAKE_TIERS: MAKE_TIERS,
+    MAKE_EXTRA_MULTIPLIER: MAKE_EXTRA_MULTIPLIER,
     N8N_PLANS: N8N_PLANS,
     PABBLY: PABBLY,
     normalise: normalise,

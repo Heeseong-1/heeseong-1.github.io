@@ -39,7 +39,7 @@
   "url": "https://numbergauge.com/zapier-vs-make-vs-n8n-cost-calculator/",
   "description": "Compare the monthly and annual cost of Zapier, Make, n8n Cloud and Pabbly Connect for the same automation workload: monthly runs, action steps per run, active workflows and retry rate in; monthly bill, annual bill and annual savings against Zapier out.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-30",
   "publisher": { "@type": "Organization", "name": "NumberGauge", "url": "https://numbergauge.com", "email": "hello@numbergauge.com" }
 }
 </script>
@@ -80,8 +80,18 @@
     },
     {
       "@type": "Question",
+      "name": "What happens when my tasks go over a Zapier plan's limit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Two different things, and the calculator prices only the first. Moving to the next flat plan means paying the whole next band: at 5,003 tasks that is the 10,000-task plan at $129/mo billed yearly ($193.50 monthly), $40/mo more than the 5,000-task plan. Zapier also offers pay-per-task billing (on by default for accounts created after January 2024): with it enabled, only the tasks above the limit are charged, at your account's overage rate instead of the full next plan. Zapier's help pages say that rate depends on your plan and billing cycle and show it in Billing settings, and its published multiplier is 1.25× the plan's per-task rate on yearly billing and 2.5× on monthly, capped at 3× the plan's tasks. Because the dollar rate is account-specific, no overage amount is added to the comparison." }
+    },
+    {
+      "@type": "Question",
       "name": "What is left out of the comparison?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Setup and migration time, feature differences beyond the plans used here, team seats and SSO (Zapier Team and Make Teams cost more per task), overage rates (the calculator rounds up to the next plan that covers the volume), the server cost of self-hosting n8n, taxes and currency conversion. Prices are USD list prices checked on 20 December 2026." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Setup and migration time, feature differences beyond the plans used here, team seats and SSO (Zapier Team and Make Teams cost more per task), the server cost of self-hosting n8n, taxes and currency conversion, and Zapier's pay-per-task overage (the rate is set per account and shown in Zapier's Billing settings, so the Zapier figure is the flat plan that covers the volume; Make's extra-credit bundles are included at the 25% surcharge Make charges for them). Prices are USD list prices checked on 20 December 2026." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Make charge for extra credits?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Make sells extra credits two ways: manually in 1,000-credit units from the Subscription tab, or by auto-purchasing, which buys 10,000 credits at a time when a plan's credits run out (up to as many extra credits as the plan includes). Both cost 25% more than the plan's per-credit rate (help.make.com/extra-credits): on a $9 / 10,000-credit Core plan, 1,000 extra credits cost $1.125. The calculator assumes manual 1,000-credit top-ups, because they buy only the units the workload needs; an auto-purchase of 10,000 credits costs more in one step." }
     },
     {
       "@type": "Question",
@@ -250,6 +260,8 @@
             </tbody>
           </table>
           <p class="fineprint" id="compareNote">—</p>
+          <p class="fineprint" id="zapierOverageNote" hidden>—</p>
+          <p class="fineprint" id="makePricingNote">Based on Make Core pricing of $9/month for 10,000 credits, billed annually. Pricing and available plans may vary by account or region. Check your actual subscription price before switching.</p>
         </div>
 
         <div class="breakdown">
@@ -311,7 +323,7 @@
           <li><span class="fact-label">Entry plan</span><span class="fact-value">Core · $9/mo billed annually ($10.59 monthly, 10,000 credits)</span></li>
           <li><span class="fact-label">Billing unit</span><span class="fact-value">1 credit per module action — trigger included, routers free</span></li>
           <li><span class="fact-label">Free tier</span><span class="fact-value">1,000 credits/month · 2 active scenarios</span></li>
-          <li><span class="fact-label">Extra credits</span><span class="fact-value">1,000-credit bundles at the plan’s rate</span></li>
+          <li><span class="fact-label">Extra credits</span><span class="fact-value">1,000-credit bundles at the plan’s rate + 25%</span></li>
         </ul>
         <a class="btn btn-affiliate" href="https://www.make.com/en/pricing" rel="noopener" target="_blank">Open Make pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
       </article>
@@ -408,7 +420,7 @@
         <ul class="limits-list">
           <li>Setup and migration time, and the cost of rebuilding workflows on another tool.</li>
           <li>Team seats and SSO: Zapier Team and Make Teams cost more per task than the solo plans used here.</li>
-          <li>Overage charges: the calculator rounds up to the next plan that covers the volume (Make’s extra-credit bundles are included when they are cheaper).</li>
+          <li>Overage charges: the calculator rounds up to the next flat plan that covers the volume. Make’s extra credits are included when they are cheaper, at the 25% surcharge Make charges above the plan’s per-credit rate (help.make.com/extra-credits). Make sells them two ways — manually in 1,000-credit units, or by auto-purchasing in 10,000-credit blocks — and both cost the same 25% extra; the calculator assumes manual 1,000-credit top-ups. Zapier’s pay-per-task overage is not priced: the rate depends on the account and is shown in Zapier’s Billing settings, so the Zapier figure is the flat plan covering the volume.</li>
           <li>Self-hosted n8n Community Edition: free software, but the server and maintenance are your bill.</li>
           <li>Taxes, currency conversion and premium-app differences between plans.</li>
         </ul>
@@ -418,7 +430,7 @@
         <p>Zapier and Pabbly Connect charge for each action step, and Make also charges for the trigger module. n8n Cloud charges per workflow run, so a ten-step workflow costs the same as a two-step one. With 3 action steps the ratio is 3 tasks : 4 credits : 1 execution — which is why n8n pulls ahead on long workflows while Make and the free tiers win on short, low-volume ones.</p>
       </div>
     </div>
-    <p class="source-line">Plan prices: Zapier — zapier.com/pricing (Free 100 tasks; Professional 750 tasks $29.99/mo billed monthly, $19.99/mo billed annually; 10,000 tasks $193.50/mo or $129/mo; 2,000,000 tasks $5,099/mo or $3,389/mo; trigger steps free, one task per action). Make — make.com/en/pricing (Free 1,000 credits and 2 active scenarios; Core 10,000 credits $10.59/mo monthly, $9.00/mo billed annually; Core 300,000 credits $214.31/mo or $182.16/mo; Pro 1,500,000 credits $1,268.44/mo or $1,078.18/mo; extra credits in 1,000-credit bundles at the plan rate). n8n — n8n.io/pricing (Cloud Starter 2,500 executions $24/mo billed monthly, $20/mo billed annually; Pro 10,000 executions $60/mo or $50/mo; Pro 50,000 executions $144/mo or $120/mo). Pabbly Connect — pabbly.com/connect (Free 100 tasks; Standard 10,000 tasks $19/mo monthly, $16/mo billed yearly, stackable; Unlimited $79/mo monthly, $69/mo billed yearly; lifetime from $349 one-time for 3,000 tasks/month). All checked 20 December 2026 in USD. These prices drive the comparison directly; the calculator holds the full tier tables.</p>
+    <p class="source-line">Plan prices: Zapier — zapier.com/pricing (Free 100 tasks; Professional 750 tasks $29.99/mo billed monthly, $19.99/mo billed annually; 10,000 tasks $193.50/mo or $129/mo; 2,000,000 tasks $5,099/mo or $3,389/mo; trigger steps free, one task per action). Make — make.com/en/pricing (Free 1,000 credits and 2 active scenarios; Core 10,000 credits $10.59/mo monthly, $9.00/mo billed annually; Core 300,000 credits $214.31/mo or $182.16/mo; Pro 1,500,000 credits $1,268.44/mo or $1,078.18/mo; extra credits bought manually in 1,000-credit units or by auto-purchasing in 10,000-credit blocks, both at the plan rate plus 25% (help.make.com/extra-credits); the calculator uses manual 1,000-credit top-ups). n8n — n8n.io/pricing (Cloud Starter 2,500 executions $24/mo billed monthly, $20/mo billed annually; Pro 10,000 executions $60/mo or $50/mo; Pro 50,000 executions $144/mo or $120/mo). Pabbly Connect — pabbly.com/connect (Free 100 tasks; Standard 10,000 tasks $19/mo monthly, $16/mo billed yearly, stackable; Unlimited $79/mo monthly, $69/mo billed yearly; lifetime from $349 one-time for 3,000 tasks/month). All checked 20 December 2026 in USD. These prices drive the comparison directly; the calculator holds the full tier tables.</p>
   </section>
 
   <section class="faq wrap" id="faq" aria-labelledby="faq-heading">
@@ -448,8 +460,16 @@
       <p>Every platform is billed again when a run is retried, so the calculator adds the retry overhead to the billable volume on all four tools: billable units = runs × (1 + retry rate). On Zapier a failed action that never succeeds is not charged, so its real bill can come in a little below the estimate.</p>
     </details>
     <details>
+      <summary>What happens when my tasks go over a Zapier plan's limit?</summary>
+      <p>Two different things, and the calculator prices only the first. Moving to the next flat plan means paying the whole next band: at 5,003 tasks that is the 10,000-task plan at $129/mo billed yearly ($193.50 monthly), $40/mo more than the 5,000-task plan. Zapier also offers pay-per-task billing (on by default for accounts created after January 2024): with it enabled, only the tasks above the limit are charged, at your account's overage rate instead of the full next plan. Zapier's help pages say that rate depends on your plan and billing cycle and show it in Billing settings, and its published multiplier is 1.25× the plan's per-task rate on yearly billing and 2.5× on monthly, capped at 3× the plan's tasks. Because the dollar rate is account-specific, no overage amount is added to the comparison.</p>
+    </details>
+    <details>
       <summary>What is left out of the comparison?</summary>
-      <p>Setup and migration time, feature differences beyond the plans used here, team seats and SSO (Zapier Team and Make Teams cost more per task), overage rates (the calculator rounds up to the next plan that covers the volume), the server cost of self-hosting n8n, taxes and currency conversion. Prices are USD list prices checked on 20 December 2026.</p>
+      <p>Setup and migration time, feature differences beyond the plans used here, team seats and SSO (Zapier Team and Make Teams cost more per task), the server cost of self-hosting n8n, taxes and currency conversion, and Zapier's pay-per-task overage (the rate is set per account and shown in Zapier's Billing settings, so the Zapier figure is the flat plan that covers the volume; Make's extra-credit bundles are included at the 25% surcharge Make charges for them). Prices are USD list prices checked on 20 December 2026.</p>
+    </details>
+    <details>
+      <summary>How does Make charge for extra credits?</summary>
+      <p>Make sells extra credits two ways: manually in 1,000-credit units from the Subscription tab, or by auto-purchasing, which buys 10,000 credits at a time when a plan's credits run out (up to as many extra credits as the plan includes). Both cost 25% more than the plan's per-credit rate (help.make.com/extra-credits): on a $9 / 10,000-credit Core plan, 1,000 extra credits cost $1.125. The calculator assumes manual 1,000-credit top-ups, because they buy only the units the workload needs; an auto-purchase of 10,000 credits costs more in one step.</p>
     </details>
     <details>
       <summary>Are my numbers sent anywhere?</summary>
@@ -463,7 +483,7 @@
     <p class="footer-brand">NumberGauge — small calculators for people who run the numbers themselves.</p>
     <p class="footer-note">Every calculation runs in your browser. No account, no cookies — your inputs never leave the page; only cookieless page views are counted by Cloudflare Web Analytics. Links to vendor pricing pages are labelled where they appear.</p>
     <p class="footer-meta">Contact: <a href="mailto:hello@numbergauge.com">hello@numbergauge.com</a></p>
-    <p class="footer-meta">Data checked 20 Dec 2026 · <a href="#method">Method</a> · <a href="#faq">FAQ</a> · <a href="/automation-payback-calculator/">Automation payback calculator</a> · <a href="/email-marketing-cost-calculator/">Email marketing cost calculator</a></p>
+    <p class="footer-meta">Data checked 20 Dec 2026 · Updated 30 Dec 2026 · <a href="#method">Method</a> · <a href="#faq">FAQ</a> · <a href="/automation-payback-calculator/">Automation payback calculator</a> · <a href="/email-marketing-cost-calculator/">Email marketing cost calculator</a></p>
     <div class="footer-badges" aria-label="As seen on">
       <span class="footer-badges-label">As seen on</span>
       <a class="footer-badge" href="https://postyourstartup.com/startup/numbergauge?ref=badge" target="_blank" rel="noopener"><img src="https://postyourstartup.com/api/badge/numbergauge?theme=light" alt="Featured on PostYourStartup" width="212" height="55"></a>

@@ -39,7 +39,7 @@
   "url": "https://numbergauge.com/affiliate-program-profit-calculator/",
   "description": "Calculate affiliate commission per referred customer, net LTV after commission, affiliate CAC, LTV to CAC, program ROI, break-even referred customers and the 12-month payout liability from your own price, margin, commission and churn.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-30",
   "publisher": { "@type": "Organization", "name": "NumberGauge", "url": "https://numbergauge.com", "email": "hello@numbergauge.com" }
 }
 </script>
@@ -72,6 +72,11 @@
       "@type": "Question",
       "name": "Should affiliates be paid for life or a fixed number of months?",
       "acceptedAnswer": { "@type": "Answer", "text": "Lifetime commission grows with retention: on a $49 monthly product at 3.5% churn, a 30% lifetime commission is worth about $399 per customer, against $139 for a 12-month schedule. A fixed schedule keeps the payout liability bounded; the commission duration field shows the difference." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are first-month profit and long-term monthly contribution shown separately?",
+      "acceptedAnswer": { "@type": "Answer", "text": "First-month profit counts only the customers won this month, in their first paying month: one payment each, minus the commission on that payment, minus the software and admin cost, with no renewals from earlier customers. Long-term monthly contribution spreads each customer's whole commission schedule over their expected lifetime. A $49 plan at 80% margin paying 30% for 12 months keeps $24.50 per customer in month one ($23.28 after a 5% refund rate), which does not cover $49 of software; the same customer is worth far more once renewals are counted. The calculator shows both, and recommends paid tracking software only while both are positive." }
     },
     {
       "@type": "Question",
@@ -308,9 +313,12 @@
 
       <aside class="panel result-panel" id="resultPanel" aria-live="polite" aria-atomic="false" tabindex="-1">
         <div class="result-head">
-          <p class="result-label">Monthly contribution profit</p>
+          <p class="result-label">First-month profit</p>
           <p class="result-big" id="resultProfit">—</p>
           <p class="result-sub" id="resultSentence">—</p>
+          <p class="result-label result-label--sub">Long-term monthly contribution</p>
+          <p class="result-longterm" id="resultLongTerm">—</p>
+          <p class="result-sub" id="resultLongTermSentence">—</p>
           <p class="verdict" id="verdictPill"><span class="verdict-label" id="verdictLabel">—</span><span id="verdictText">—</span></p>
         </div>
 
@@ -353,16 +361,30 @@
         </div>
 
         <div class="breakdown">
-          <h3>The program as a whole — per month</h3>
+          <h3>First month — this month's new customers only</h3>
+          <ul class="breakdown-list">
+            <li><span>Referred customers a month</span><b id="fmReferredOut">—</b></li>
+            <li><span>First-month gross profit</span><b id="fmGpOut">—</b></li>
+            <li><span>− first-month commission (one payment each)</span><b id="fmCommissionOut" class="neg">—</b></li>
+            <li><span>First-month net per referred customer</span><b id="fmNetOut">—</b></li>
+            <li><span>− affiliate software</span><b id="fmSoftwareOut" class="neg">—</b></li>
+            <li><span>− admin / bonus budget</span><b id="fmFixedOut" class="neg">—</b></li>
+            <li class="total"><span>First-month profit</span><b id="fmProfitOut">—</b></li>
+          </ul>
+          <p class="fineprint">Break-even in month one: <b id="fmBreakEvenOut">—</b>. Only this month's new customers are counted — renewals from existing customers are left out.</p>
+        </div>
+
+        <div class="breakdown">
+          <h3>The program as a whole — long-term average, per month</h3>
           <ul class="breakdown-list">
             <li><span>Referred customers a month</span><b id="referredOut">—</b></li>
-            <li><span>Gross profit from referred customers</span><b id="monthlyGpOut">—</b></li>
-            <li><span>− commission payouts</span><b id="monthlyCommissionOut" class="neg">—</b></li>
+            <li><span>Gross profit from referred customers (lifetime)</span><b id="monthlyGpOut">—</b></li>
+            <li><span>− commission payouts (whole schedule)</span><b id="monthlyCommissionOut" class="neg">—</b></li>
             <li><span>− affiliate software</span><b id="softwareOut" class="neg">—</b></li>
             <li><span>− admin / bonus budget</span><b id="fixedOut" class="neg">—</b></li>
-            <li class="total"><span>Monthly contribution profit</span><b id="monthlyProfitOut">—</b></li>
+            <li class="total"><span>Long-term monthly contribution</span><b id="monthlyProfitOut">—</b></li>
           </ul>
-          <p class="fineprint">Break-even to cover software and admin: <b id="breakEvenOut">—</b>.</p>
+          <p class="fineprint">Long-term break-even to cover software and admin: <b id="breakEvenOut">—</b>.</p>
         </div>
 
         <div class="scenarios">
@@ -408,8 +430,8 @@
     </div>
   </section>
 
-  <section class="partner-section wrap" aria-labelledby="partner-heading">
-    <div class="partner-box">
+  <section class="partner-section wrap" id="partnerSection" aria-labelledby="partner-heading">
+    <div class="partner-box" id="partnerCta">
       <div class="partner-copy">
         <p class="partner-label">Recommended tool <span class="partner-chip">Affiliate link</span></p>
         <h2 id="partner-heading">Running the program these numbers describe?</h2>
@@ -422,7 +444,20 @@
       </div>
       <div class="partner-action">
         <a class="btn-partner" href="https://firstpromoter.com/?fpr=r7fix0" target="_blank" rel="sponsored nofollow noopener noreferrer">Try FirstPromoter<span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>
-        <p class="card-disclosure">Affiliate link — we may earn a commission.</p>
+        <p class="card-disclosure">Affiliate link — if you subscribe through it, NumberGauge may earn a commission at no extra cost to you. It never changes the price you pay or any number on this page.</p>
+      </div>
+    </div>
+    <div class="partner-box partner-box--breakeven" id="breakEvenBox" hidden>
+      <div class="partner-copy">
+        <p class="partner-label">Break-even</p>
+        <h2 id="breakEvenHeading">What would make these numbers break even</h2>
+        <p class="partner-text" id="breakEvenSummary">—</p>
+        <ul class="partner-facts partner-facts--stack">
+          <li>First-month break-even: <b id="beFirstMonthOut">—</b></li>
+          <li>Lifetime-basis break-even: <b id="beLongTermOut">—</b></li>
+          <li>First-month commission that still breaks even: <b id="beMaxCommissionOut">—</b></li>
+        </ul>
+        <p class="fineprint" id="breakEvenNote">Break-even covers the affiliate software and admin cost entered above. Month-one profit counts only this month's new customers' first payment. Paid tracking tools are not recommended while the program is below break-even.</p>
       </div>
     </div>
   </section>
@@ -446,7 +481,7 @@
           <li><span class="fact-label">Transaction fee</span><span class="fact-value">0% on attributed revenue</span></li>
         </ul>
         <a class="btn btn-affiliate" href="https://www.rewardful.com/?via=98ce06" rel="sponsored nofollow noopener" target="_blank">Open Rewardful pricing<span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>
-        <p class="card-disclosure">Affiliate link — we may earn a commission.</p>
+        <p class="card-disclosure">Affiliate link — if you subscribe through it, NumberGauge may earn a commission at no extra cost to you. It never changes the price you pay or any number on this page.</p>
       </article>
 
       <article class="affiliate-card">
@@ -461,7 +496,7 @@
           <li><span class="fact-label">Limits</span><span class="fact-value">3 funnels · 1 course on free</span></li>
         </ul>
         <a class="btn btn-affiliate" href="https://systeme.io/?sa=sa028878128849dddd695d6ef7fad1f21a937ea770" rel="sponsored nofollow noopener" target="_blank">Open systeme.io pricing<span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>
-        <p class="card-disclosure">Affiliate link — we may earn a commission.</p>
+        <p class="card-disclosure">Affiliate link — if you subscribe through it, NumberGauge may earn a commission at no extra cost to you. It never changes the price you pay or any number on this page.</p>
       </article>
     </div>
   </section>
@@ -474,13 +509,15 @@
         <ul class="formula-list">
           <li><code>commission per payment = price × rate (or fixed $)</code></li>
           <li><code>keep rate = 1 − refund rate</code></li>
+          <li><code>first-month profit = customers × keep rate × (price × margin − one commission payment) − software − admin</code></li>
+          <li><code>first-month break-even = (software + admin) ÷ first-month net per customer</code></li>
           <li><code>paying months = (1 − (1 − churn)ⁿ) ÷ churn</code></li>
           <li><code>commission per customer = keep rate × commission × paying months in the commission window</code></li>
           <li><code>lifetime gross profit = keep rate × price × margin ÷ churn</code></li>
           <li><code>net LTV = lifetime gross profit − commission per customer</code></li>
           <li><code>affiliate CAC = (commission payouts + software + fixed) ÷ referred customers</code></li>
-          <li><code>program ROI = monthly contribution ÷ (commission payouts + software + fixed)</code></li>
-          <li><code>break-even customers = (software + fixed) ÷ net LTV</code></li>
+          <li><code>program ROI = long-term monthly contribution ÷ (commission payouts + software + fixed)</code></li>
+          <li><code>long-term break-even = (software + fixed) ÷ net LTV</code></li>
         </ul>
       </div>
       <div>
@@ -524,6 +561,10 @@
       <p>Lifetime commission grows with retention: on a $49 monthly product at 3.5% churn, a 30% lifetime commission is worth about $399 per customer, against $139 for a 12-month schedule. A fixed schedule keeps the payout liability bounded; the commission duration field shows the difference.</p>
     </details>
     <details>
+      <summary>Why are first-month profit and long-term monthly contribution shown separately?</summary>
+      <p>Because they answer different questions. First-month profit counts only the customers won this month, in their first paying month: one payment each, minus the commission on that payment, minus the software and admin cost — no renewals from earlier customers. Long-term monthly contribution spreads each customer's whole commission schedule over their expected lifetime. A $49 plan at 80% margin paying 30% for 12 months keeps $24.50 per customer in month one ($23.28 after a 5% refund rate), which does not cover $49 of software; the same customer is worth far more once renewals are counted. The calculator shows both, and recommends paid tracking software only while both are positive.</p>
+    </details>
+    <details>
       <summary>What is the monthly payout liability?</summary>
       <p>The commission this month's referred cohort will earn while it is due. The calculator shows the next 12 months (what a year of this cohort will be paid) and the whole commission schedule. On a 12-month schedule they are the same number.</p>
     </details>
@@ -539,7 +580,7 @@
     <p class="footer-brand">NumberGauge — small calculators for people who run the numbers themselves.</p>
     <p class="footer-note">Every calculation runs in your browser. No account, no cookies — your inputs never leave the page; only cookieless page views are counted by Cloudflare Web Analytics. Affiliate links are marked where they appear.</p>
     <p class="footer-meta">Contact: <a href="mailto:hello@numbergauge.com">hello@numbergauge.com</a></p>
-    <p class="footer-meta">Data checked 19 Dec 2026 · <a href="#method">Method</a> · <a href="#faq">FAQ</a> · <a href="/saas-ltv-churn-calculator/">Subscription LTV calculator</a> · <a href="/zapier-vs-make-vs-n8n-cost-calculator/">Zapier vs Make vs n8n cost calculator</a> · <a href="/email-marketing-cost-calculator/">Email marketing cost calculator</a></p>
+    <p class="footer-meta">Data checked 19 Dec 2026 · Updated 30 Dec 2026 · <a href="#method">Method</a> · <a href="#faq">FAQ</a> · <a href="/saas-ltv-churn-calculator/">Subscription LTV calculator</a> · <a href="/zapier-vs-make-vs-n8n-cost-calculator/">Zapier vs Make vs n8n cost calculator</a> · <a href="/email-marketing-cost-calculator/">Email marketing cost calculator</a></p>
     <div class="footer-badges" aria-label="As seen on">
       <span class="footer-badges-label">As seen on</span>
       <a class="footer-badge" href="https://postyourstartup.com/startup/numbergauge?ref=badge" target="_blank" rel="noopener"><img src="https://postyourstartup.com/api/badge/numbergauge?theme=light" alt="Featured on PostYourStartup" width="212" height="55"></a>

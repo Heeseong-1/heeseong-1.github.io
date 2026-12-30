@@ -159,7 +159,7 @@
       "name": "What happens if I go over 10,000 credits?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Make adds 1,000-credit bundles at the plan's rate: 10,001 credits costs $9.90/mo billed yearly. The 20,000-credit Core tier ($16/mo billed yearly, $18.82 monthly) becomes cheaper at 18,000 credits."
+        "text": "Make adds 1,000-credit bundles at 25% above the plan's rate: on Core's 10,000-credit tier, 1,000 extra credits cost $1.125 ($0.90 included rate × 1.25), so 10,001 credits costs $10.13/mo billed yearly. Extra credits are bought manually in 1,000-credit units or by auto-purchasing in 10,000-credit blocks, both at the same 25% extra; this page assumes manual 1,000-credit top-ups. The 20,000-credit Core tier ($16/mo billed yearly, $18.82 monthly) becomes cheaper from 16,001 credits."
       }
     },
     {
@@ -217,11 +217,12 @@
       <p class="result-label">The number</p>
       <p class="result-big">$9/mo</p>
       <p class="result-sub">Make · Core · 10,000 credits — $108 a year on yearly billing; $10.59 a month billed monthly ($127.08 a year).</p>
+      <p class="fineprint" id="makePricingNote">Based on Make Core pricing of $9/month for 10,000 credits, billed annually. Pricing and available plans may vary by account or region. Check your actual subscription price before switching.</p>
       <dl class="kpi-grid">
         <div class="kpi"><dt>Billed yearly</dt><dd>$9/mo</dd><p class="kpi-note">Core · 10,000 credits (Pro $16/mo)</p></div>
         <div class="kpi"><dt>Billed monthly</dt><dd>$10.59/mo</dd><p class="kpi-note">Pro: $18.82/mo monthly</p></div>
         <div class="kpi"><dt>Yearly total</dt><dd>$108/yr</dd><p class="kpi-note">Core; saves $19.08 vs monthly billing</p></div>
-        <div class="kpi"><dt>Next price jump</dt><dd>10,001 credits</dd><p class="kpi-note">→ Core + 1,000 extra: $9.90/mo yearly; 20,000-credit tier $16/mo</p></div>
+        <div class="kpi"><dt>Next price jump</dt><dd>10,001 credits</dd><p class="kpi-note">→ Core + 1,000 extra: $10.13/mo yearly; 20,000-credit tier $16/mo</p></div>
       </dl>
       <p class="cta-row"><a class="btn btn-primary" href="/zapier-vs-make-vs-n8n-cost-calculator/?r=2380">Open the calculator with these numbers →</a><a class="btn btn-quiet" href="/zapier-vs-make-vs-n8n-cost-calculator/?r=2380&amp;b=monthly">Monthly-billing view</a></p>
       <p class="updated-line">Share link opens <a href="/zapier-vs-make-vs-n8n-cost-calculator/">the Zapier vs Make vs n8n vs Pabbly calculator</a> with 2,380 runs a month, 3 action steps and a 5% retry rate already filled in.</p>
@@ -279,7 +280,7 @@
     </div>
     <ul class="tier-notes">
       <li><b>How the credits add up.</b> Make counts the trigger module, so a 3-step scenario uses 4 credits a run. 2,380 runs × 4 modules × 1.05 (5% retries) = 9,996 credits — inside the 10,000-credit tier.</li>
-      <li><b>Extra credits instead of a plan step.</b> Above 10,000 credits Make sells 1,000-credit bundles at the plan's rate ($0.90 per 1,000 on Core). 10,001 credits is $9.90/mo billed yearly; the 20,000-credit Core tier ($16/mo billed yearly, $18.82 monthly) takes over at 18,000 credits.</li>
+      <li><b>Extra credits instead of a plan step.</b> Above 10,000 credits Make sells 1,000-credit bundles at 25% above the plan's rate ($1.125 per 1,000 extra credits on Core; the included rate is $0.90). Make sells them manually in 1,000-credit units or by auto-purchasing in 10,000-credit blocks, and both cost the same 25% extra (help.make.com/extra-credits); the figures here assume manual 1,000-credit top-ups. 10,001 credits is $10.13/mo billed yearly; the 20,000-credit Core tier ($16/mo billed yearly, $18.82 monthly) becomes cheaper from 16,001 credits.</li>
       <li><b>Yearly billing.</b> 15% off: Core $9/mo vs $10.59 monthly; Pro $16/mo vs $18.82 monthly.</li>
       <li><b>Free plan.</b> Make Free is 1,000 credits a month with at most 2 active scenarios. This workload uses 9,996 credits across 5 workflows, so Core is the first plan that fits.</li>
     </ul>
@@ -314,7 +315,7 @@
           <li><span class="fact-label">Entry plan</span><span class="fact-value">Core · $9/mo billed annually ($10.59 monthly, 10,000 credits)</span></li>
           <li><span class="fact-label">Billing unit</span><span class="fact-value">1 credit per module action — trigger included, routers free</span></li>
           <li><span class="fact-label">Free tier</span><span class="fact-value">1,000 credits/month · 2 active scenarios</span></li>
-          <li><span class="fact-label">Extra credits</span><span class="fact-value">1,000-credit bundles at the plan’s rate</span></li>
+          <li><span class="fact-label">Extra credits</span><span class="fact-value">1,000-credit bundles at the plan’s rate + 25%</span></li>
         </ul>
         <a class="btn btn-affiliate" href="https://www.make.com/en/pricing" rel="noopener" target="_blank">Open Make pricing<span class="visually-hidden"> (opens in a new tab)</span></a>
       </article>
@@ -390,6 +391,7 @@
           <li>Billable units: 7,497 Zapier tasks, 9,996 Make credits, 2,499 n8n executions, 7,497 Pabbly tasks.</li>
           <li>Free plans are included when the workload fits (Zapier and Pabbly: 100 tasks and two steps; Make: 1,000 credits and 2 scenarios).</li>
           <li>Left out: team seats and SSO, taxes, currency conversion, migration time, and self-hosted n8n server cost.</li>
+          <li>Overage: Zapier is priced at the flat plan covering the volume (its pay-per-task overage rate is set per account in Billing settings, so it is not priced here). Make extra credits are included at the 25% surcharge Make charges above the plan&#x27;s rate; Make sells them manually in 1,000-credit units or by auto-purchasing in 10,000-credit blocks, both at the same 25% extra, and the figures here assume manual 1,000-credit top-ups.</li>
           <li>USD list prices checked 20 December 2026; sources on each vendor&#x27;s pricing page.</li>
         </ul>
       </div>
@@ -398,7 +400,7 @@
         <p>Make bills one credit per module, and the trigger module counts. A run with 3 action steps is 4 credits, not 3. Zapier and Pabbly Connect leave the trigger out, and n8n Cloud bills one execution per run regardless of steps, so the ranking depends on how many steps a run has. With 3 steps the ratio is 3 tasks : 4 credits : 1 execution.</p>
       </div>
     </div>
-    <p class="source-line">Make — make.com/en/pricing (Free 1,000 credits/mo and 2 active scenarios; Core 10,000 credits $10.59/mo monthly or $9/mo billed annually, Pro $18.82 or $16; Core 40,000 $34.12 or $29, Pro $62.35 or $53; Core 150,000 $116.47 or $99, Pro $180.53 or $153.45; Core 300,000 $214.31 or $182.16; extra credits in 1,000-credit bundles at the plan&#x27;s per-1,000 rate; routers and error-handler modules free). Zapier — zapier.com/pricing (Professional 10,000 tasks $193.50/mo monthly or $129/mo billed annually; 50,000 $433.50 or $289; 200,000 $1,149 or $769; trigger steps free). n8n — n8n.io/pricing (Cloud Starter 2,500 executions $24/mo monthly or $20/mo billed annually; Pro 10,000 $60 or $50; Pro 50,000 $144 or $120). Pabbly Connect — pabbly.com/connect (Standard 10,000 tasks $19/mo monthly or $16/mo billed yearly, stackable; Unlimited $79 or $69). USD list prices checked 20 December 2026; the calculator holds the full tier tables.</p>
+    <p class="source-line">Make — make.com/en/pricing (Free 1,000 credits/mo and 2 active scenarios; Core 10,000 credits $10.59/mo monthly or $9/mo billed annually, Pro $18.82 or $16; Core 40,000 $34.12 or $29, Pro $62.35 or $53; Core 150,000 $116.47 or $99, Pro $180.53 or $153.45; Core 300,000 $214.31 or $182.16; extra credits in 1,000-credit bundles at the plan&#x27;s per-1,000 rate plus 25% (help.make.com/extra-credits); routers and error-handler modules free). Zapier — zapier.com/pricing (Professional 10,000 tasks $193.50/mo monthly or $129/mo billed annually; 50,000 $433.50 or $289; 200,000 $1,149 or $769; trigger steps free). n8n — n8n.io/pricing (Cloud Starter 2,500 executions $24/mo monthly or $20/mo billed annually; Pro 10,000 $60 or $50; Pro 50,000 $144 or $120). Pabbly Connect — pabbly.com/connect (Standard 10,000 tasks $19/mo monthly or $16/mo billed yearly, stackable; Unlimited $79 or $69). USD list prices checked 20 December 2026; the calculator holds the full tier tables.</p>
   </section>
 
   <section class="faq wrap" id="faq" aria-labelledby="faq-heading">
@@ -413,7 +415,7 @@
       </details>
       <details>
         <summary>What happens if I go over 10,000 credits?</summary>
-        <p>Make adds 1,000-credit bundles at the plan&#x27;s rate: 10,001 credits costs $9.90/mo billed yearly. The 20,000-credit Core tier ($16/mo billed yearly, $18.82 monthly) becomes cheaper at 18,000 credits.</p>
+        <p>Make adds 1,000-credit bundles at 25% above the plan&#x27;s rate: on Core&#x27;s 10,000-credit tier, 1,000 extra credits cost $1.125 ($0.90 included rate × 1.25), so 10,001 credits costs $10.13/mo billed yearly. Extra credits are bought manually in 1,000-credit units or by auto-purchasing in 10,000-credit blocks, both at the same 25% extra; this page assumes manual 1,000-credit top-ups. The 20,000-credit Core tier ($16/mo billed yearly, $18.82 monthly) becomes cheaper from 16,001 credits.</p>
       </details>
       <details>
         <summary>Is yearly billing cheaper than monthly?</summary>
@@ -427,7 +429,7 @@
     <p class="footer-brand">NumberGauge — small calculators for people who run the numbers themselves.</p>
     <p class="footer-note">Every calculation runs in your browser. No account, no cookies — your inputs never leave the page; only cookieless page views are counted by Cloudflare Web Analytics. Links to vendor pricing pages are labelled where they appear.</p>
     <p class="footer-meta">Contact: <a href="mailto:hello@numbergauge.com">hello@numbergauge.com</a></p>
-    <p class="footer-meta">Data checked 20 Dec 2026 · <a href="#method">Method</a> · <a href="#faq">FAQ</a> · <a href="/automation-payback-calculator/">Automation payback calculator</a> · <a href="/email-marketing-cost-calculator/">Email marketing cost calculator</a></p>
+    <p class="footer-meta">Data checked 20 Dec 2026 · Updated 30 Dec 2026 · <a href="#method">Method</a> · <a href="#faq">FAQ</a> · <a href="/automation-payback-calculator/">Automation payback calculator</a> · <a href="/email-marketing-cost-calculator/">Email marketing cost calculator</a></p>
     <div class="footer-badges" aria-label="As seen on">
       <span class="footer-badges-label">As seen on</span>
       <a class="footer-badge" href="https://postyourstartup.com/startup/numbergauge?ref=badge" target="_blank" rel="noopener"><img src="https://postyourstartup.com/api/badge/numbergauge?theme=light" alt="Featured on PostYourStartup" width="212" height="55"></a>

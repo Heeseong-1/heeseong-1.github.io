@@ -22,6 +22,12 @@
  *   ltvToCac                = lifetimeGrossProfit ÷ affiliateCac
  *   keptPerDollar           = monthlyProfit ÷ monthlyCommission
  *   breakEvenCustomers      = (softwareCost + fixedCost) ÷ netLtv
+ *   firstMonthNetCustomer   = keepRate × (price × margin − commissionPerPayment)
+ *   firstMonthProfit        = referredCustomers × firstMonthNetCustomer − softwareCost − fixedCost
+ *                             (only this month's new customers, first payment only — no renewals)
+ *   breakEvenFirstMonth     = (softwareCost + fixedCost) ÷ firstMonthNetCustomer
+ *   maxCommissionFirstMonth = price × margin − (softwareCost + fixedCost) ÷ (referredCustomers × keepRate)
+ *   recommendTrackingTool   = needsTracking && firstMonthProfit > 0 && monthlyProfit > 0
  *   cohortMonth(t)          = referredCustomers × keepRate × price × margin × q^(t−1)
  *                             − commission in month t − softwareCost − fixedCost
  *   cohort12Profit          = Σ_{t=1..12} cohortMonth(t)
@@ -223,6 +229,35 @@
     if (netLtv === Infinity) breakEvenCustomers = 0;
     else if (netLtv > 0 && netLtv !== null) breakEvenCustomers = fixedMonthly / netLtv;
 
+    // First month: only the customers won this month, in their first paying month.
+    // No renewals from earlier customers are counted here.
+    var firstMonthGrossProfit = mul(referred, keepRate * m.price * m.margin);
+    var firstMonthCommission = mul(referred, keepRate * commissionPerPayment);
+    var firstMonthProfit = firstMonthGrossProfit - firstMonthCommission - fixedMonthly;
+    if (Math.abs(firstMonthProfit) < 1e-9) firstMonthProfit = 0;   // 2 × $24.50 − $49 is $0, not $0.00000000000001
+    var firstMonthNetPerCustomer = keepRate * (m.price * m.margin - commissionPerPayment);
+
+    // Month-one break-even: referred customers a month needed to cover software + admin
+    // when only each customer's first payment is counted.
+    var breakEvenCustomersFirstMonth;
+    if (firstMonthNetPerCustomer > 0) breakEvenCustomersFirstMonth = fixedMonthly / firstMonthNetPerCustomer;
+    else breakEvenCustomersFirstMonth = fixedMonthly <= 0 ? 0 : null;
+
+    // Largest commission per payment that still leaves month one at or above zero
+    // at the signup volume entered (null when there are no signups to spread the cost over).
+    var maxCommissionPerPaymentFirstMonth = null;
+    if (referred > 0 && keepRate > 0) {
+      maxCommissionPerPaymentFirstMonth = m.price * m.margin - fixedMonthly / (referred * keepRate);
+    }
+    var maxCommissionRateFirstMonth = (maxCommissionPerPaymentFirstMonth !== null && m.price > 0)
+      ? maxCommissionPerPaymentFirstMonth / m.price
+      : null;
+
+    // Paid tracking software is recommended only while the program is in profit on both views
+    // (month one and the lifetime average) and there is a commission to track.
+    var needsTracking = referred > 0 && commissionPerPayment > 0;
+    var recommendTrackingTool = needsTracking && firstMonthProfit > 0 && monthlyProfit > 0;
+
     // 12-month cohort: the customers that arrive in one month, followed for a year.
     var months = [];
     var cumulative = 0;
@@ -257,6 +292,16 @@
       netLtv: netLtv,
       netRevenueAfterCommission: netRevenueAfterCommission,
       commissionShareOfRevenue: commissionShareOfRevenue,
+      // first month (this month's new customers, first payment only)
+      firstMonthGrossProfit: firstMonthGrossProfit,
+      firstMonthCommission: firstMonthCommission,
+      firstMonthNetPerCustomer: firstMonthNetPerCustomer,
+      firstMonthProfit: firstMonthProfit,
+      breakEvenCustomersFirstMonth: breakEvenCustomersFirstMonth,
+      maxCommissionPerPaymentFirstMonth: maxCommissionPerPaymentFirstMonth,
+      maxCommissionRateFirstMonth: maxCommissionRateFirstMonth,
+      needsTracking: needsTracking,
+      recommendTrackingTool: recommendTrackingTool,
       // the programme per month
       referredCustomers: referred,
       monthlyGrossProfit: monthlyGrossProfit,
@@ -311,12 +356,19 @@
         : (Math.ceil(r.breakEvenCustomers) === 1
           ? '1 customer a month'
           : formatNumber(Math.ceil(r.breakEvenCustomers), 0) + ' customers a month');
+      var needFirst = r.breakEvenCustomersFirstMonth === null
+        ? 'out of reach at this price and commission'
+        : (Math.ceil(r.breakEvenCustomersFirstMonth) === 1
+          ? '1 customer a month'
+          : formatNumber(Math.ceil(r.breakEvenCustomersFirstMonth), 0) + ' customers a month');
       return {
         key: 'losing',
         label: 'Losing money',
-        text: 'Each referred customer keeps ' + money(r.netLtv, m.currency) + ' after commission, but ' +
+        text: 'Each referred customer keeps ' + money(r.netLtv, m.currency) + ' after commission over their lifetime and ' +
+          money(r.firstMonthNetPerCustomer, m.currency) + ' in month one, but ' +
           formatNumber(r.referredCustomers, r.referredCustomers < 10 ? 1 : 0) + ' a month does not cover ' +
-          money(r.fixedMonthly, m.currency) + ' of software and admin. Break-even is ' + need + '.'
+          money(r.fixedMonthly, m.currency) + ' of software and admin. Break-even is ' + needFirst +
+          ' in month one, and ' + need + ' on a lifetime basis.'
       };
     }
     if (r.monthlyProfit === Infinity || r.roi === Infinity) {
@@ -333,7 +385,10 @@
       return {
         key: 'healthy',
         label: 'Healthy',
-        text: 'The program returns ' + pctText(r.roi, 0) + ' on its total cost, and each referred customer brings in ' +
+        text: (r.firstMonthProfit < 0
+          ? 'Month one is down ' + money(r.firstMonthProfit, m.currency) + ' at these signups, but over their lifetime '
+          : 'The program returns ') +
+          (r.firstMonthProfit < 0 ? 'the program returns ' : '') + pctText(r.roi, 0) + ' on its total cost, and each referred customer brings in ' +
           formatMultiple(r.ltvToCac) + ' the gross profit it costs to win them.'
       };
     }

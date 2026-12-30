@@ -185,6 +185,23 @@
       'Billed ' + (m.billing === 'annual' ? 'annually (yearly price ÷ 12 shown as the monthly figure)' : 'monthly') +
       '. Prices are USD list prices checked 20 December 2026; taxes and add-ons are excluded.');
 
+    /* Zapier: separate the flat-plan price jump from the pay-per-task option */
+    var overNote = $('zapierOverageNote');
+    if (overNote) {
+      var zp = r.zapier;
+      if (r.hasVolume && zp && zp.payPerTask && zp.monthly !== null) {
+        overNote.hidden = false;
+        overNote.textContent = 'The Zapier column is the smallest flat plan that covers ' + NG.formatNumber(r.usage.zapierTasks) +
+          ' tasks: ' + zp.planLabel + ' at ' + money(zp.monthly) + '/mo. That is the price of the whole band, not a charge for the extra tasks. ' +
+          'With pay-per-task billing on (default for accounts created after January 2024), tasks above a plan’s limit are charged at your account’s overage rate instead — ' +
+          'Zapier’s help pages say the rate depends on the plan and billing cycle and is shown in Billing settings, and its published multiplier is 1.25× the plan’s per-task rate on yearly billing, 2.5× on monthly, capped at 3× the plan’s tasks. ' +
+          'That rate is account-specific, so no overage dollar amount is added here.';
+      } else {
+        overNote.hidden = true;
+        overNote.textContent = '';
+      }
+    }
+
     /* how each tool counts the same workload */
     var list = $('breakdownList');
     list.innerHTML = '';
